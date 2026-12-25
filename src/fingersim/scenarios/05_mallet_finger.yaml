@@ -1,0 +1,23 @@
+name: 05 槌指（終止腱の延長）
+description: >-
+  終止腱を 3 mm 延長した状態。DIP が伸展不全（伸展ラグ）になり、張力が中央索に偏って PIP は伸展側へ寄る。
+  終止腱のチェックを外す（切離）とさらに進む。延長量は「組織の調整」で変えられる。
+tissues:
+  - joint_viscosity
+  - joint_elasticity
+  - volar_plate_mcp
+  - volar_plate_pip
+  - volar_plate_dip
+  - edc
+  - central_slip
+  - lateral_slip
+  - intrinsic
+  - medial_slip
+  - lateral_band
+  - terminal_tendon
+  - orl
+  - fdp
+  - fds
+tissue_settings:
+  terminal_tendon: {slack_mm: 3.0}
+muscle_forces: {edc: 8.0, intrinsic: 2.0, fdp: 2.0, fds: 1.0}

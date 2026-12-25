@@ -1,0 +1,6 @@
+name: 02 関節の受動組織
+description: >-
+  関節の粘性と掌側板（過伸展止め）だけを張り付けた状態。揺れが収まり、過伸展は止まるが、
+  筋・腱膜が無いので指は重力で垂れ下がる。
+tissues: [joint_viscosity, volar_plate_mcp, volar_plate_pip, volar_plate_dip]
+initial_pose_deg: {mcp: 20, pip: 30, dip: 20}

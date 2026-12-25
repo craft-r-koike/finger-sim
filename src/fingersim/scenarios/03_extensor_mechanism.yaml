@@ -1,0 +1,19 @@
+name: 03 指背腱膜（伸展機構）
+description: >-
+  受動組織に加えて総指伸筋腱・中央索・側索・終止腱・斜支靱帯と内在筋を張り付けた状態。
+  EDC の張力スライダを上げると MP → PIP → DIP が連動して伸展する。
+tissues:
+  - joint_viscosity
+  - volar_plate_mcp
+  - volar_plate_pip
+  - volar_plate_dip
+  - edc
+  - central_slip
+  - lateral_slip
+  - intrinsic
+  - medial_slip
+  - lateral_band
+  - terminal_tendon
+  - orl
+muscle_forces: {edc: 3.0, intrinsic: 1.0}
+initial_pose_deg: {mcp: 40, pip: 50, dip: 30}

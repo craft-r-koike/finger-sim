@@ -1,0 +1,18 @@
+# Docker のビルドコンテキストに送るファイルを絞る。
+# いったんすべて除外し、イメージのビルドに必要なものだけを戻す（許可リスト方式）。
+# こうしておくと .venv/（数百 MB）や runs/（実行記録）、.git/ が誤ってイメージに入ることがない。
+*
+
+# パッケージ定義とロックファイル（uv sync --frozen が読む）
+!pyproject.toml
+!uv.lock
+# pyproject.toml の readme 欄が指すので、wheel のビルドに必要
+!README.md
+# 本体（シナリオ YAML とブラウザ UI を含む）
+!src/
+
+# 戻した src/ の中でも、キャッシュ類は送らない
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.ruff_cache/

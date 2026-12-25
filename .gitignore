@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# 実行時生成物(記録・検証レポート)
+runs/
+reports/
+
+# エディタ/OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# MuJoCo が警告時にカレントディレクトリへ書くログ
+MUJOCO_LOG.TXT

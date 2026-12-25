@@ -1,0 +1,19 @@
+name: 06 ボタン穴変形の起点（中央索の断裂）
+description: >-
+  中節骨底への付着（中央索と内側索）を外した状態。PIP は伸展力を失って屈曲し、
+  行き場を失った伸展力が側索・終止腱に集中して DIP は過伸展へ向かう。
+tissues:
+  - joint_viscosity
+  - joint_elasticity
+  - volar_plate_mcp
+  - volar_plate_pip
+  - volar_plate_dip
+  - edc
+  - lateral_slip
+  - intrinsic
+  - lateral_band
+  - terminal_tendon
+  - orl
+  - fdp
+  - fds
+muscle_forces: {edc: 8.0, intrinsic: 2.0, fdp: 2.0, fds: 1.0}

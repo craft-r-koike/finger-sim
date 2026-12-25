@@ -1,0 +1,21 @@
+name: 04 全組織（屈筋と伸筋の釣り合い）
+description: >-
+  カタログの全組織。伸筋（EDC・内在筋）と屈筋（FDP・FDS）の張力の釣り合いで姿勢が決まる。
+  FDP を上げると PIP と DIP が連動して屈曲する（側索が PIP 屈曲で掌側へ移動し終止腱がゆるむため）。
+tissues:
+  - joint_viscosity
+  - joint_elasticity
+  - volar_plate_mcp
+  - volar_plate_pip
+  - volar_plate_dip
+  - edc
+  - central_slip
+  - lateral_slip
+  - intrinsic
+  - medial_slip
+  - lateral_band
+  - terminal_tendon
+  - orl
+  - fdp
+  - fds
+muscle_forces: {edc: 4.0, intrinsic: 1.0, fdp: 1.0, fds: 0.5}

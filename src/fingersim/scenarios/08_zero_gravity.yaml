@@ -1,0 +1,23 @@
+name: 08 無重力（組織だけの釣り合い）
+description: >-
+  重力を切った全組織モデル。姿勢は筋張力と受動組織の釣り合いだけで決まるので、
+  組織の効果を重力と切り分けて観察できる。
+tissues:
+  - joint_viscosity
+  - joint_elasticity
+  - volar_plate_mcp
+  - volar_plate_pip
+  - volar_plate_dip
+  - edc
+  - central_slip
+  - lateral_slip
+  - intrinsic
+  - medial_slip
+  - lateral_band
+  - terminal_tendon
+  - orl
+  - fdp
+  - fds
+muscle_forces: {edc: 2.0, intrinsic: 0.5, fdp: 0.5}
+options:
+  gravity: [0.0, 0.0, 0.0]

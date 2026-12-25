@@ -1,0 +1,21 @@
+name: 07 PIP-DIP 連動の実験（関節保持）
+description: >-
+  MP を 0° に保持し、PIP を保持したまま他動的に動かす実験用の設定。
+  「関節の保持」で PIP の角度を動かすと、側索のゆるみによって DIP が追従して屈曲する様子と、
+  PIP 屈曲位で DIP の伸展力が失われる様子を観察できる。FDP を少し張ると終止腱が張り、連動比が読める。
+tissues:
+  - joint_viscosity
+  - volar_plate_mcp
+  - volar_plate_pip
+  - volar_plate_dip
+  - edc
+  - central_slip
+  - lateral_slip
+  - intrinsic
+  - medial_slip
+  - lateral_band
+  - terminal_tendon
+  - orl
+  - fdp
+muscle_forces: {edc: 4.0, intrinsic: 1.0, fdp: 0.5}
+locked_joints_deg: {mcp: 0.0, pip: 0.0}

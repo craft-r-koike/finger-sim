@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fingersim — 指背腱膜シミュレータ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>fingersim <span class="sub">指背腱膜（指伸展機構）シミュレータ</span></h1>
+    <div class="toolbar">
+      <label>シナリオ
+        <select id="scenario-select" title="同梱シナリオを読み込む"></select>
+      </label>
+      <button id="btn-pause" title="一時停止 / 再開（スペースキー）">⏸ 一時停止</button>
+      <button id="btn-step" title="10 ms だけ進める">コマ送り</button>
+      <button id="btn-reset" title="時刻 0・初期姿勢に戻す（組織と筋力は保持）">リセット</button>
+      <label>速度
+        <select id="speed-select">
+          <option value="0.05">0.05×</option>
+          <option value="0.1">0.1×</option>
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+        </select>
+      </label>
+    </div>
+    <div class="status">
+      <span id="conn" class="pill bad" role="status">未接続</span>
+      <span class="pill" title="物理時間">t = <b id="st-time">0.000</b> s</span>
+      <span class="pill" id="st-rtf-pill" title="実時間比（1.00 なら実時間どおり。計算が追いつかないと下がる）">実時間比 <b id="st-rtf">–</b></span>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden" role="alert"></div>
+
+  <main>
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="view"></canvas>
+        <div class="overlay" id="angles"></div>
+        <div class="overlay hint">ドラッグ: 移動　ホイール: 拡大縮小　ダブルクリック: 表示を戻す</div>
+        <div class="overlay tip hidden" id="tip"></div>
+      </div>
+      <div class="plots">
+        <figure>
+          <figcaption>関節角の時間変化 [°]（直近 10 秒）</figcaption>
+          <canvas id="plot-time"></canvas>
+        </figure>
+        <figure>
+          <figcaption>PIP–DIP 連動（横: PIP 角、縦: DIP 角）</figcaption>
+          <canvas id="plot-phase"></canvas>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <details open>
+        <summary>組織を張り付ける</summary>
+        <div class="row presets" id="presets"></div>
+        <div id="tissues"></div>
+      </details>
+
+      <details open>
+        <summary>筋の張力</summary>
+        <div id="muscles"><p class="muted">筋（EDC・内在筋・FDP・FDS）を張り付けるとスライダが現れます。</p></div>
+      </details>
+
+      <details open>
+        <summary>関節の保持と外乱</summary>
+        <p class="muted">関節を固定具で保持し、保持したまま他動的に動かせます（連動の観察用）。</p>
+        <div id="joints"></div>
+      </details>
+
+      <details>
+        <summary>計算の設定</summary>
+        <div class="grid2">
+          <label>重力の向き
+            <select id="opt-gravity">
+              <option value="0,0,-9.81">掌側へ（手のひらを下）</option>
+              <option value="0,0,9.81">背側へ（手のひらを上）</option>
+              <option value="9.81,0,0">指先へ（指を下に向ける）</option>
+              <option value="0,0,0">無重力</option>
+            </select>
+          </label>
+          <label>積分器
+            <select id="opt-integrator">
+              <option value="auto">自動（RK4・刻みを自動で細分化）</option>
+              <option value="RK4">RK4（陽解法・4 次精度）</option>
+              <option value="discrete">discrete（陰解法・速いが 1 次精度）</option>
+              <option value="implicitfast">implicitfast</option>
+              <option value="Euler">Euler</option>
+            </select>
+          </label>
+          <label title="積分器が「自動」のときは上限として扱い、索の硬さに応じて半分ずつ細かくします">刻み幅
+            <select id="opt-dt">
+              <option value="0.00005">0.05 ms</option>
+              <option value="0.0001">0.1 ms</option>
+              <option value="0.0002">0.2 ms</option>
+              <option value="0.0005">0.5 ms</option>
+              <option value="0.001">1 ms</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="opt-sites"> 経由点・ドラムを表示</label>
+        </div>
+      </details>
+
+      <details open>
+        <summary>診断（計算の健全性）</summary>
+        <dl class="diag" id="diag"></dl>
+      </details>
+
+      <details>
+        <summary>記録と書き出し</summary>
+        <div class="row">
+          <button id="btn-record">● 時系列の記録を開始</button>
+          <a class="btn" href="/api/v1/scenario?format=yaml" download="scenario.yaml">シナリオを保存 (YAML)</a>
+          <a class="btn" href="/api/v1/model.xml" download="fingersim_model.xml">MuJoCo モデル (MJCF)</a>
+          <label class="btn file-btn">シナリオを読み込む<input type="file" id="file-scenario" class="visually-hidden" accept=".yaml,.yml,.json"></label>
+        </div>
+        <p class="muted" id="run-info"></p>
+      </details>
+
+      <details open>
+        <summary>イベント</summary>
+        <ol id="events" class="events"></ol>
+      </details>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

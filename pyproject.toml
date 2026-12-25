@@ -1,0 +1,53 @@
+[project]
+name = "fingersim"
+version = "0.1.0"
+description = "指背腱膜(extensor mechanism)の力学を MuJoCo 上で再現する単指シミュレータ"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # 物理エンジンは再現性のため完全一致で固定する(4.x は更新が速い)。
+    # mujoco-core は描画・Studio を含まない最小バインディングで、ヘッドレス/コンテナ向き。
+    "mujoco-core==4.2.0",
+    "numpy>=2.1",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# 公式 3D ビューア(MuJoCo Studio / Web Viewer)を使う場合のみ。
+studio = ["mujoco==4.2.0"]
+
+[project.scripts]
+fingersim = "fingersim.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fingersim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: 長時間の収束・検証テスト(既定では実行、-m 'not slow' で除外)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+# 日本語（全角 = 幅 2 と数えられる）のコメント・メッセージを含む行は長さ制限から外す
+ignore = ["E501"]

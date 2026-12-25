@@ -1,0 +1,162 @@
+# fingersim の CI。
+#
+#   test   : Ubuntu と Windows で、uv.lock どおりの環境を作って ruff・pytest・物理検証（quick）を実行する
+#   docker : コンテナイメージをビルドし（push はしない）、起動して応答を確かめる
+#
+# プルリクエストでは時間のかかるテスト（@pytest.mark.slow）を除き、main への push では全テストを実行する。
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じブランチで新しい実行が始まったら、プルリクエストの古い実行は打ち切る（main の実行は最後まで走らせる）。
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # uv.lock を生成した uv と同じ版に固定する（Dockerfile の UV_VERSION と揃えること）。
+  UV_VERSION: "0.11.26"
+  # 日本語 Windows と同じく、標準入出力とファイルの既定エンコーディングを UTF-8 にそろえる。
+  PYTHONUTF8: "1"
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: uv と Python ${{ matrix.python-version }} を用意
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: ロックファイルが pyproject.toml と食い違っていないか確認
+        run: uv lock --check
+
+      - name: 依存パッケージを導入（uv.lock を固定のまま使う）
+        run: uv sync --frozen
+
+      - name: 版の確認
+        run: uv run --frozen python -c "import sys, mujoco, numpy; print(sys.version); print('mujoco', mujoco.__version__, '/ numpy', numpy.__version__)"
+
+      - name: ruff
+        run: uv run --frozen ruff check .
+
+      - name: pytest（プルリクエスト、slow を除く）
+        if: github.event_name == 'pull_request'
+        run: uv run --frozen pytest -m "not slow"
+
+      - name: pytest（全テスト）
+        if: github.event_name != 'pull_request'
+        run: uv run --frozen pytest
+
+      - name: 物理検証スイート（quick）
+        run: |
+          mkdir -p reports
+          uv run --frozen fingersim validate --quick --json reports/validation-quick.json
+
+      - name: 検証レポートを保存
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  docker:
+    name: docker build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Buildx を用意
+        uses: docker/setup-buildx-action@v4
+
+      - name: イメージをビルド（push はしない）
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          load: true
+          tags: fingersim:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: compose.yaml の検証
+        run: docker compose config --quiet
+
+      - name: コンテナを起動して応答を確かめる
+        run: |
+          set -euo pipefail
+
+          # compose.yaml と同じ制約（ルート読み取り専用・権限なし・ループバックにだけ公開）で起動する。
+          # ヘルスチェックの間隔だけ短くして、結果を早く得る。
+          docker run -d --name fingersim-ci \
+            -p 127.0.0.1:18000:8000 \
+            --read-only --tmpfs /tmp \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --health-interval 5s \
+            fingersim:ci
+          trap 'docker logs fingersim-ci || true; docker rm -f fingersim-ci > /dev/null 2>&1 || true' EXIT
+
+          # 起動を待つ（最大 120 秒。処理速度には依存させない）
+          for i in $(seq 1 120); do
+            if curl -fsS http://localhost:18000/healthz > /dev/null 2>&1; then break; fi
+            if [ "$i" = 120 ]; then echo "サーバが起動しませんでした" >&2; exit 1; fi
+            sleep 1
+          done
+
+          curl -fsS http://localhost:18000/readyz; echo
+          curl -fsS http://localhost:18000/api/v1/status; echo
+          curl -fsS -o /dev/null http://localhost:18000/
+
+          # Host ヘッダの検証が効いていること（許可していない名前には 400 が返る）
+          code="$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example' http://localhost:18000/healthz)"
+          if [ "$code" != 400 ]; then echo "Host ヘッダの検証が効いていません（HTTP $code）" >&2; exit 1; fi
+
+          # イメージに組み込んだ HEALTHCHECK が healthy を報告すること
+          for i in $(seq 1 120); do
+            state="$(docker inspect -f '{{.State.Health.Status}}' fingersim-ci)"
+            if [ "$state" = healthy ]; then break; fi
+            if [ "$state" = unhealthy ] || [ "$i" = 120 ]; then echo "HEALTHCHECK: $state" >&2; exit 1; fi
+            sleep 1
+          done
+
+          # root 以外で動いていること、読み取り専用のルートでも実行記録が /data/runs に作られること
+          test "$(docker exec fingersim-ci id -u)" = 10001
+          test -n "$(docker exec fingersim-ci ls /data/runs)"
+
+          # docker stop（SIGTERM）で自分から終了すること。137 は猶予切れで強制終了されたことを表す。
+          docker stop -t 30 fingersim-ci > /dev/null
+          code="$(docker inspect -f '{{.State.ExitCode}}' fingersim-ci)"
+          if [ "$code" = 137 ]; then echo "SIGTERM で終了せず、強制終了されました" >&2; exit 1; fi
+          echo "コンテナは終了コード $code で停止しました"

@@ -1,0 +1,75 @@
+# fingersim を手元の PC で動かすための Compose 定義。
+#
+#   docker compose up -d --build     ビルドして起動 → ブラウザで http://localhost:8000/
+#   docker compose logs -f           ログを見る
+#   docker compose down              停止（実行記録のボリュームは残る。消すときは down -v）
+#
+# 注意: このサーバに認証はありません。画面を開ける人は誰でもシミュレーションを操作できます。
+# そのためポートはホストのループバック（127.0.0.1）にだけ公開しています。
+# LAN やインターネットへ直接公開しないでください（必要なら認証付きのリバースプロキシを前に置くこと）。
+#
+# 変えられる値（シェルの環境変数か、同じフォルダの .env ファイルで指定）:
+#   FINGERSIM_PORT           ホスト側のポート番号（既定 8000）
+#   FINGERSIM_SCENARIO       起動時に読み込む同梱シナリオ id（未指定なら 04_full_finger）
+#   FINGERSIM_ALLOWED_HOSTS  受け付ける Host ヘッダ（カンマ区切り、既定 localhost,127.0.0.1）
+#   FINGERSIM_EXIT_ON_CRASH  シミュレーションスレッドが異常終了したらサーバごと終了するか（既定 1 = する）
+
+name: fingersim
+
+services:
+  fingersim:
+    build:
+      context: .
+    image: fingersim:local
+    init: true
+    restart: unless-stopped
+
+    ports:
+      # 「127.0.0.1:」を外すと全インターフェースに公開されてしまうので、外さないこと。
+      - "127.0.0.1:${FINGERSIM_PORT:-8000}:8000"
+
+    environment:
+      # サーバは Host ヘッダを検証する（DNS リバインディング対策）。ポート番号は見ないので、
+      # 既定値のままで http://localhost:<ポート>/ と http://127.0.0.1:<ポート>/ の両方で開ける。
+      FINGERSIM_ALLOWED_HOSTS: "${FINGERSIM_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      # 空のままなら fingersim serve の既定（04_full_finger）で起動する。
+      FINGERSIM_SCENARIO: "${FINGERSIM_SCENARIO:-}"
+      # シミュレーションスレッドが異常終了したら、サーバは終了コード 3 で終わる。上の restart: unless-stopped が
+      # コンテナを起動し直すので、計算が止まったまま画面だけ応答し続ける状態にならない（シミュレーションは
+      # 最初からになる。止まる前の実行記録はボリュームに残る）。0 にすると終了せず、/readyz が 503 を返し続ける。
+      FINGERSIM_EXIT_ON_CRASH: "${FINGERSIM_EXIT_ON_CRASH:-1}"
+
+    volumes:
+      # 実行記録（/data/runs/<run id>/）と MuJoCo の警告ログ（/data/MUJOCO_LOG.TXT）の保存先
+      - data:/data
+
+    # 書き込み先は上のボリュームと /tmp だけに限り、ルートファイルシステムは読み取り専用にする。
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      # Dockerfile の HEALTHCHECK と同じ検査（/readyz が 200 を返すこと。シミュレーションスレッドが
+      # 異常終了していれば 503 が返り、unhealthy になる）。
+      # FINGERSIM_ALLOWED_HOSTS を変えても通るよう、許可された名前を Host ヘッダに入れて送る。
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import os, urllib.request as u;
+          hs = [x.strip() for x in os.environ.get('FINGERSIM_ALLOWED_HOSTS', '').split(',') if x.strip()];
+          host = next((x for x in hs if '*' not in x), None)
+          or ('localhost' if not hs or '*' in hs else hs[0].replace('*', 'healthcheck', 1));
+          u.urlopen(u.Request('http://127.0.0.1:8000/readyz', headers={'Host': host}), timeout=4)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  data:
