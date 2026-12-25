@@ -16,6 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+fem = ["h5py>=3.12"]
 # 公式 3D ビューア(MuJoCo Studio / Web Viewer)を使う場合のみ。
 studio = ["mujoco==4.2.0"]
 

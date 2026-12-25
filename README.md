@@ -161,12 +161,13 @@ uv の環境では `uv run fingersim ...` の形で実行します（`.venv\Scri
 
 ```text
 usage: fingersim [-h]
-                 {serve,run,export-xml,replay,validate,catalog,studio} ...
+                 {fem,serve,run,export-xml,replay,validate,catalog,studio} ...
 
 指背腱膜（指伸展機構）シミュレータ
 
 positional arguments:
-  {serve,run,export-xml,replay,validate,catalog,studio}
+  {fem,serve,run,export-xml,replay,validate,catalog,studio}
+    fem                 FEBio 4.13 で材料・接触試験と動解析ベンチマークを実行
     serve               サーバを起動（ブラウザ UI 付き）
     run                 画面なしで実行
     export-xml          MuJoCo モデル（MJCF）を書き出す
@@ -531,7 +532,8 @@ finger-sim/
 ├─ tests/                         pytest のテスト
 ├─ runs/                          実行記録（自動生成。Git 管理外）
 └─ src/fingersim/
-   ├─ cli.py                      コマンドラインの入口（serve / run / export-xml / replay / validate / catalog / studio）
+   ├─ cli.py                      コマンドラインの入口
+   ├─ fem/                        FEBio の試験片、接触・材料検証、結果再生
    ├─ model/
    │  ├─ params.py                指の寸法・質量・組織の剛性と、その出典
    │  ├─ builder.py               骨格、レール上の結節点、ドラム、経由点、索、筋、関節の保持といった部品
@@ -552,8 +554,25 @@ finger-sim/
    └─ web/                        ブラウザ UI（index.html, app.js, view.js, plots.js, style.css）
 ```
 
+## FEBio による材料・接触試験
+
+厚みと質量のある弾性シェルについて、同一シェルの両面接触、往復滑走、二本の腱から腱鞘への力の伝達を動解析できます。深側の腱だけを引き、浅側の腱にかかる表裏の力と腱鞘の伸びを観察します。接触試験 F07〜F09 は [FEBio 4.13.0 の専用修正版](docs/fem/running.md)と PARDISO を使用します。既存の対話画面は MuJoCo のままです。
+
+```powershell
+uv run --extra fem fingersim fem run F09 --level 1 --variant pull --threads 4 --fields --out reports/fem/pull
+uv run --extra fem fingersim fem view reports/fem/pull --out reports/fem/pull.html
+
+# 荷重、腱鞘の剛性、摩擦、接触経路を変えた 12 条件を比較
+uv run --extra fem fingersim fem study reports/fem/comparison --fields
+```
+
+出力先は新しい名前にします。計算後に `pull.html` または `comparison/study.html` を開きます。試験条件の探索には 320 要素、基準荷重での滑走の照合には [2,000 要素のシェルと 16,000 要素の立体参照解](docs/fem/running.md)を使います。合成試験片の結果で、ヒトの組織の物性値は未同定です。局所圧力と接触面積は未収束です。
+
+[両面接触と腱鞘の検証結果](docs/fem/contact.md)・[実行手順](docs/fem/running.md)・[標準版での初回試験](docs/fem/results.md)
+
 ## ドキュメント
 
+- [材料力学解析の設計と採用方針](docs/fem/README.md) — M0・M1 の実装範囲と、今後の指モデル・別 PC 利用の設計
 - [docs/engine-survey.md](docs/engine-survey.md) — 物理エンジンと周辺技術の調査（何を選び、何を選ばなかったか）
 - [docs/architecture.md](docs/architecture.md) — 全体の構成と接続仕様（スレッドの境界、通信プロトコル）
 - [docs/model.md](docs/model.md) — 物理モデルの仕様と根拠（骨格、部品、指背腱膜のネットワーク、パラメータの出典と信頼度）

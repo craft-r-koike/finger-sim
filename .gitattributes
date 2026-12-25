@@ -1,0 +1,3 @@
+tools/*.sh text eol=lf
+tools/*.patch text eol=lf
+tools/*.sha256 text eol=lf

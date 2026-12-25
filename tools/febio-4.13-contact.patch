@@ -1,0 +1,360 @@
+--- a/FECore/FEOctree.cpp
++++ b/FECore/FEOctree.cpp
+@@ -275 +275 @@
+-		vec3d rn = mesh.Node(el.m_node[0]).m_rt;
++		vec3d rn = (m_ps->IsShellBottom() ? mesh.Node(el.m_node[0]).st() : mesh.Node(el.m_node[0]).m_rt);
+@@ -280 +280 @@
+-			rn = mesh.Node(el.m_node[i]).m_rt;
++			rn = (m_ps->IsShellBottom() ? mesh.Node(el.m_node[i]).st() : mesh.Node(el.m_node[i]).m_rt);
+@@ -302 +302 @@
+-	vec3d fenode = (m_ps->Node(0)).m_rt;
++	vec3d fenode = (m_ps->IsShellBottom() ? (m_ps->Node(0)).st() : (m_ps->Node(0)).m_rt);
+@@ -306 +306 @@
+-		fenode = (m_ps->Node(i)).m_rt;
++		fenode = (m_ps->IsShellBottom() ? (m_ps->Node(i)).st() : (m_ps->Node(i)).m_rt);
+--- a/FECore/FESurface.cpp
++++ b/FECore/FESurface.cpp
+@@ -1134 +1134 @@
+-    for (int i=0; i<neln; ++i) rp[i] = m_pMesh->Node(el.m_node[i]).m_rp;
++    for (int i=0; i<neln; ++i) rp[i] = (m_bshellb ? m_pMesh->Node(el.m_node[i]).sp() : m_pMesh->Node(el.m_node[i]).m_rp);
+@@ -1222 +1222 @@
+-    for (int l=0; l<ne; ++l) y[l] = mesh.Node(el.m_node[l]).m_rp;
++    for (int l=0; l<ne; ++l) y[l] = (m_bshellb ? mesh.Node(el.m_node[l]).sp() : mesh.Node(el.m_node[l]).m_rp);
+@@ -1242 +1242 @@
+-    for (int i=0; i<ne; ++i) r += m.Node(el.m_node[i]).m_rp*H[i];
++    for (int i=0; i<ne; ++i) r += (m_bshellb ? m.Node(el.m_node[i]).sp() : m.Node(el.m_node[i]).m_rp)*H[i];
+@@ -1413,2 +1413,2 @@
+-            t[0] -= m.Node(el.m_node[i]).st()*Hr[i];
+-            t[1] -= m.Node(el.m_node[i]).st()*Hs[i];
++            t[0] += m.Node(el.m_node[i]).st()*Hr[i];
++            t[1] += m.Node(el.m_node[i]).st()*Hs[i];
+@@ -1446,2 +1446,2 @@
+-            t[0] -= m.Node(el.m_node[i]).st()*Hr[i];
+-            t[1] -= m.Node(el.m_node[i]).st()*Hs[i];
++            t[0] += m.Node(el.m_node[i]).st()*Hr[i];
++            t[1] += m.Node(el.m_node[i]).st()*Hs[i];
+@@ -1470,2 +1470,2 @@
+-        t[0] += m.Node(el.m_node[i]).m_rp*Hr[i];
+-        t[1] += m.Node(el.m_node[i]).m_rp*Hs[i];
++        t[0] += (m_bshellb ? m.Node(el.m_node[i]).sp() : m.Node(el.m_node[i]).m_rp)*Hr[i];
++        t[1] += (m_bshellb ? m.Node(el.m_node[i]).sp() : m.Node(el.m_node[i]).m_rp)*Hs[i];
+--- a/FEBioMech/FESlidingElasticInterface.h
++++ b/FEBioMech/FESlidingElasticInterface.h
+@@ -51,0 +52 @@
++        vec3d   m_fsSlip = vec3d(0,0,0);
+@@ -94,0 +96,9 @@
++    // Derived, non-history data. These integrals are reset at each residual,
++    // not accumulated across Newton or augmentation iterations.
++    struct FaceTotals {
++        vec3d shear = vec3d(0,0,0);
++        double normalSlip = 0, normalSlipX = 0, peakPressure = 0;
++        double normal = 0, magnitude = 0, loss = 0, peakGap = 0, area = 0;
++    };
++    vector<FaceTotals> totals;
++    vector<vec3d> nodalContact;
+@@ -179,0 +190 @@
++    double          m_fs_vreg = 0.0;  //!< smoothing speed (length/time), 0 selects legacy friction
+--- a/FEBioMech/FESlidingElasticInterface.cpp
++++ b/FEBioMech/FESlidingElasticInterface.cpp
+@@ -29,0 +30 @@
++#include <limits>
+@@ -56 +57,2 @@
+-	ADD_PARAMETER(m_mu       , "fric_coeff"         );
++	ADD_PARAMETER(m_fs_vreg, FE_RANGE_GREATER_OR_EQUAL(0.0), "fs_vreg")->setUnits(UNIT_VELOCITY);
++    ADD_PARAMETER(m_mu       , "fric_coeff"         );
+@@ -120,0 +123,8 @@
++
++    // A shell's back nodes are independent translations, not offsets of x,y,z.
++    if (IsShellBottom()) {
++        m_dofX = GetFEModel()->GetDOFIndex("sx");
++        m_dofY = GetFEModel()->GetDOFIndex("sy");
++        m_dofZ = GetFEModel()->GetDOFIndex("sz");
++        if ((m_dofX < 0) || (m_dofY < 0) || (m_dofZ < 0)) return false;
++    }
+@@ -339 +349 @@
+-	if ((m_mu != 0) && m_btension) {
++	if (((m_mu != 0) || (m_fs_vreg > 0)) && m_btension) {
+@@ -346,0 +357,5 @@
++    // XML names the parent shell with the original node order on BOTH faces.
++    // Reverse the chart once, before surface-local connectivity is initialized.
++    if (m_bshellbs) { m_ss.SetShellBottom(true); m_ss.Invert(); m_bshellbs = false; }
++    if (m_bshellbm) { m_ms.SetShellBottom(true); m_ms.Invert(); m_bshellbm = false; }
++
+@@ -357,2 +371,0 @@
+-    if (m_bshellbs) { m_ss.SetShellBottom(m_bshellbs); m_bshellbs = false; }
+-    if (m_bshellbm) { m_ms.SetShellBottom(m_bshellbm); m_bshellbm = false; }
+@@ -406,0 +420,7 @@
++        FESlidingElasticSurface& ms = (np == 0? m_ms : m_ss);
++        const int ss_X = ss.IsShellBottom() ? fem.GetDOFIndex("sx") : dof_X;
++        const int ss_Y = ss.IsShellBottom() ? fem.GetDOFIndex("sy") : dof_Y;
++        const int ss_Z = ss.IsShellBottom() ? fem.GetDOFIndex("sz") : dof_Z;
++        const int ms_X = ms.IsShellBottom() ? fem.GetDOFIndex("sx") : dof_X;
++        const int ms_Y = ms.IsShellBottom() ? fem.GetDOFIndex("sy") : dof_Y;
++        const int ms_Z = ms.IsShellBottom() ? fem.GetDOFIndex("sz") : dof_Z;
+@@ -433,3 +453,3 @@
+-                        lm[6*l  ] = id[dof_X];
+-                        lm[6*l+1] = id[dof_Y];
+-                        lm[6*l+2] = id[dof_Z];
++                        lm[6*l  ] = id[ss_X];
++                        lm[6*l+1] = id[ss_Y];
++                        lm[6*l+2] = id[ss_Z];
+@@ -444,3 +464,3 @@
+-                        lm[6*(l+nseln)  ] = id[dof_X];
+-                        lm[6*(l+nseln)+1] = id[dof_Y];
+-                        lm[6*(l+nseln)+2] = id[dof_Z];
++                        lm[6*(l+nseln)  ] = id[ms_X];
++                        lm[6*(l+nseln)+1] = id[ms_Y];
++                        lm[6*(l+nseln)+2] = id[ms_Z];
+@@ -584,0 +605,2 @@
++                // SurfaceNormal flips a second time for bottom shells.
++                if (ss.IsShellBottom()) nu = -nu;
+@@ -621,0 +644,4 @@
++                    // Coordinates of a nominally touching pair can differ by a few ulps.
++                    // Do not augment roundoff at first touch into a fictitious pressure.
++                    const double scale = r.norm() + q.norm() + std::abs(m_offset);
++                    if (std::abs(g) <= 64 * std::numeric_limits<double>::epsilon() * scale) g = 0.0;
+@@ -748,0 +775,2 @@
++    // Supply the same denominator to traction and its consistent tangent.
++    if (m_fs_vreg > 0) norm = std::hypot(norm, m_fs_vreg * GetFEModel()->GetTime().timeIncrement);
+@@ -795,0 +824,17 @@
++    if (m_fs_vreg > 0.0)
++    {
++        // Regularized kinetic Coulomb law. There is no sticking multiplier
++        // in this mode; retain the normal augmented constraint only.
++        data.m_bstick = false;
++        data.m_s1 = vec3d(0,0,0);
++        if (pme) pn = MBRACKET(Lm + eps*g);
++        if (pn > 0.0) {
++            double dh = 0;
++            data.m_s1 = SlipTangent(ss, nel, n, ms, dh, drdot);
++        }
++        data.m_fsSlip = drdot - nu*(nu*drdot);
++        data.m_Ln = pn;
++        data.m_tr = (nu + data.m_s1*m_mu)*(-pn);
++        return data.m_tr;
++    }
++
+@@ -951,0 +997,4 @@
++    m_ss.nodalContact.assign(m_ss.Nodes(), vec3d(0,0,0));
++    m_ms.nodalContact.assign(m_ms.Nodes(), vec3d(0,0,0));
++    m_ss.totals.assign(m_ss.Elements(), FESlidingElasticSurface::FaceTotals{});
++    m_ms.totals.assign(m_ms.Elements(), FESlidingElasticSurface::FaceTotals{});
+@@ -1052 +1101,18 @@
+-							// calculate the force vector
++							// Integrate actual current-area loads and the work conjugate
++                            // to the regularized slip. Store only on the primary side.
++                            if (m_fs_vreg > 0.0) {
++                                auto& sum = ss.totals[i];
++                                const double da = detJ[j]*w[j];
++                                const vec3d shear = (t + data.m_nu*pn)*da;
++                                sum.normal += pn*da;
++                                sum.normalSlip += pn*da*data.m_fsSlip.norm();
++                                sum.normalSlipX += pn*da*data.m_fsSlip.x;
++                                if (pn > sum.peakPressure) sum.peakPressure = pn;
++                                sum.area += da;
++                                sum.shear += shear;
++                                sum.magnitude += shear.norm();
++                                sum.loss -= shear*data.m_fsSlip;
++                                if (data.m_gap > sum.peakGap) sum.peakGap = data.m_gap;
++                            }
++
++                            // calculate the force vector
+@@ -1075,0 +1142 @@
++                                ss.nodalContact[se.m_lnode[k]] += vec3d(fe[k * 3], fe[k * 3 + 1], fe[k * 3 + 2]);
+@@ -1080,0 +1148 @@
++                                ms.nodalContact[me.m_lnode[k]] += vec3d(fe[(k + nseln) * 3], fe[(k + nseln) * 3 + 1], fe[(k + nseln) * 3 + 2]);
+--- a/FEBioMech/FEElasticEASShellDomain.cpp
++++ b/FEBioMech/FEElasticEASShellDomain.cpp
+@@ -245,0 +246,8 @@
++    // The EAS strain now belongs to this iterate. Use the stress actually
++    // used in the residual instead of the previous iterate's extrapolation.
++    if (GetFEModel()->GetTime().alphaf == 1.0 && !m_secant_stress) {
++        for (int gp = 0; gp < nint; ++gp) {
++            FEElasticMaterialPoint& ep = *el.GetMaterialPoint(gp)->ExtractData<FEElasticMaterialPoint>();
++            ep.m_s = (ep.m_F * S[gp] * ep.m_F.transpose()).sym() / ep.m_J;
++        }
++    }
+--- a/FEBioMech/FESolidSolver2.cpp
++++ b/FEBioMech/FESolidSolver2.cpp
+@@ -1644,0 +1645,9 @@
++        if (node.HasFlags(FENode::SHELL)) {
++            for (int j=0; j<3; ++j) {
++                const int dof = m_dofSU[j];
++                int eq = node.m_ID[dof];
++                if (eq < 0) eq = -eq-2;
++                node.set_load(dof, (eq >= 0 ? -m_Fr[eq] : 0.0));
++            }
++        }
++
+--- a/FEBioMech/FEBioMechPlot.h
++++ b/FEBioMech/FEBioMechPlot.h
+@@ -106,0 +107,32 @@
++// Per-facet integrals from FESlidingElasticInterface::LoadVector.
++template <int Quantity> class FSPlotContact : public FEPlotSurfaceData
++{
++public:
++    FSPlotContact(FEModel* m) : FEPlotSurfaceData(m, Quantity==0 ? PLT_VEC3F : PLT_FLOAT, FMT_ITEM) {
++        SetUnits(Quantity==8 ? UNIT_PRESSURE : (Quantity==3 || Quantity==6 || Quantity==7) ?
++                 UNIT_ENERGY : Quantity==4 ? UNIT_LENGTH : Quantity==5 ? UNIT_AREA : UNIT_FORCE);
++    }
++    bool Save(FESurface& surf, FEDataStream& data) override;
++};
++
++class FSPlotEASWork : public FEPlotDomainData
++{
++public:
++    FSPlotEASWork(FEModel* m) : FEPlotDomainData(m, PLT_FLOAT, FMT_ITEM) { SetUnits(UNIT_ENERGY); }
++    bool Save(FEDomain& domain, FEDataStream& data) override;
++};
++
++template <bool Bottom> class FSPlotNodalContact : public FEPlotNodeData
++{
++public:
++    FSPlotNodalContact(FEModel* m) : FEPlotNodeData(m, PLT_VEC3F, FMT_NODE) { SetUnits(UNIT_FORCE); }
++    bool Save(FEMesh& mesh, FEDataStream& data) override;
++};
++
++class FSPlotBackReaction : public FEPlotNodeData
++{
++public:
++    FSPlotBackReaction(FEModel* model) : FEPlotNodeData(model, PLT_VEC3F, FMT_NODE) { SetUnits(UNIT_FORCE); }
++    bool Save(FEMesh& mesh, FEDataStream& data) override;
++};
++
+--- a/FEBioMech/FEBioMechPlot.cpp
++++ b/FEBioMech/FEBioMechPlot.cpp
+@@ -30,0 +31 @@
++#include "FEElasticEASShellDomain.h"
+@@ -177,0 +179,103 @@
++template <int Q>
++bool FSPlotContact<Q>::Save(FESurface& surf, FEDataStream& data)
++{
++    auto* side = dynamic_cast<FESlidingElasticSurface*>(&surf);
++    if (!side) return false;
++    if (side->totals.empty()) side->totals.resize(side->Elements());
++    if (side->totals.size() != size_t(side->Elements())) return false;
++    for (const auto& f : side->totals) {
++        switch (Q) {
++        case 0: data << f.shear; break;
++        case 1: data << f.normal; break;
++        case 2: data << f.magnitude; break;
++        case 3: data << f.loss; break;
++        case 4: data << f.peakGap; break;
++        case 5: data << f.area; break;
++            case 6: data << f.normalSlip; break;
++            case 7: data << f.normalSlipX; break;
++            case 8: data << f.peakPressure; break;
++        }
++    }
++    return true;
++}
++
++template class FSPlotContact<0>;
++template class FSPlotContact<1>;
++template class FSPlotContact<2>;
++template class FSPlotContact<3>;
++template class FSPlotContact<4>;
++template class FSPlotContact<5>;
++template class FSPlotContact<6>;
++template class FSPlotContact<7>;
++template class FSPlotContact<8>;
++
++// Hyperelastic, history-independent coupons only. Evaluate the material
++// potential using the same enhanced E as the force calculation. Use separate
++// temporary material data; exporting a field must not update the solution.
++bool FSPlotEASWork::Save(FEDomain& domain, FEDataStream& data)
++{
++    auto* shell = dynamic_cast<FEElasticEASShellDomain*>(&domain);
++    if (!shell) return false;
++    FEElasticMaterial* mat = domain.GetMaterial()->ExtractProperty<FEElasticMaterial>();
++    if (!mat) return false;
++    FEMaterialPoint trial(mat->CreateMaterialPointData());
++    trial.Init();
++    FEElasticMaterialPoint& point = *trial.ExtractData<FEElasticMaterialPoint>();
++    for (int i=0; i<shell->Elements(); ++i) {
++        auto& el = static_cast<FEShellElementNew&>(shell->Element(i));
++        double e = 0.;
++        for (int j=0; j<el.GaussPoints(); ++j) {
++            const FEMaterialPoint& src = *el.GetMaterialPoint(j);
++            trial.m_index = src.m_index;
++            trial.m_elem = src.m_elem;
++            trial.m_r0 = src.m_r0;
++            trial.m_rt = src.m_rt;
++            mat3ds C = mat3dd(1) + el.m_E[j]*2;
++            double l[3];
++            vec3d v[3];
++            C.eigen2(l,v);
++            if (!(l[0] > 0 && l[1] > 0 && l[2] > 0)) return false;
++            point.m_F = dyad(v[0])*sqrt(l[0]) + dyad(v[1])*sqrt(l[1]) + dyad(v[2])*sqrt(l[2]);
++            point.m_J = sqrt(l[0]*l[1]*l[2]);
++            e += mat->StrainEnergyDensity(trial)*shell->detJ0(el,j)*el.GaussWeights()[j];
++        }
++        data << e;
++    }
++    return true;
++}
++
++// Contact-only equivalent nodal forces. The residual reaction vector
++// on a free dof also contains inertia and body loads; it is NOT this field.
++template <bool Bottom>
++bool FSPlotNodalContact<Bottom>::Save(FEMesh& mesh, FEDataStream& data)
++{
++    FEModel& model = *GetFEModel();
++    vector<vec3d> nodal(mesh.Nodes(),vec3d(0,0,0));
++    for (int k=0; k<model.SurfacePairConstraints(); ++k) {
++        auto* pair = dynamic_cast<FESlidingElasticInterface*>(model.SurfacePairConstraint(k));
++        if (!pair || !pair->IsActive()) continue;
++        for (auto* side : {&pair->m_ss, &pair->m_ms}) {
++            if (side->IsShellBottom()!=Bottom || side->nodalContact.empty()) continue;
++            if (side->nodalContact.size()!=size_t(side->Nodes())) return false;
++            for (int n=0; n<side->Nodes(); ++n)
++                nodal[side->NodeIndex(n)] += side->nodalContact[n];
++        }
++    }
++    for (const auto& v : nodal) data << v;
++    return true;
++}
++template class FSPlotNodalContact<true>;
++template class FSPlotNodalContact<false>;
++
++bool FSPlotBackReaction::Save(FEMesh& mesh, FEDataStream& data)
++{
++    const int x = GetFEModel()->GetDOFIndex("sx");
++    const int y = GetFEModel()->GetDOFIndex("sy");
++    const int z = GetFEModel()->GetDOFIndex("sz");
++    if (x < 0 || y < 0 || z < 0) return false;
++    writeNodalValues<vec3d>(mesh, data, [=](const FENode& node) {
++        return node.HasFlags(FENode::SHELL) ? node.get_load3(x,y,z) : vec3d(0,0,0);
++    });
++    return true;
++}
++
+--- a/FEBioMech/FEBioMechModule.cpp
++++ b/FEBioMech/FEBioMechModule.cpp
+@@ -883 +883,25 @@
+-	REGISTER_FECORE_CLASS(FEPlotNodeReactionForces, "reaction forces");
++	using FSPlotContact0 = FSPlotContact<0>;
++    REGISTER_FECORE_CLASS(FSPlotContact0, "fs shear vector");
++    using FSPlotContact1 = FSPlotContact<1>;
++    REGISTER_FECORE_CLASS(FSPlotContact1, "fs normal load");
++    using FSPlotContact2 = FSPlotContact<2>;
++    REGISTER_FECORE_CLASS(FSPlotContact2, "fs shear load");
++    using FSPlotContact3 = FSPlotContact<3>;
++    REGISTER_FECORE_CLASS(FSPlotContact3, "fs friction loss");
++    using FSPlotContact4 = FSPlotContact<4>;
++    REGISTER_FECORE_CLASS(FSPlotContact4, "fs peak overlap");
++    using FSPlotContact5 = FSPlotContact<5>;
++    REGISTER_FECORE_CLASS(FSPlotContact5, "fs contact area");
++    REGISTER_FECORE_CLASS(FSPlotEASWork, "fs eas energy");
++    using FSPlotContact6 = FSPlotContact<6>;
++    REGISTER_FECORE_CLASS(FSPlotContact6, "fs normal slip");
++    using FSPlotContact7 = FSPlotContact<7>;
++    REGISTER_FECORE_CLASS(FSPlotContact7, "fs normal slip x");
++    using FSPlotContact8 = FSPlotContact<8>;
++    REGISTER_FECORE_CLASS(FSPlotContact8, "fs peak pressure");
++    using FSBottomContacts = FSPlotNodalContact<true>;
++    using FSTopContacts = FSPlotNodalContact<false>;
++    REGISTER_FECORE_CLASS(FSBottomContacts, "fs back contact");
++    REGISTER_FECORE_CLASS(FSTopContacts, "fs front contact");
++    REGISTER_FECORE_CLASS(FSPlotBackReaction, "fs shell reactions");
++    REGISTER_FECORE_CLASS(FEPlotNodeReactionForces, "reaction forces");

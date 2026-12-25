@@ -5,6 +5,7 @@
     fingersim export-xml <シナリオ> -o m.xml  MuJoCo モデル（MJCF）を書き出す
     fingersim replay <run ディレクトリ>     記録を再実行して再現性（ハッシュ一致）を確認
     fingersim validate                      物理検証スイートを実行
+    fingersim fem run M0 --out <出力先>      FEBio 4.13 の試験片を実行
     fingersim catalog                       組織カタログと同梱シナリオを表示
     fingersim studio <シナリオ>             MuJoCo 純正ビューアで開く（要: pip install "fingersim[studio]"）
 
@@ -232,6 +233,9 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(prog="fingersim", description="指背腱膜（指伸展機構）シミュレータ")
     sub = parser.add_subparsers(dest="command", required=True)
+    from .fem.cli import add_parser as add_fem_parser
+
+    add_fem_parser(sub)
 
     p = sub.add_parser("serve", help="サーバを起動（ブラウザ UI 付き）")
     p.add_argument("--host", default="127.0.0.1")

@@ -1,0 +1,65 @@
+# 合成した短冊の検算用データ。設計書専用の参照値として使う。
+# 各荷重ケースは無応力状態から独立に開始する。解析解は verification.md の F01 を参照。
+reference_version: 1
+id: F01
+kind: coupon
+provenance: synthetic
+geometry:
+  length_mm: 20.0
+  width_mm: 4.0
+  thickness_mm: 0.5
+  axes: {length: x, width: y, top: z}
+  origin_mm: [0.0, 0.0, 0.0]  # 近位端の幅・厚みの中心
+  top_z_mm: 0.25
+  bottom_z_mm: -0.25
+discretization:
+  shell: q4eas
+  elements_xy: [[10, 2], [20, 4], [40, 8]]
+  solid: hex8
+  solid_layers: [2, 4, 8]
+material:
+  type: solid mixture
+  density_kg_m3: 1000.0
+  matrix: {type: neo-Hookean, E_MPa: 1.0, poisson: 0.3}
+  fibers:
+    - type: fiber-exp-pow
+      direction: [1.0, 0.0, 0.0]
+      ksi_MPa: 2.0
+      alpha: 1.0
+      beta: 2.0
+      lam0: 1.0
+      mu_MPa: 0.0
+boundary:
+  analysis: quasi_static
+  gravity_m_s2: [0.0, 0.0, 0.0]
+  contact: false
+  constrain_yz: all_nodes_both_faces_and_interior
+  proximal_x_mm: 0.0
+  distal_x_control: displacement
+  load_fractions: [0.0, 0.25, 0.5, 0.75, 1.0]
+reference:
+  area_mm2: 2.0
+  volume_mm3: 40.0
+  mass_kg: 4.0e-5  # 0.04 g
+  cases:
+    - id: compression
+      distal_displacement_mm: -1.0
+      stretch: 0.95
+      cauchy_xx_MPa: -0.0706234581301
+      fiber_cauchy_xx_MPa: 0.0
+      holding_force_x_N: -0.1412469162602
+      energy_density_MPa: 0.00173713304784
+    - id: unloaded
+      distal_displacement_mm: 0.0
+      stretch: 1.0
+      cauchy_xx_MPa: 0.0
+      fiber_cauchy_xx_MPa: 0.0
+      holding_force_x_N: 0.0
+      energy_density_MPa: 0.0
+    - id: extension
+      distal_displacement_mm: 1.0
+      stretch: 1.05
+      cauchy_xx_MPa: 0.499400353681
+      fiber_cauchy_xx_MPa: 0.435046783624
+      holding_force_x_N: 0.998800707362
+      energy_density_MPa: 0.0121944020972
