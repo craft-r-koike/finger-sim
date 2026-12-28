@@ -44,6 +44,8 @@ FEBio は整合する単位を入力側に要求する。[入力の単位指定]
 
 自由関節の計算には FEBio の [rigid revolute joint](https://github.com/febiosoftware/FEBio/blob/v4.13/FEBioMech/FERigidRevoluteJoint.cpp#L34-L52) を使う。角度制御と自由回転を同じ軸に重ねない。関節軟骨の接触圧を調べる場合は別の実験に分け、関節面形状と並進自由度、靱帯による支持を加えて再検証する。
 
+[関節面の滑り・転がりと回転中心の移動](joint-kinematics.md)に、手指の計測研究、同じ屈曲角での円弧モデルの比較、固定軸で骨面の最近点が動く例をまとめた。
+
 ## 3. 弾性膜を有限厚シェルで解く
 
 膜の伸びに加え、曲げ、表裏で異なるひずみ、厚みと慣性が必要なので、最初は FEBio の 4 節点四辺形シェル `q4eas` を用いる。比較用に `q4ans` とソリッドを用意する。両者は[厚さ方向 2 点を含む 8 点積分の定義](https://github.com/febiosoftware/FEBio/blob/v4.13/FEBioXML/FEModelBuilder.cpp#L502-L503)を持つ。極端な縦横比、ねじれ、負の要素ヤコビアンを検査する。

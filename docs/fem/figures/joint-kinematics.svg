@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="448" viewBox="0 0 1200 448" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">PIP を 10° 曲げたときの瞬間中心と接触点</title>
+  <desc id="desc">左の基節骨を固定した円弧モデルの計算例。固定軸では瞬間中心が骨頭中心に重なり、滑りは 0.716 mm。混合例では瞬間中心が骨頭中心と接触点の中間にあり、滑りは 0.358 mm。純転がりでは瞬間中心が接触点と一致し、滑りはゼロ。</desc>
+  <style>
+    text { font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans CJK JP",sans-serif; fill:#17334a; font-size:20px }
+    .heading { font-size:25px; font-weight:700 }
+    .detail { font-size:19px; fill:#41596c }
+    .number { font-size:23px; font-weight:600; font-variant-numeric:tabular-nums }
+    .head { fill:#e1f0fa; stroke:#4689b9; stroke-width:1.8 }
+    .base { fill:#fcebdc; stroke:#c57737; stroke-width:1.8 }
+    .head-path,.base-path { fill:none; stroke-width:6; stroke-linecap:round }
+    .head-path { stroke:#116eab }
+    .base-path { stroke:#bd5918 }
+    .normal { fill:none; stroke:#5b7281; stroke-width:1.6; stroke-dasharray:5 4 }
+    .locus { fill:none; stroke:#92386c; stroke-width:2; stroke-dasharray:3 3 }
+  </style>
+  <defs>
+    <!-- 矢状面の円弧。基節骨頭 4.1 mm、中節骨底 5.4 mm、21 px/mm。掌側が下。 -->
+    <g id="head">
+      <path class="head" d="M-125-43 C-68-43 -51-86.1 0-86.1 A86.1 86.1 0 0 1 0 86.1 C-51 86.1 -68 43 -125 43"/>
+      <path d="M-125 0H-22" stroke="#82b0cf" stroke-dasharray="6 4" stroke-width="1.6"/>
+      <text x="-114" y="-12" style="fill:#155887">P1</text>
+    </g>
+    <g id="base">
+      <path class="base" d="M243-39 C155-39 145-98 81-93 Q74-92 72.892-86.869 A113.4 113.4 0 0 1 72.892 86.869 Q74 92 81 93 C145 98 155 39 243 39"/>
+      <path d="M125 0H243" stroke="#d79d70" stroke-dasharray="6 4" stroke-width="1.6"/>
+      <path d="M114 0H124" stroke="#bd5918" stroke-width="2"/>
+    </g>
+    <path id="origin" d="M-13 0H13M0-13V13" stroke="#385568" stroke-width="2.7"/>
+    <path id="instant" d="M0-10 10 0 0 10 -10 0Z" fill="#92386c" stroke="white" stroke-width="1.4"/>
+    <circle id="contact" r="5.5" fill="#112637" stroke="white" stroke-width="1.7"/>
+  </defs>
+  <rect width="1200" height="448" fill="white"/>
+  <text x="24" y="35" class="heading">同じ 10° の屈曲で比べる</text>
+  <text x="1176" y="34" text-anchor="end" class="detail">PIP の円弧モデル　上が背側、下が掌側</text>
+  <g transform="translate(0 73)">
+    <use xlink:href="#origin" transform="translate(80) scale(.78)"/>
+    <text x="100" y="7">骨頭中心 O</text>
+    <use xlink:href="#instant" x="289"/>
+    <text x="308" y="7">瞬間中心 I</text>
+    <use xlink:href="#contact" x="493"/>
+    <text x="509" y="7">接触点 K</text>
+    <path d="M686 0h28" class="head-path"/>
+    <text x="726" y="7">骨頭上の軌跡</text>
+    <path d="M937 0h28" class="base-path"/>
+    <text x="977" y="7">骨底上の軌跡</text>
+  </g>
+  <path d="M24 101H1176 M400 120V426 M800 120V426" stroke="#d0dce4" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="200" y="140" class="heading">固定軸</text>
+    <text x="600" y="140" class="heading">滑りと転がり</text>
+    <text x="1000" y="140" class="heading">純転がり</text>
+  </g>
+  <!-- φ = kθ。骨底中心は (r−R)e、瞬間中心は (R−r)(k−1)e、接触点は re。 -->
+  <g transform="translate(150 253)">
+    <use xlink:href="#head"/>
+    <use xlink:href="#base" transform="translate(-26.885 -4.741) rotate(10)"/>
+    <text x="171" y="15" style="fill:#98491b">P2</text>
+    <path d="M0 0L84.792 14.951" class="normal"/>
+    <path d="M82.1 0A82.1 82.1 0 0 1 80.853 14.257" class="head-path"/>
+    <use xlink:href="#origin"/>
+    <use xlink:href="#instant"/>
+    <use xlink:href="#contact" x="84.792" y="14.951"/>
+  </g>
+  <g transform="translate(550 253)">
+    <use xlink:href="#head"/>
+    <g transform="translate(-24.585 -11.869) rotate(10)">
+      <use xlink:href="#base"/>
+      <path d="M117.4 0A117.4 117.4 0 0 1 112.982 31.905" class="base-path"/>
+    </g>
+    <text x="171" y="8" style="fill:#98491b">P2</text>
+    <path d="M0 0L77.538 37.432" class="normal"/>
+    <path d="M82.1 0A82.1 82.1 0 0 1 73.935 35.693" class="head-path"/>
+    <path d="M43.05 0A43.05 43.05 0 0 1 38.769 18.716" class="locus"/>
+    <use xlink:href="#origin"/>
+    <use xlink:href="#instant" x="38.769" y="18.716"/>
+    <use xlink:href="#contact" x="77.538" y="37.432"/>
+  </g>
+  <g transform="translate(950 253)">
+    <use xlink:href="#head"/>
+    <g transform="translate(-20.434 -18.103) rotate(10)">
+      <use xlink:href="#base"/>
+      <path d="M117.4 0A117.4 117.4 0 0 1 100.059 61.409" class="base-path"/>
+    </g>
+    <text x="171" y="2" style="fill:#98491b">P2</text>
+    <path d="M0 0L64.447 57.095" class="normal"/>
+    <path d="M82.1 0A82.1 82.1 0 0 1 61.453 54.442" class="head-path"/>
+    <path d="M86.1 0A86.1 86.1 0 0 1 64.447 57.095" class="locus"/>
+    <use xlink:href="#origin"/>
+    <use xlink:href="#instant" transform="translate(64.447 57.095) scale(1.45)"/>
+    <use xlink:href="#contact" x="64.447" y="57.095"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="200" y="386" class="number">滑り 0.716 mm</text>
+    <text x="600" y="386" class="number">滑り 0.358 mm</text>
+    <text x="1000" y="386" class="number">滑り 0 mm</text>
+    <text x="200" y="418" class="detail">瞬間中心は骨頭中心に固定</text>
+    <text x="600" y="418" class="detail">瞬間中心は O と K の中点</text>
+    <text x="1000" y="418" class="detail">瞬間中心と接触点が一致</text>
+  </g>
+</svg>
