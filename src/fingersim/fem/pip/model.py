@@ -475,10 +475,12 @@ def traction_weights(section):
 
 
 class PipDeck(Deck):
-    def __init__(self, case):
-        super().__init__(case)
+    def __init__(self, case, *, drive=None):
+        clock = drive if drive is not None else case
+        super().__init__(clock)
+        self.case = case
         solver = self.root.find("Control/solver")
-        if case.dynamic and case.increment == 2:
+        if drive is None and case.dynamic and case.increment == 2:
             self.root.find("Control/time_steps").text = str(round(case.times[-1] / case.times[1]))
         tag(solver.find("qn_method"), "max_ups", 0)
         solver.find("max_refs").text = "60"
@@ -486,14 +488,14 @@ class PipDeck(Deck):
             tag(solver, "ls_check_jacobians", 1)
         stepper = tag(self.root.find("Control"), "time_stepper")
         tag(stepper, "max_retries", 6)
-        tag(stepper, "dtmin", case.times[1] / 64)
-        tag(stepper, "dtmax", 0, lc=self.curve(case.times, np.full(len(case.times), case.times[1])))
+        tag(stepper, "dtmin", clock.times[1] / 64)
+        tag(stepper, "dtmax", 0, lc=self.curve(clock.times, np.full(len(clock.times), clock.times[1])))
         tag(stepper, "aggressiveness", 1)
         tag(stepper, "dtforce", 1)
         self.rigid = tag(self.root, "Rigid")
         self.root.remove(self.rigid)
         self.root.insert(list(self.root).index(self.loads), self.rigid)
-        self.ramp = self.curve(case.times, case.forces)
+        self.ramp = self.curve(clock.times, clock.forces)
         self.sheets = {}
         self.attachment = None
         self.supports = []
@@ -502,10 +504,10 @@ class PipDeck(Deck):
         self.ties = []
         self.contacts = {}
         self.curve_cache = {}
-        self.times = case.times
-        self.angles = case.angles
-        self.forces = case.forces
-        self.base_indices = np.arange(len(case.times))
+        self.times = clock.times
+        self.angles = case.angles if drive is None else None
+        self.forces = clock.forces
+        self.base_indices = np.arange(len(clock.times))
 
     def set_steps(self, times, indices):
         """追加された刻みでは、FEBio に渡した線形補間の境界条件を復元する。"""
@@ -541,7 +543,7 @@ class PipDeck(Deck):
     def bone(self, bone):
         return self.bone_mesh(contact_bone(bone.name, self.case.bone_level))
 
-    def bone_mesh(self, bone):
+    def bone_mesh(self, bone, *, prescribe=True):
         name = bone.name
         mid = len(self.mat) + 1
         mat = tag(self.mat, "material", type="rigid body", id=mid, name=name)
@@ -559,7 +561,7 @@ class PipDeck(Deck):
         for axis in "xyzuvw":
             if axis != "v" or name == "p1":
                 tag(bc, f"R{axis}_dof", 1)
-        if name == "p2":
+        if name == "p2" and prescribe:
             rot = tag(self.rigid, "rigid_bc", type="rigid_rotation")
             tag(rot, "rb", mid)
             tag(rot, "dof", "Rv")
@@ -680,9 +682,9 @@ class PipDeck(Deck):
                 self.force(ids[w == value], -share * value, bottom)
             self.grips.append((ids, bottom, w * share))
 
-    def pair(self, name, a, b, *, mu=0.0, reverse=False):
+    def pair(self, name, a, b, *, mu=0.0, reverse=False, penalty_scale=1.0):
         """接触の主面・相手面ごとに親要素と表裏を対応させる。"""
-        factor = (9.0 if self.case.volar else 14.0) * self.case.penalty
+        factor = (9.0 if self.case.volar else 14.0) * self.case.penalty * penalty_scale
         # 自動係数は表面積 / 親要素体積に比例する。HEX8 の層数に依存しないよう補正。
         penalty = 1.5 * factor / max(1, self.case.layers)
         if self.case.layer_spacing == "graded":
@@ -753,7 +755,7 @@ class PipDeck(Deck):
                 "fs front contact",
                 "element kinetic energy",
             ]
-            if not self.case.volar:
+            if "carriage" in self.pieces:
                 fields += ["rigid force", "rigid torque"]
             if self.case.slip_x:
                 fields.append("fs normal slip x")

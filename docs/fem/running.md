@@ -34,6 +34,16 @@ export FEBIO4_CONTACT="$HOME/febio-build-contact/solver/run"
 
 リポジトリ直下から実行する。既存の試行を上書きしないので、再試行には新しい出力名を使う。
 
+### 腱張力から PIP の角度を求める
+
+現在は掌側板と両側の側副靱帯を含む。[過伸展試験](pip-restraints.md)は `--extension-test`、支持組織を省いた旧条件は `--supports none` で指定できる。
+
+[自由運動の入力と再生](pip-drive.md)を参照。下の例は接触修正版 R5 を使い、屈筋と伸筋を同じ骨に取り付けた 3 条件を解く。Linux では `--solver febio4-contact` を指定する。
+
+```powershell
+uv run --frozen --extra fem fingersim fem pip-drive reports/fem/drive --compare --solver wsl-contact
+```
+
 <a id="pip"></a>
 
 ### 右示指の PIP 関節（M2）

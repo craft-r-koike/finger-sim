@@ -104,7 +104,13 @@ def batches(root):
                 # 保存済みの旧形式は同じ XML を再生成して厳しい検査を適用する。
                 options.setdefault("contact_fields", 1)
                 options.setdefault("max_augmentations", 25)
-            if options.get("test") == "P01":
+            if options.get("test") == "PIP-free":
+                from .pip.drive import DriveCase
+
+                options.setdefault("supports", "none")  # 受動支持組織を導入する前の入力
+                options.setdefault("plate_contact", "plate")
+                case = DriveCase(**options)
+            elif options.get("test") == "P01":
                 from .pip.model import PipCase
 
                 if options.get("level") and options.get("variant") != "flexors":
@@ -125,7 +131,7 @@ def execute(root: Path, solver: str | None, threads: int, timeout: float | None)
     if timeout is None:
         timeout = (
             14400
-            if any(c.test == "P01" for _, c, _ in pending)
+            if any(c.test in {"P01", "PIP-free"} for _, c, _ in pending)
             else 3600
             if any(c.test == "F09" for _, c, _ in pending)
             else 180
@@ -273,7 +279,8 @@ def export(job, deck, fields, signals, checks, hdf5):
 
     results = job / "results"
     results.mkdir(exist_ok=True)
-    t = deck.times if deck.case.test == "P01" else deck.case.times
+    pip = deck.case.test in {"P01", "PIP-free"}
+    t = deck.times if pip else deck.case.times
     first = "time_s" if deck.case.dynamic else "load_parameter"
     with (results / "series.csv").open("w", newline="", encoding="utf-8") as fp:
         writer = csv.writer(fp)
@@ -295,13 +302,13 @@ def export(job, deck, fields, signals, checks, hdf5):
             components="xx yy zz xy yz xz",
         )
         h.create_dataset(first, data=t)
-        if deck.case.test == "P01":
+        if pip:
             h.create_dataset("mandatory_state", data=deck.base_indices)
             h.create_dataset("angle_deg", data=deck.angles)
             h.create_dataset("reference_nodes_mm", data=np.concatenate([p[0] for p in deck.pieces.values()]))
         for name, (xyz, ids, faces) in deck.pieces.items():
             g = h.create_group("mesh/" + name)
-            if deck.case.test == "P01" and name in deck.deformable:
+            if pip and name in deck.deformable:
                 sheet = deck.deformable[name]
                 xyz = sheet.reference[-len(ids) :].reshape(-1, 3)
                 g.create_dataset("reference_layers_mm", data=sheet.reference)
@@ -330,7 +337,7 @@ def export(job, deck, fields, signals, checks, hdf5):
             ds.attrs["vreg_mm_s"] = float(contact.findtext("fs_vreg", "0"))
         for (name, idx), a in fields.items():
             h.create_dataset(f"fields/{name}/{idx}", data=a, chunks=(1, *a.shape[1:]), compression="lzf")
-        if deck.case.test == "P01":
+        if pip:
             from .contact_metrics import axial_fields
             from .pip.mechanics import history as pip_history
             from .pip.mechanics import surface_strain
@@ -338,7 +345,8 @@ def export(job, deck, fields, signals, checks, hdf5):
             from .solid import Solid
 
             h.attrs["strain"] = "derived material line strain = length / initial length - 1"
-            for i, (name, grid) in enumerate(pip_history(deck, fields).items(), 1):
+            for name, grid in pip_history(deck, fields).items():
+                i = list(deck.pieces).index(name) + 1
                 transverse = deck.sheets[name].axis == 1
                 stress, strain = axial_fields(Solid(grid, None), "sheath" if transverse else name, fields["stress", i])
                 g = h.create_group("derived/" + name)
@@ -400,11 +408,12 @@ def read_trial(job, c, meta) -> Trial:
     if worker.digest(job / "input/model.feb") != meta["input_sha256"]:
         raise ValueError("入力のハッシュ不一致")
     deck = make_deck(c)
-    if c.test == "P01" and (
+    pip = c.test in {"P01", "PIP-free"}
+    if pip and (
         meta.get("units") != ["N", "mm", "s", "t"] or meta["elements"] != deck.ne or meta.get("nodes") != deck.n
     ):
-        raise ValueError("P01 の単位またはメッシュ数が一致しません")
-    if c.test == "P01":
+        raise ValueError(f"{c.test} の単位またはメッシュ数が一致しません")
+    if pip:
         row["nodes"] = deck.n
     if (job / "input/model.feb").read_bytes() != deck.xml():
         raise ValueError("入力と検査器のモデル版が一致しません")
@@ -444,7 +453,7 @@ def read_trial(job, c, meta) -> Trial:
         if name in info["files"] and worker.digest(raw / name) != info["files"][name]:
             raise ValueError(f"{name} のハッシュ不一致")
     log = (raw / "solve.log").read_text(encoding="utf-8", errors="replace")
-    if c.test == "P01":
+    if pip:
         # 最終の失敗を再試行として数えない。未完了条件にも実測の計算規模を残す。
         row.update(
             retries=log.count("Retrying time step."),
@@ -494,11 +503,14 @@ def read_trial(job, c, meta) -> Trial:
     if set(info["files"]) != {"console.txt", "solve.log", "solve.xplt"}:
         raise ValueError("一次出力が欠落")
     times = c.times
-    if c.test == "P01":
-        from .pip.metrics import analyse
-        from .pip.pressure import verify_rules
+    if pip:
+        if c.test == "P01":
+            from .pip.metrics import analyse
+            from .pip.pressure import verify_rules
 
-        verify_rules(deck, log)
+            verify_rules(deck, log)
+        else:
+            from .pip.drive import analyse
         times, indices = xplt.state_times(raw / "solve.xplt", times)
         deck.set_steps(times, indices)
         row["extra_steps"] = len(times) - len(c.times)
@@ -506,12 +518,12 @@ def read_trial(job, c, meta) -> Trial:
     row.update(log_stats(log, len(times) - 1))
     fields = xplt.read(raw / "solve.xplt", times, deck=deck)
     values, checks, series = check_deck(deck, fields)
-    if len(deck.contact) and c.test != "P01":
+    if len(deck.contact) and not pip:
         result = contact_iterations(log, row["steps"], deck.contact)
         checks["contact_iterations"] = result
         row["max_contact_iterations"] = result["max_iterations"]
         row["unconverged_contact_steps"] = len({v["step"] for v in result["violations"]})
-    if c.test in {"F07", "F08", "F09", "P01"}:
+    if pip or c.test in {"F07", "F08", "F09"}:
         checks["final_equilibrium"] = equilibrium_residual(log, times)
         row["peak_equilibrium_norm_N"] = checks["final_equilibrium"]["max_norm_N"]
     row["metrics"] = values

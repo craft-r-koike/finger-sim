@@ -6,6 +6,10 @@
 
 ## M2　右示指 PIP
 
+[掌側板・側副靱帯の検証](../pip-restraints.md)の [組織の有無](pip-restraints/extension.csv)、[荷重・線維剛性の対照](pip-restraints/stiffness.csv)、[独立した接触縁の検査](pip-restraints/surface-overlap.csv)を分けて収録した。角度は屈曲正。支持部の弾性モーメントは N·mm。組織がない場合は該当する力と伸長比の列を空欄にした。
+
+[腱張力による自由運動](../pip-drive.md)の [pip-drive-motion.csv](pip-drive-motion.csv) は、接触修正版 R5 で解いた荷重切替・伸筋低荷重・無荷重の全保存状態。角度は中節骨の節点変位から復元した。下記の角度指定試験とは別集計。
+
 [再検証の記録と集計範囲](../m2-checkpoint.md)を参照。以下の 3 ディレクトリは初回の表と分けて扱う。
 
 - [refinement](refinement/manifest.json) は 28 系列の試行名、重複を除いた試行、比較、面圧、運動、条件別の集計を含む。ハッシュは CSV のバイト列に対する SHA-256。

@@ -99,13 +99,19 @@ def onset(angle, force):
 
 
 def overlap_limit(d, name):
+    if name.startswith("plate_"):
+        return 0.05 * d.sheets["volar_plate"].h
+    if name.startswith("collateral_"):
+        h = d.sheets["collateral_radial"].h
+        return 0.05 * (min(h, d.sheets["retinaculum_radial"].h) if name == "collateral_retinaculum" else h)
     if name == "fdp_a3":
         return 0.05 * d.sheets["a3"].h
     if name.startswith("fds"):
         return 0.05 * d.sheets["fds_radial"].h
     if d.case.reverse:
         return 0.05 * min(s.h for s in d.sheets.values())
-    return np.concatenate([np.full(s.surface().size // 4, min(0.05, 0.05 * s.h)) for s in d.sheets.values()])
+    dorsal = getattr(d, "dorsal_sheets", d.sheets)
+    return np.concatenate([np.full(s.surface().size // 4, min(0.05, 0.05 * s.h)) for s in dorsal.values()])
 
 
 def through_forces(sheet, fields, grid):
@@ -175,6 +181,9 @@ def contact(d, f, s, checks, metrics, positions):
     count = len(d.times)
     start = d.base_indices[d.case.preload]
     tip = d.angles.argmax()
+    free = d.case.test == "PIP-free"
+    # 自由運動では最大角を境に一度だけ反転するとは限らない。
+    branches = {"motion": slice(None)} if free else {"flexion": slice(start, tip + 1), "extension": slice(tip, None)}
     loss_total = []
     for j, name in enumerate(d.contacts):
         group = 2 * j + 1
@@ -225,7 +234,6 @@ def contact(d, f, s, checks, metrics, positions):
             # 二組を足し合わせない。元の P95 は引き続き主面の現在面積から求める。
             s[name + "_secondary_p95_MPa"] = percentile95(second["normal load"], second["contact area"])
         resultant = norm(primary, axis=1)
-        branches = {"flexion": slice(start, tip + 1), "extension": slice(tip, None)}
         s[name + "_resultant_N"] = resultant
         vector(s, name + "_force", other if d.case.reverse and name != "fds_p2" else primary, "N")
         total = load.sum(1)
@@ -262,19 +270,24 @@ def contact(d, f, s, checks, metrics, positions):
         loss_total.append(loss.sum())
         metrics[name + "_peak_load_N"] = float(total.max())
         metrics[name + "_cycle_slip_mm"] = float(path[-1])
-        metrics[name + "_flexion_slip_mm"] = float(path[tip])
-        metrics[name + "_extension_slip_mm"] = float(path[-1] - path[tip])
+        if free:
+            delta = np.diff(d.angles, prepend=d.angles[0])
+            metrics[name + "_flexion_slip_mm"] = float(ds[delta > 0].sum())
+            metrics[name + "_extension_slip_mm"] = float(ds[delta < 0].sum())
+        else:
+            metrics[name + "_flexion_slip_mm"] = float(path[tip])
+            metrics[name + "_extension_slip_mm"] = float(path[-1] - path[tip])
         metrics[name + "_peak_area_mm2"] = float(area.sum(1).max())
         metrics[name + "_peak_pressure_MPa"] = float(pressure.max())
         if name.endswith("_dorsal") and not d.case.reverse:
             offset = 0
-            for k, sheet in d.sheets.items():
+            for k, sheet in getattr(d, "dorsal_sheets", d.sheets).items():
                 n = sheet.surface().size // 4
                 s[k + "_" + name[:2] + "_normal_N"] = load[:, offset : offset + n].sum(1)
                 s[k + "_" + name[:2] + "_area_mm2"] = area[:, offset : offset + n].sum(1)
                 offset += n
     metrics["friction_N_mm"] = float(sum(loss_total))
-    if d.case.volar:
+    if "fdp" in d.sheets:
         push = through_forces(d.sheets["fdp"], f, positions["fdp"])
         shared = (push[:, :, 1:-1, 1:-1] > 1e-6).all(axis=1)
         count = s["fdp_double_contact_nodes"] = shared.sum((1, 2))

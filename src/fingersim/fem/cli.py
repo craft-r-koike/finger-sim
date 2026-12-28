@@ -100,7 +100,16 @@ def _prepare_or_run(args, cases):
 
 
 def command(args: argparse.Namespace) -> int:
-    if args.action in {"converge", "view"} and next(jobs.batches(args.directories[0]))[1].test == "P01":
+    test = next(jobs.batches(args.directories[0]))[1].test if args.action in {"converge", "view"} else None
+    if test == "PIP-free":
+        if args.action != "view" or len(args.directories) != 1 or args.reference:
+            raise ValueError("自由運動は pip-drive --compare で対照を同時作成し、view に 1 バッチ指定します")
+        from .pip.drive_study import render
+
+        render(args.directories[0], args.out)
+        print(args.out)
+        return 0
+    if test == "P01":
         if args.action == "converge":
             from .pip.comparison import assess as assess_pip
 
@@ -131,6 +140,10 @@ def command(args: argparse.Namespace) -> int:
             import h5py  # noqa: F401
         except ImportError as exc:
             raise ValueError("HDF5 には uv sync --extra fem が必要です") from exc
+    if args.action == "pip-drive":
+        from .pip.drive_study import run
+
+        return int(not run(args))
     if args.action == "pip-study":
         from .pip import study as pip_study
 
@@ -292,7 +305,7 @@ def add_parser(sub):
         default="realtime",
         help="検算の合否だけを見る場合は stability。時間比は常に報告",
     )
-    replay = actions.add_parser("view", help="F07〜F09 または P01 の解析を HTML で再生")
+    replay = actions.add_parser("view", help="F07〜F09、P01、PIP 自由運動の解析を HTML で再生")
     replay.add_argument("directories", nargs="+", type=Path, help="検査済みバッチディレクトリ")
     replay.add_argument("--out", type=Path, required=True, help="保存する新しい .html")
     replay.add_argument(
@@ -530,13 +543,37 @@ def add_parser(sub):
     pip_mode.add_argument("--prepare-only", action="store_true", help="試験計画と入力を作成")
     pip_mode.add_argument("--collect-only", action="store_true", help="試験計画に従い XPLT とログから再集計")
     pips.add_argument("--out", type=Path, help="新しい集計ディレクトリ。省略時は入力下の analysis")
-    for p in (actions.choices["run"], solve, study, pips):
+    drive = actions.add_parser("pip-drive", help="PIP 自由運動。屈筋腱・伸筋腱の張力から角度を求める")
+    drive.add_argument("directory", type=Path, help="入力と計算結果を置く新しいディレクトリ")
+    drive.add_argument("--fdp", type=float, help="深指屈筋腱の最大近位荷重 [N]（既定 0.60）")
+    drive.add_argument("--fds", type=float, help="浅指屈筋腱の一束あたりの最大近位荷重 [N]（既定 0.18）")
+    drive.add_argument("--extensor", type=float, help="伸筋の共通把持部の最大近位荷重 [N]（既定 0.68）")
+    drive.add_argument("--duration", type=float, help="荷重履歴の長さ [s]（既定 0.24）")
+    drive.add_argument("--steps", type=int, help="時間増分数（既定 80、自動細分あり）")
+    drive.add_argument("--damping", type=float, help="受動回転ダンパ [N mm s/rad]（既定 1.2）")
+    drive.add_argument("--supports", choices=("all", "plate", "collaterals", "none"),
+                       help="掌側板と左右の側副靱帯、掌側板のみ、側副靱帯のみ、両方なし（既定 all）")
+    drive.add_argument("--plate-scale", type=float, help="掌側板の引張線維の剛性倍率（既定 1）")
+    drive.add_argument("--collateral-scale", type=float, help="左右の側副靱帯の引張線維の剛性倍率（既定 1）")
+    drive.add_argument("--plate-contact", choices=("fds", "plate"), help="浅指屈筋腱と掌側板の接触主面（既定 fds）")
+    protocol = drive.add_mutually_exclusive_group()
+    protocol.add_argument("--stiffness-test", action="store_true",
+                          help="両組織を付けたまま基準、伸筋半荷重、引張線維の剛性2倍を比較")
+    protocol.add_argument("--extension-test", action="store_true",
+                          help="伸筋だけを引いて保持・除荷し、掌側板と側副靱帯の有無を4条件で比較")
+    protocol.add_argument("--compare", action="store_true", help="伸筋を弱いままにした対照と無荷重を加え、運動を比較")
+    protocol.add_argument("--profile", type=Path, help="時刻・FDP・FDS 各束・伸筋の荷重 CSV")
+    mode = drive.add_mutually_exclusive_group()
+    mode.add_argument("--prepare-only", action="store_true", help="入力だけを作成")
+    mode.add_argument("--collect-only", action="store_true", help="保存済みの一次出力から再検査・再生画面生成")
+    drive.add_argument("--out", type=Path, help="集計用の新規ディレクトリ（既定は入力下の analysis）")
+    for p in (actions.choices["run"], solve, study, pips, drive):
         p.add_argument("--solver", help="febio4 のパス。Windows の WSL Ubuntu は wsl、接触修正版は wsl-contact")
-        p.add_argument("--threads", type=int, default=4 if p in (study, pips) else 1)
+        p.add_argument("--threads", type=int, default=4 if p in (study, pips, drive) else 1)
         p.add_argument(
             "--timeout",
             type=float,
-            help="1 試行の制限時間 [s]。pip-study は 57600、P01 は 14400、F09 は 3600、その他は 180",
+            help="1 試行の制限時間 [s]。pip-study は 57600、P01・pip-drive は 14400、F09 は 3600、その他は 180",
         )
         p.add_argument("--fields", action="store_true", help="HDF5 を併せて出力（fem extra）")
     p = actions.add_parser("inspect", help="保存した一次出力で再検査")

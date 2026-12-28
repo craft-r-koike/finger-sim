@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>右示指 PIP ｜ 腱張力による自由運動</title>
+    <style>/* drive.css */</style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">FINGERSIM　/　FEBio 4.13</p>
+          <h1>腱張力による PIP 自由運動</h1>
+        </div>
+        <p>右示指　·　2層立体　·　計算結果の再生</p>
+      </header>
+      <div id="cases" role="group" aria-label="計算条件"></div>
+      <div id="error" role="alert" hidden></div>
+      <div class="layout">
+        <section class="main-panel">
+          <div class="stage">
+            <canvas id="model" aria-label="右示指の基節骨・中節骨と腱の三次元形状"></canvas>
+            <canvas id="labels" aria-hidden="true"></canvas>
+            <div class="readout">
+              <span id="angleLabel">屈曲角</span><strong id="angle">—</strong>
+            </div>
+            <div class="views" role="group" aria-label="視点">
+              <button data-view="side">側面</button><button data-view="3d">斜め</button>
+              <button data-view="back">背側</button><button data-view="palm">掌側</button>
+            </div>
+            <button id="focus" aria-pressed="false">支持部を拡大</button>
+            <div class="legend" aria-label="表示する組織">
+              <label><input type="checkbox" id="dorsal" checked />伸筋側</label>
+              <label><input type="checkbox" id="fdp" checked />深指屈筋腱</label>
+              <label><input type="checkbox" id="fds" checked />浅指屈筋腱</label>
+              <label><input type="checkbox" id="a3" checked />A3 腱鞘</label>
+              <label><input type="checkbox" id="volar_plate" checked />掌側板</label>
+              <label><input type="checkbox" id="collateral_radial" checked />橈側側副靱帯</label>
+              <label><input type="checkbox" id="collateral_ulnar" checked />尺側側副靱帯</label>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="reset" aria-label="先頭へ">先頭</button>
+            <button id="play" disabled>再生</button>
+            <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="保存時刻" />
+            <output id="time" for="scrub">—</output>
+            <select id="speed" aria-label="再生速度">
+              <option value="0.025">×0.025</option>
+              <option value="0.05" selected>×0.05</option>
+              <option value="0.1">×0.1</option>
+              <option value="0.25">×0.25</option>
+              <option value="1">×1</option>
+            </select>
+          </div>
+          <div class="jumps">
+            <button id="peak"><span id="peakLabel">最大屈曲</span>　<span id="peakValue">—</span></button>
+            <button id="end">終了時　<span id="endValue">—</span></button>
+          </div>
+        </section>
+        <aside>
+          <section>
+            <h2><span>入力</span> 腱の近位引張力 <small>N</small></h2>
+            <div class="keys" id="forceKeys"></div>
+            <canvas id="forcePlot" class="plot" aria-label="各腱に与えた荷重の時系列"></canvas>
+          </section>
+          <section>
+            <h2><span>出力</span> PIP 角度 <small>°　負は過伸展</small></h2>
+            <div class="keys" id="angleKeys"></div>
+            <canvas id="anglePlot" class="plot" aria-label="実変位から求めた各試験の屈曲角の時系列"></canvas>
+          </section>
+        </aside>
+      </div>
+      <section id="resistance">
+        <h2>中節骨に返る弾性モーメント <small>N·mm　正は屈曲方向</small></h2>
+        <div class="moments" id="moments"></div>
+      </section>
+      <p id="description"></p>
+      <details>
+        <summary>この時刻の計算値とモデルの仮定</summary>
+        <div class="detail-grid"><dl id="values"></dl>
+          <p>基節骨を固定し、中節骨の屈伸軸を自由にした動解析。矢印は近位側の引張力。伸筋側は中央索と側索の共通把持部に加えた合計を表示し、浅指屈筋腱（FDS）は各束の荷重を表示。
+          深指屈筋腱（FDP）の遠位断面と側索の遠位端は中節骨に追従する試験用の支持。A3 と横支靱帯の掌側縁は基節骨側で支持。受動回転ダンパは <span id="damping"></span> N·mm·s/rad。
+          断面張力は初期 x = −8 mm の材料断面の応力から算出。支持組織の弾性モーメントは遠位端の材料応答から求め、接触力と慣性項を除いた。線維剛性は <span id="scales"></span>。物性・支持・減衰は試験用の仮定。接触面の縁には局所的なめり込みが残り、実際の可動域や損傷の判定には使えない。チェック欄は表示だけを切り替える。</p>
+        </div>
+      </details>
+      <footer>
+        骨形状　<a href="https://doi.org/10.1007/s10439-024-03560-7">Munyebvu et al. (2024), OpenHands</a>
+        · <a href="https://github.com/abel-research/OpenHands/tree/576d5908a453a51f26999f6ec6ecbfb3fba97ee6">右示指の平均形状</a>
+        を切り出し、座標変換 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      </footer>
+    </main>
+    <script id="data" type="application/json"><!-- DATA --></script>
+    <script>/* scene.js */</script>
+    <script>/* drive.js */</script>
+  </body>
+</html>

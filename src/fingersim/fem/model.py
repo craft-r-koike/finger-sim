@@ -435,6 +435,10 @@ class Deck:
 
 
 def make_deck(case: Case) -> Deck:
+    if case.test == "PIP-free":
+        from .pip.drive import DriveDeck
+
+        return DriveDeck(case)
     if case.test == "P01":
         from .pip.model import make_pip
 

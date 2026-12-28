@@ -556,6 +556,14 @@ finger-sim/
 
 ## FEBio による材料・接触試験
 
+**[掌側板と側副靱帯による過伸展の抑制](docs/fem/pip-restraints.md)** を調べるには `uv run --frozen --extra fem fingersim fem pip-drive reports/fem/extension --extension-test --solver wsl-contact` を実行します。伸筋だけを引き、荷重を保ってから放します。4種類の組織構成を `reports/fem/extension/analysis/drive.html` で比較できます。PIP の回転に角度制限は設けていません。
+
+**[腱張力で PIP を動かす](docs/fem/pip-drive.md)** には、屈筋側と伸筋側を一つのモデルで解く `pip-drive` を使います。中節骨の屈伸角度は自由です。実行後に `reports/fem/drive/analysis/drive.html` を開くと、3D の動きと荷重・角度の履歴を確認できます。下の例は Windows と WSL Ubuntu の接触修正版 R5 を使います。
+
+```powershell
+uv run --frozen --extra fem fingersim fem pip-drive reports/fem/drive --compare --solver wsl-contact
+```
+
 **[M2 の右示指 PIP 関節](docs/fem/pip.md)** では、CT に基づく平均骨形状に腱と靱帯を配置し、0→90→0° の往復で深指・浅指屈筋腱の滑走と A3 腱鞘の伸びを調べます。[実行手順](docs/fem/running.md#pip)で作る単一の HTML から、3D、横断面・縦断面、材料点の両面接触、張力対照、シェルと立体の比較を確認できます。[局所面圧と中央索の付着部の再検証](docs/fem/pip-refinement.md)では、面内の貫入、腱どうしの接触、支持層の圧縮を調べました。分割や接触係数への依存が残るため、M2 は未達です。
 
 厚みと質量のある弾性シェルについて、同一シェルの両面接触、往復滑走、二本の腱から腱鞘への力の伝達を動解析できます。深側の腱だけを引き、浅側の腱にかかる表裏の力と腱鞘の伸びを観察します。接触試験 F07〜F09 は [FEBio 4.13.0 の専用修正版](docs/fem/running.md)と PARDISO を使用します。既存の対話画面は MuJoCo のままです。
