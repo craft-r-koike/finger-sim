@@ -14,7 +14,9 @@ import numpy as np
 from ..model import Deck, tag
 from ..solid import end_weights, extrude
 from . import CONTACT_TANGENTS, edge_spacing
-from .geometry import bones, central_footprint, central_seat, contact_bone, footprints, rotate
+from .distal import extend_fdp, terminal_tendon
+from .geometry import bones, central_footprint, central_seat, contact_bone, dip_origin, footprints, rotate
+from .ip_restraints import oblique_ligaments
 
 VARIANTS = ("intact", "central-release", "triangle-release", "transverse-release", "flexors")
 STOPS = (0, 15, 30, 40, 45, 60, 75, 90)
@@ -551,15 +553,17 @@ class PipDeck(Deck):
         tag(mat, "E", 12000)
         tag(mat, "v", 0.3)
         tag(mat, "override_com", 1)
-        tag(mat, "center_of_mass", "0,0,0")
+        tag(mat, "center_of_mass", getattr(self, "dip_axis", dip_origin()) if name == "p3" else "0,0,0")
         ids = np.arange(len(bone.vertices)) + self.n + 1
         tri = ids[bone.faces]
         self.mesh_part(name, bone.vertices, ids, tri, tri, "tri3", 0.05)
         self.bone_ids[name] = ids
         bc = tag(self.rigid, "rigid_bc", type="rigid_fixed")
         tag(bc, "rb", mid)
+        # P3 の x,z 並進は P2 とともに移動する DIP 軸で受ける。
+        free = {"p1": "", "p2": "v", "p3": "xzv"}[name]
         for axis in "xyzuvw":
-            if axis != "v" or name == "p1":
+            if axis not in free:
                 tag(bc, f"R{axis}_dof", 1)
         if name == "p2" and prescribe:
             rot = tag(self.rigid, "rigid_bc", type="rigid_rotation")
@@ -845,16 +849,21 @@ def fdp_section(c):
     return top, extend(bottom, c)
 
 
-def flexors(d):
+def flexors(d, *, distal=False):
     c = d.case
     if c.volar_grid != "native":
         c = replace(c, level=2 if c.volar_grid == "fine" else 0, volar_grid="native")
     k = 2**c.level
     _, m = bones()
-    # FDP cut just distal to A4. PIP segment, distal phalanx not included.
+    # PIP 単独試験だけは A4 の遠位で切った試験片を P2 に固定する。
     top, back = fdp_section(c)
+    if distal:
+        top = extend_fdp(top)
     fdp = d.sheet("fdp", top, 1.15, back=back)
-    d.mount(fdp, (slice(None), -1), 1.0)
+    if distal:
+        d.anchor_distal(fdp)
+    else:
+        d.mount(fdp, (slice(None), -1), 1.0)
     d.pull(fdp, 1.0)
     sites = footprints(c.shift)
     slips = []
@@ -989,7 +998,7 @@ def central_width(c, width):
     return np.interp(np.arange(12 * k + 1) / k, np.arange(13), base)
 
 
-def extensors(d):
+def extensors(d, *, distal=False):
     c = d.case
     k = 2**c.level
     p, m = bones()
@@ -1017,19 +1026,24 @@ def extensors(d):
     retinacula = []
     for sign, label in [(1, "radial"), (-1, "ulnar")]:
         # Width follows the dorsal-lateral contour, ulnar and radial in anatomical order.
-        x, v = np.meshgrid(
-            np.r_[
-                np.linspace(-21, 4, 25 * k, endpoint=False),
-                np.linspace(4, 10, 12 * k, endpoint=False),
-                np.linspace(10, 19, 9 * k + 1),
-            ],
-            np.linspace(-1, 1, 6 * k + 1),
-        )
+        axial = np.r_[
+            np.linspace(-21, 4, 25 * k, endpoint=False),
+            np.linspace(4, 10, 12 * k, endpoint=False),
+            np.linspace(10, 19, 9 * k + 1),
+        ]
+        if distal:
+            axial = np.r_[axial, np.linspace(19, 22, 6 * k + 1)[1:]]
+        x, v = np.meshgrid(axial, np.linspace(-1, 1, 6 * k + 1))
         v = 0.85 * v * (1 + 0.2 * (1 - v**2))
         u = np.clip((x + 21) / 23, 0, 1)
         w = np.clip((x - 5) / 14, 0, 1)
         center_y = 4.1 + 2.4 * u * (2 - u) - 4.0 * (w**1.3) * (2 - w)
         center_z = 5.0 - 1.25 * u + 0.4 * w
+        if distal:
+            # 両側索を三角靱帯の両縁に沿わせて終止腱の近位縁まで寄せる。
+            t = np.maximum(x - 19, 0) / 3
+            center_y -= 0.95 * t
+            center_z -= 0.10 * t
         phi = np.arctan2(center_y, center_z)
         y = sign * center_y + v * np.cos(phi)
         z = center_z - sign * v * np.sin(phi)
@@ -1070,10 +1084,10 @@ def extensors(d):
             )
 
     # Triangular ligament spans the inner edges distal to the insertion of the central slip.
-    window = slice(37 * k, 46 * k + 1)
+    window = slice(37 * k, None)
     radial, ulnar = bands
     slope = np.tan(phi[0, window])
-    window = slice((37 + c.extension) * k, (46 + c.extension) * k + 1)
+    window = slice((37 + c.extension) * k, None)
     a, b = ulnar.reference[-1, -1, window], radial.reference[-1, 0, window]
     t = np.linspace(0, 1, 8 * k + 1)[:, None, None]
     if c.variant == "triangle-release":
@@ -1085,6 +1099,9 @@ def extensors(d):
         if c.variant == "triangle-release" and band is radial:
             continue
         d.ties.append((tr.nodes[:, i, :], band.nodes[:, j, window]))
+    if distal:
+        terminal = terminal_tendon(d, ulnar, tr, radial)
+        oblique_ligaments(d, radial, ulnar)
     sew(d)
     if c.variant != "central-release":
         rim = -1 - c.footprint_cells
@@ -1109,8 +1126,11 @@ def extensors(d):
             d.mount(d.attachment, (slice(None), slice(None)), 1.0, underside=True)
         else:
             d.mount(cs, (slice(None), stop), 1.0, underside=c.central_mount in ("edge", "footprint"))
-    for band in bands:
-        d.mount(band, (slice(None), -1), 1.0)
+    if distal:
+        d.anchor_distal(terminal)
+    else:
+        for band in bands:
+            d.mount(band, (slice(None), -1), 1.0)
     for ret, edge in zip(retinacula, (-1, 0), strict=True):
         d.mount(ret, (edge, slice(None)), 0.5)
     carriage(d, [cs, *bands])

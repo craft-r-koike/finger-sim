@@ -1,0 +1,660 @@
+{
+  "pip": {
+    "ok": true,
+    "flexion_deg": 84.58890340253447,
+    "flexion_s": 0.171,
+    "extension_deg": -27.382901007310736,
+    "extension_s": 0.447,
+    "final_deg": -27.37328452082129
+  },
+  "dip": {
+    "ok": true,
+    "flexion_deg": 88.6833026380919,
+    "flexion_s": 0.16349999606609344,
+    "extension_deg": -23.834492520255395,
+    "extension_s": 0.444,
+    "final_deg": -23.744616312919153
+  },
+  "dip_axis": {
+    "ok": true,
+    "max_error_mm": 7.86936776624906e-06
+  },
+  "initial": {
+    "ok": true
+  },
+  "attachments": {
+    "ok": true,
+    "max_error_mm": 1.9324241549156795e-06
+  },
+  "central_corners": {
+    "ok": true,
+    "minimum_ratio": 0.8474711662043968,
+    "time_s": 0.183
+  },
+  "central_energy": {
+    "ok": true,
+    "max_error_N_mm": 2.904798716779969e-07
+  },
+  "band_radial_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9024521833462739,
+    "time_s": 0.168
+  },
+  "band_radial_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.6097691637323441e-07
+  },
+  "retinaculum_radial_corners": {
+    "ok": true,
+    "minimum_ratio": 0.25379602927861256,
+    "time_s": 0.255
+  },
+  "retinaculum_radial_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.1566135235761138e-08
+  },
+  "orl_radial_corners": {
+    "ok": true,
+    "minimum_ratio": 0.29478173934908736,
+    "time_s": 0.14400000000000002
+  },
+  "orl_radial_energy": {
+    "ok": true,
+    "max_error_N_mm": 4.826028159737872e-08
+  },
+  "band_ulnar_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9227011593847367,
+    "time_s": 0.357
+  },
+  "band_ulnar_energy": {
+    "ok": true,
+    "max_error_N_mm": 5.956547206387511e-08
+  },
+  "retinaculum_ulnar_corners": {
+    "ok": true,
+    "minimum_ratio": 0.2802029050241306,
+    "time_s": 0.261
+  },
+  "retinaculum_ulnar_energy": {
+    "ok": true,
+    "max_error_N_mm": 9.477853842466272e-09
+  },
+  "orl_ulnar_corners": {
+    "ok": true,
+    "minimum_ratio": 0.3575719969260143,
+    "time_s": 0.147
+  },
+  "orl_ulnar_energy": {
+    "ok": true,
+    "max_error_N_mm": 2.1844559201442126e-08
+  },
+  "triangle_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9430801574787753,
+    "time_s": 0.165
+  },
+  "terminal_corners": {
+    "ok": true,
+    "minimum_ratio": 0.8008353239207693,
+    "time_s": 0.291
+  },
+  "terminal_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.786683645403457e-07
+  },
+  "fdp_corners": {
+    "ok": true,
+    "minimum_ratio": 0.5022387442940297,
+    "time_s": 0.15
+  },
+  "fdp_energy": {
+    "ok": true,
+    "max_error_N_mm": 2.611014824228236e-06
+  },
+  "fds_radial_corners": {
+    "ok": true,
+    "minimum_ratio": 0.8176971449444391,
+    "time_s": 0.156
+  },
+  "fds_radial_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.1177771489260732e-07
+  },
+  "fds_ulnar_corners": {
+    "ok": true,
+    "minimum_ratio": 0.8176971449444391,
+    "time_s": 0.156
+  },
+  "fds_ulnar_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.1177771484707083e-07
+  },
+  "a3_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9471731250427813,
+    "time_s": 0.135
+  },
+  "a4_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9520422278250916,
+    "time_s": 0.114
+  },
+  "volar_plate_corners": {
+    "ok": true,
+    "minimum_ratio": 0.17592705912646558,
+    "time_s": 0.276
+  },
+  "volar_plate_energy": {
+    "ok": true,
+    "max_error_N_mm": 7.986797544070473e-09
+  },
+  "collateral_radial_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9652299346670824,
+    "time_s": 0.171
+  },
+  "collateral_radial_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.7368347824914894e-10
+  },
+  "collateral_ulnar_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9652299346670824,
+    "time_s": 0.171
+  },
+  "collateral_ulnar_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.7368347763166192e-10
+  },
+  "dip_plate_corners": {
+    "ok": true,
+    "minimum_ratio": 0.35262223429036493,
+    "time_s": 0.333
+  },
+  "dip_plate_energy": {
+    "ok": true,
+    "max_error_N_mm": 2.841903101264082e-08
+  },
+  "dip_collateral_radial_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9611294720627783,
+    "time_s": 0.165
+  },
+  "dip_collateral_radial_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.0998007022623035e-09
+  },
+  "dip_collateral_ulnar_corners": {
+    "ok": true,
+    "minimum_ratio": 0.9611294720627783,
+    "time_s": 0.165
+  },
+  "dip_collateral_ulnar_energy": {
+    "ok": true,
+    "max_error_N_mm": 1.099800700708845e-09
+  },
+  "jacobian": {
+    "ok": true,
+    "minimum_ratio": 0.47093799989904905
+  },
+  "terminal_p3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fdp_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fdp_p3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "central_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.476859089347624,
+    "peak_overlap_mm": 0.014782631769776344,
+    "onset_deg": {
+      "motion": [
+        41.11663824082265,
+        43.348575863799496
+      ]
+    }
+  },
+  "central_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "band_radial_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "band_radial_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.2204990480095148,
+    "peak_overlap_mm": 0.006614971440285444,
+    "onset_deg": {
+      "motion": [
+        72.86471780282531,
+        73.96965754366082
+      ]
+    }
+  },
+  "band_ulnar_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "band_ulnar_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "triangle_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.14540073461830616,
+    "peak_overlap_mm": 0.004362022038549185,
+    "onset_deg": {
+      "motion": [
+        1.8744949780129658,
+        2.5043082863111104
+      ]
+    }
+  },
+  "terminal_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.4736104669670264,
+    "peak_overlap_mm": 0.014208314009010792,
+    "onset_deg": {
+      "motion": [
+        7.522362379550087,
+        8.901403951786994
+      ]
+    }
+  },
+  "fdp_a3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 3.7594710330934866e-17,
+    "gap_fraction": 0.1844835467636585,
+    "peak_overlap_mm": 0.007379341870546341,
+    "onset_deg": {
+      "motion": [
+        10.393326660595992,
+        11.98622106150079
+      ]
+    }
+  },
+  "fdp_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fdp_volar_plate_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.013321095320861785,
+    "peak_overlap_mm": 0.00026642190641723573,
+    "onset_deg": {
+      "motion": [
+        -8.901846555141502,
+        -10.224520628794728
+      ]
+    }
+  },
+  "fds_radial_a3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.08631660602986814,
+    "peak_overlap_mm": 0.0030210812110453844,
+    "onset_deg": {
+      "motion": [
+        22.65118186404296,
+        24.55212115966361
+      ]
+    }
+  },
+  "fds_radial_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fds_radial_volar_plate_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fds_radial_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fds_ulnar_a3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.08631660602986814,
+    "peak_overlap_mm": 0.0030210812110453844,
+    "onset_deg": {
+      "motion": [
+        22.65118186404296,
+        24.55212115966361
+      ]
+    }
+  },
+  "fds_ulnar_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fds_ulnar_volar_plate_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fds_ulnar_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "fdp_a4_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 1.3633842319005218e-17,
+    "gap_fraction": 0.21158279851078984,
+    "peak_overlap_mm": 0.008463311940431595,
+    "onset_deg": {
+      "motion": [
+        5.127098690321013,
+        6.2619675173437646
+      ]
+    }
+  },
+  "fdp_dip_plate_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "volar_plate_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "collateral_radial_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "collateral_ulnar_p1_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "volar_plate_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "collateral_radial_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "collateral_ulnar_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "dip_plate_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "dip_collateral_radial_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "dip_collateral_ulnar_p2_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "dip_plate_p3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "dip_collateral_radial_p3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "dip_collateral_ulnar_p3_contact": {
+    "ok": true,
+    "failed": [],
+    "residual_N": 0.0,
+    "gap_fraction": 0.0,
+    "peak_overlap_mm": 0.0,
+    "onset_deg": {
+      "motion": null
+    }
+  },
+  "p1_p2_clearance": {
+    "ok": true,
+    "min_mm": 0.011031480926938881
+  },
+  "p1_p3_lower_bound_clearance": {
+    "ok": true,
+    "min_mm": 16.538658142089844
+  },
+  "p2_p3_clearance": {
+    "ok": true,
+    "min_mm": 0.1818465699715777
+  },
+  "triangle_p2_surface": {
+    "ok": true,
+    "limit_mm": 0.03,
+    "max_overlap_mm": 0.026041157244109724,
+    "time_s": 0.078
+  },
+  "fdp_a4_surface": {
+    "ok": true,
+    "limit_mm": 0.04000000000000001,
+    "max_overlap_mm": 0.020249458883889796,
+    "time_s": 0.111
+  },
+  "terminal_p2_surface": {
+    "ok": true,
+    "limit_mm": 0.03,
+    "max_overlap_mm": 0.024257638443291905,
+    "time_s": 0.093
+  },
+  "fdp_a3_surface": {
+    "ok": true,
+    "limit_mm": 0.04000000000000001,
+    "max_overlap_mm": 0.015898751125547474,
+    "time_s": 0.138
+  },
+  "fds_radial_a3_surface": {
+    "ok": true,
+    "limit_mm": 0.034999999999999996,
+    "max_overlap_mm": 0.013485749671161913,
+    "time_s": 0.123
+  },
+  "fds_ulnar_a3_surface": {
+    "ok": true,
+    "limit_mm": 0.034999999999999996,
+    "max_overlap_mm": 0.013485749671163701,
+    "time_s": 0.123
+  },
+  "central_p1_surface": {
+    "ok": true,
+    "limit_mm": 0.031,
+    "max_overlap_mm": 0.023174218680221834,
+    "time_s": 0.213
+  },
+  "band_radial_p2_surface": {
+    "ok": true,
+    "limit_mm": 0.03,
+    "max_overlap_mm": 0.01192697431130164,
+    "time_s": 0.162
+  },
+  "fdp_volar_plate_surface": {
+    "ok": true,
+    "limit_mm": 0.020000000000000004,
+    "max_overlap_mm": 0.013451898052718854,
+    "time_s": 0.432
+  },
+  "final_equilibrium": {
+    "ok": true,
+    "max_norm_N": 5.761905066902786e-07,
+    "tolerance_N": 1e-05,
+    "failed_steps": []
+  }
+}

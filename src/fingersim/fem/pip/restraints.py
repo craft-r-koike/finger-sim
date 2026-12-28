@@ -69,8 +69,13 @@ def add_restraints(d, supports):
         d.pair("collateral_retinaculum", (outer, False), (ret, False), penalty_scale=4)
 
 
-def distal_response(deck, fields, name):
-    """中節骨に結合した端の弾性力を、変位と材料則から仮想仕事で復元する。
+def distal_response(deck, fields, name, *, centers=None):
+    """骨の付着端に返るモーメント、線維伸びとエネルギー誤差。"""
+    return attachment_response(deck, fields, name, centers=centers)[1:]
+
+
+def attachment_response(deck, fields, name, *, centers=None):
+    """遠位端の弾性力を、変位と材料則から仮想仕事で復元する。
 
     付着端に直接作用する接触力と質量項は含めない。+y は屈曲側。
     """
@@ -87,7 +92,7 @@ def distal_response(deck, fields, name):
     axis /= np.linalg.norm(axis, axis=1, keepdims=True)
     domain = list(deck.pieces).index(name) + 1
     observed = fields["element strain energy", domain][:, selected, 0]
-    torque, stretch, errors = [], [], []
+    resultant, torque, stretch, errors = [], [], [], []
     for step, displacement in enumerate(fields["displacement", 0]):
         u = displacement[ids].astype(float)
         F = np.eye(3) + u.transpose(0, 2, 1)[:, None] @ grad
@@ -95,8 +100,10 @@ def distal_response(deck, fields, name):
         # -∂W/∂x。同一節点に隣接する全要素の寄与を加える。
         P = (stress @ np.linalg.inv(F).swapaxes(-1, -2)) * np.linalg.det(F)[..., None, None]
         forces = -np.einsum("egij,egnj,eg->eni", P, grad, volume)
-        moment = np.cross((ref + u)[fixed], forces[fixed]).sum(0)
+        resultant.append(forces[fixed].sum(0))
+        center = 0 if centers is None else centers[step]
+        moment = np.cross((ref + u)[fixed] - center, forces[fixed]).sum(0)
         torque.append(moment[1])
         stretch.append(np.max(np.linalg.norm(F @ axis[:, None, :, None], axis=2)))
         errors.append(abs((energy * volume).sum(1) - observed[step]).max())
-    return np.asarray(torque), np.asarray(stretch), float(max(errors))
+    return np.asarray(resultant), np.asarray(torque), np.asarray(stretch), float(max(errors))

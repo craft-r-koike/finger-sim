@@ -99,6 +99,16 @@ def onset(angle, force):
 
 
 def overlap_limit(d, name):
+    if getattr(d, "pairs", None) and name in d.pairs:
+        return 0.05 * min(1.0, *(d.sheets[k].h for k in d.pairs[name] if k in d.sheets))
+    if name.startswith("orl_"):
+        return 0.05 * d.sheets["retinaculum_radial"].h
+    if name.startswith("dip_plate_"):
+        return 0.05 * d.sheets["dip_plate"].h
+    if name.startswith("dip_collateral_"):
+        return 0.05 * d.sheets["dip_collateral_radial"].h
+    if name in ("fdp_p2", "fdp_p3", "terminal_p3"):
+        return min(0.05, 0.05 * d.sheets[name.split("_")[0]].h)
     if name.startswith("plate_"):
         return 0.05 * d.sheets["volar_plate"].h
     if name.startswith("collateral_"):
@@ -181,7 +191,7 @@ def contact(d, f, s, checks, metrics, positions):
     count = len(d.times)
     start = d.base_indices[d.case.preload]
     tip = d.angles.argmax()
-    free = d.case.test == "PIP-free"
+    free = d.case.test in {"PIP-free", "IP-ROM"}
     # 自由運動では最大角を境に一度だけ反転するとは限らない。
     branches = {"motion": slice(None)} if free else {"flexion": slice(start, tip + 1), "extension": slice(tip, None)}
     loss_total = []

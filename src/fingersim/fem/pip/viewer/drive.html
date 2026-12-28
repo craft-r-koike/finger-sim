@@ -20,24 +20,30 @@
       <div class="layout">
         <section class="main-panel">
           <div class="stage">
-            <canvas id="model" aria-label="右示指の基節骨・中節骨と腱の三次元形状"></canvas>
+            <canvas id="model" aria-label="右示指の骨と腱の三次元形状"></canvas>
             <canvas id="labels" aria-hidden="true"></canvas>
             <div class="readout">
-              <span id="angleLabel">屈曲角</span><strong id="angle">—</strong>
+              <div><span id="angleLabel">屈曲角</span><strong id="angle">—</strong></div>
+              <div class="dip-only">DIP<strong id="dipAngle">—</strong></div>
             </div>
             <div class="views" role="group" aria-label="視点">
               <button data-view="side">側面</button><button data-view="3d">斜め</button>
               <button data-view="back">背側</button><button data-view="palm">掌側</button>
             </div>
             <button id="focus" aria-pressed="false">支持部を拡大</button>
+            <button class="dip-only" id="distal" aria-pressed="false">DIP を拡大</button>
             <div class="legend" aria-label="表示する組織">
               <label><input type="checkbox" id="dorsal" checked />伸筋側</label>
+              <label class="dip-only"><input type="checkbox" id="terminal" checked />終止腱</label>
               <label><input type="checkbox" id="fdp" checked />深指屈筋腱</label>
               <label><input type="checkbox" id="fds" checked />浅指屈筋腱</label>
               <label><input type="checkbox" id="a3" checked />A3 腱鞘</label>
               <label><input type="checkbox" id="volar_plate" checked />掌側板</label>
               <label><input type="checkbox" id="collateral_radial" checked />橈側側副靱帯</label>
               <label><input type="checkbox" id="collateral_ulnar" checked />尺側側副靱帯</label>
+              <label class="ip-support"><input type="checkbox" id="dip_plate" checked />DIP 掌側板</label>
+              <label class="ip-support"><input type="checkbox" id="dip_collateral" checked />DIP 側副靱帯</label>
+              <label class="ip-support"><input type="checkbox" id="orl" checked />斜支靱帯</label>
             </div>
           </div>
           <div class="transport">
@@ -54,7 +60,9 @@
             </select>
           </div>
           <div class="jumps">
+            <button id="switchLoad" hidden>FDS 切替</button>
             <button id="peak"><span id="peakLabel">最大屈曲</span>　<span id="peakValue">—</span></button>
+            <button class="dip-only" id="dipPeak"><span id="dipPeakLabel">DIP 最大</span>　<span id="dipPeakValue">—</span></button>
             <button id="end">終了時　<span id="endValue">—</span></button>
           </div>
         </section>
@@ -65,23 +73,61 @@
             <canvas id="forcePlot" class="plot" aria-label="各腱に与えた荷重の時系列"></canvas>
           </section>
           <section>
-            <h2><span>出力</span> PIP 角度 <small>°　負は過伸展</small></h2>
+            <h2><span>出力</span> <b id="angleHeading">PIP 角度</b> <small>°　負は過伸展</small></h2>
             <div class="keys" id="angleKeys"></div>
             <canvas id="anglePlot" class="plot" aria-label="実変位から求めた各試験の屈曲角の時系列"></canvas>
           </section>
         </aside>
       </div>
+      <section id="linkage" class="ip-support">
+        <div id="contrast" hidden>
+          <h2>FDS を緩めた効果 <small>終了時の DIP 角度を、荷重を保った場合から引いた値</small></h2>
+          <div id="effect"></div>
+        </div>
+        <div>
+          <h2 id="orlTitle">斜支靱帯の断面張力 <small>左右の合計 N</small></h2>
+          <div class="keys" id="orlKeys"></div>
+          <canvas class="plot" id="orlPlot" aria-label="斜支靱帯の断面張力の履歴"></canvas>
+        </div>
+        <div>
+          <h2>DIP の伸展 <small>中節骨に対する角度 °</small></h2>
+          <div class="keys" id="returnKeys"></div>
+          <canvas class="plot" id="returnPlot" aria-label="各条件の相対 DIP 角度の履歴"></canvas>
+        </div>
+        <p id="orlNote"></p>
+      </section>
+      <section class="dip-only" id="transmission">
+        <div>
+          <h2>屈伸の軌跡 <small>横軸 PIP・縦軸 DIP（°）</small></h2>
+          <div class="keys" id="phaseKeys"></div>
+          <canvas id="phase" aria-label="PIP 角と DIP 角の関係。現在の姿勢を点で表示"></canvas>
+        </div>
+        <div>
+          <h2>末節骨に伝わる力 <small>屈曲方向が正</small></h2>
+          <div class="moments">
+            <div>深指屈筋腱の断面張力 <small>N</small><strong id="fdpForce"></strong></div>
+            <div>終止腱の断面張力 <small>N</small><strong id="terminalForce"></strong></div>
+            <div>深指屈筋腱のモーメント <small>N·mm</small><strong id="fdpMoment"></strong></div>
+            <div>終止腱のモーメント <small>N·mm</small><strong id="terminalMoment"></strong></div>
+          </div>
+          <p>両腱の張力は初期の DIP 軸を通る断面で、モーメントは末節骨への付着端で計算。グラフの点は選択中の時刻を示します。</p>
+        </div>
+      </section>
       <section id="resistance">
-        <h2>中節骨に返る弾性モーメント <small>N·mm　正は屈曲方向</small></h2>
+        <h2>PIP の支持組織が中節骨に返すモーメント <small>N·mm　正は屈曲方向</small></h2>
         <div class="moments" id="moments"></div>
+        <div class="ip-support">
+          <h2>DIP の支持組織が末節骨に返すモーメント <small>N·mm　正は屈曲方向</small></h2>
+          <div class="moments" id="dipMoments"></div>
+        </div>
       </section>
       <p id="description"></p>
       <details>
         <summary>この時刻の計算値とモデルの仮定</summary>
         <div class="detail-grid"><dl id="values"></dl>
-          <p>基節骨を固定し、中節骨の屈伸軸を自由にした動解析。矢印は近位側の引張力。伸筋側は中央索と側索の共通把持部に加えた合計を表示し、浅指屈筋腱（FDS）は各束の荷重を表示。
-          深指屈筋腱（FDP）の遠位断面と側索の遠位端は中節骨に追従する試験用の支持。A3 と横支靱帯の掌側縁は基節骨側で支持。受動回転ダンパは <span id="damping"></span> N·mm·s/rad。
-          断面張力は初期 x = −8 mm の材料断面の応力から算出。支持組織の弾性モーメントは遠位端の材料応答から求め、接触力と慣性項を除いた。線維剛性は <span id="scales"></span>。物性・支持・減衰は試験用の仮定。接触面の縁には局所的なめり込みが残り、実際の可動域や損傷の判定には使えない。チェック欄は表示だけを切り替える。</p>
+          <p>基節骨を固定し、屈伸角を自由にした動解析。矢印は近位側の引張力。伸筋側は中央索と側索の共通把持部に加えた合計を表示し、浅指屈筋腱（FDS）は各束の荷重を表示。
+          <span id="insertions">深指屈筋腱（FDP）の遠位断面と側索の遠位端は中節骨に追従する試験用の支持。</span>A3 と横支靱帯の掌側縁は基節骨側で支持。受動回転ダンパは <span id="damping"></span> N·mm·s/rad。
+          一覧の腱と側索の断面張力は初期 x = −8 mm の材料断面の応力から算出。弾性モーメントは遠位端の材料応答から求め、接触力と慣性項を除いた。PIP 支持組織の線維剛性は <span id="scales"></span>。物性・支持・減衰は試験用の仮定。接触面の縁には局所的なめり込みが残り、実際の可動域や損傷の判定には使えない。チェック欄は表示だけを切り替える。</p>
         </div>
       </details>
       <footer>

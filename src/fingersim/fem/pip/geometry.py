@@ -40,14 +40,27 @@ class Bone:
 
 
 @cache
-def bones():
+def bones(*, distal=False):
     with np.load(Path(__file__).with_name("data") / "index.npz") as data:
         result = []
-        for name in ("p1", "p2"):
+        for name in (("p1", "p2", "p3") if distal else ("p1", "p2")):
             v, f = data[name], data[name + "_tri"]
             v.flags.writeable = f.flags.writeable = False
             result.append(Bone(name, v, f))
         return tuple(result)
+
+
+@cache
+def dip_origin():
+    """中節骨頭の両顆の矢状面投影に円を当て、PIP 座標での DIP 軸位置を推定する。"""
+    v = bones()[1].vertices
+    side = abs(v[:, 1])
+    points = v[(side > 1.25) & (side < 3.2) & (v[:, 0] > 24.5)][:, [0, 2]]
+    design = np.column_stack((2 * points, np.ones(len(points))))
+    x, z, _ = np.linalg.lstsq(design, (points**2).sum(axis=1), rcond=None)[0]
+    center = np.round([x, 0, z], 2)
+    center.flags.writeable = False
+    return center
 
 
 @dataclass(frozen=True)

@@ -435,6 +435,10 @@ class Deck:
 
 
 def make_deck(case: Case) -> Deck:
+    if case.test == "IP-ROM":
+        from .pip.wide import WideDeck
+
+        return WideDeck(case)
     if case.test == "PIP-free":
         from .pip.drive import DriveDeck
 

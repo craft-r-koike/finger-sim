@@ -1,4 +1,4 @@
-"""Rebuild the right index PIP surface data from OpenHands 2024-07 (see data/README.md)."""
+"""Rebuild the right index surfaces from OpenHands 2024-07 (see data/README.md)."""
 
 import argparse
 import hashlib
@@ -26,11 +26,11 @@ def split(path):
         idx = np.flatnonzero(labels == label)
         tri = np.searchsorted(idx, faces[labels[faces[:, 0]] == label])
         result[len(idx)] = (vertices[idx][:, [2, 0, 1]].astype(float), tri)
-    return result[2021], result[1227]
+    return result[2021], result[1227], result[661]
 
 
 def convert(source, destination):
-    (p, fp), (m, fm) = split(source)
+    (p, fp), (m, fm), (d, fd) = split(source)
     # Sagittal circle fit to the articular part of both condyles, no scaling or mirroring.
     side = abs(p[:, 1])
     sample = p[(side > 1.5) & (side < 4) & (p[:, 0] > 18)][:, [0, 2]]
@@ -39,7 +39,14 @@ def convert(source, destination):
     origin = np.round([x, 0, z], 2)
     print("PIP centroid on flexion axis (distal, radial, dorsal), mm", origin)
     np.savez_compressed(
-        destination, p1=p - origin, p1_tri=fp.astype("<i4"), p2=m - origin, p2_tri=fm.astype("<i4"), origin=origin
+        destination,
+        p1=p - origin,
+        p1_tri=fp.astype("<i4"),
+        p2=m - origin,
+        p2_tri=fm.astype("<i4"),
+        origin=origin,
+        p3=d - origin,
+        p3_tri=fd.astype("<i4"),
     )
 
 

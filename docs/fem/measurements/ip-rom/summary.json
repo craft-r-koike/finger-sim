@@ -1,0 +1,142 @@
+{
+  "status": "completed",
+  "case_id": "IP-ROM-71847b9d27dd",
+  "input_sha256": "5cd49d272bbc40a12a7e5cb68b9e2efd94a5a5c30550bdd9c736708dea96fed9",
+  "xplt_sha256": "b1f579f4dc4c0a63920ea8f80f5a77b019c161edf024194226bb09a790f111d1",
+  "motion_csv_sha256": "b3fa62059afc848bdce028f48625cebc1ca0aa74194ea12bfed113fd0620e4b9",
+  "case": {
+    "steps": 150,
+    "duration": 0.45,
+    "flexor": 1.2,
+    "fds": 0.125,
+    "central": 2.63,
+    "lateral": 1.37,
+    "damping": 1.31,
+    "dip_damping": 0.49,
+    "test": "IP-ROM",
+    "variant": "release"
+  },
+  "solver": {
+    "solver": "pardiso",
+    "binary_sha256": "a4e2e57ed18be7a6fa0abbb623d30c4a1eb0e9d9ebc8348c21efb48d215abba2",
+    "threads": 4,
+    "steps": 166,
+    "extra_steps": 16,
+    "retries": 20,
+    "solve_s": 740.205,
+    "peak_equilibrium_norm_N": 5.761905066902786e-07,
+    "nodes": 11430,
+    "elements": 11824
+  },
+  "states": 167,
+  "active_interfaces": [
+    "central_p1_contact",
+    "band_radial_p2_contact",
+    "triangle_p2_contact",
+    "terminal_p2_contact",
+    "fdp_a3_contact",
+    "fdp_volar_plate_contact",
+    "fds_radial_a3_contact",
+    "fds_ulnar_a3_contact",
+    "fdp_a4_contact"
+  ],
+  "checks": {
+    "pip": {
+      "ok": true,
+      "flexion_deg": 84.58890340253447,
+      "flexion_s": 0.171,
+      "extension_deg": -27.382901007310736,
+      "extension_s": 0.447,
+      "final_deg": -27.37328452082129
+    },
+    "dip": {
+      "ok": true,
+      "flexion_deg": 88.6833026380919,
+      "flexion_s": 0.16349999606609344,
+      "extension_deg": -23.834492520255395,
+      "extension_s": 0.444,
+      "final_deg": -23.744616312919153
+    },
+    "dip_axis": {
+      "ok": true,
+      "max_error_mm": 7.86936776624906e-06
+    },
+    "jacobian": {
+      "ok": true,
+      "minimum_ratio": 0.47093799989904905
+    },
+    "attachments": {
+      "ok": true,
+      "max_error_mm": 1.9324241549156795e-06
+    },
+    "p1_p2_clearance": {
+      "ok": true,
+      "min_mm": 0.011031480926938881
+    },
+    "p2_p3_clearance": {
+      "ok": true,
+      "min_mm": 0.1818465699715777
+    },
+    "p1_p3_lower_bound_clearance": {
+      "ok": true,
+      "min_mm": 16.538658142089844
+    }
+  },
+  "metrics": {
+    "max_pip_step_deg": 2.4204382213108744,
+    "max_dip_step_deg": 2.5513922241963556,
+    "simultaneous_extension_s": 0.273,
+    "pip_simultaneous_extension_deg": 111.96045301133,
+    "dip_simultaneous_extension_deg": 112.02599135910748,
+    "soft_elements": 4018,
+    "fdp_a3_cycle_slip_mm": 34.884508074979884,
+    "fdp_a4_cycle_slip_mm": 8.35030808827692,
+    "terminal_p2_cycle_slip_mm": 9.69738157323116
+  },
+  "worst_surface_ratio": {
+    "pair": "triangle_p2_surface",
+    "ratio": 0.8680385748036575,
+    "ok": true,
+    "limit_mm": 0.03,
+    "max_overlap_mm": 0.026041157244109724,
+    "time_s": 0.078
+  },
+  "worst_integration_ratio": {
+    "pair": "central_p1_contact",
+    "ratio": 0.476859089347624
+  },
+  "min_corner": {
+    "tissue": "volar_plate_corners",
+    "ok": true,
+    "minimum_ratio": 0.17592705912646558,
+    "time_s": 0.276
+  },
+  "bernstein_tested": 671006,
+  "all_bounds_positive": true,
+  "zero_load": {
+    "states": 151,
+    "duration_s": 0.45,
+    "peak_pip_deg": 1.9278158483564976e-15,
+    "peak_dip_deg": 1.415556397053302e-14,
+    "max_node_displacement_mm": 1.218403226617773e-13,
+    "loaded_input_sha256": "5cd49d272bbc40a12a7e5cb68b9e2efd94a5a5c30550bdd9c736708dea96fed9",
+    "unloaded_input_sha256": "40da455b215e5a380f89545865053edbd021c8e64afc0194bf921f60bd49e25d",
+    "ok": true
+  },
+  "pip_crossings_s": [
+    0.153,
+    0.396
+  ],
+  "dip_crossings_s": [
+    0.135,
+    0.417
+  ],
+  "film": {
+    "states": 167,
+    "views": 2,
+    "frames": 728,
+    "fps": 30,
+    "seconds": 24.266666666666666,
+    "mp4_sha256": "95e5e4aae9d2cd845767acd367d07ec41e31be2b2ef67dd3d8afe2d18bb6fc56"
+  }
+}

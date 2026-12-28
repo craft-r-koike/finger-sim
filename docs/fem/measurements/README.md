@@ -4,6 +4,16 @@
 
 右示指 PIP の指定角度試験と合成試験片の数値解析結果を収録した。測定機器や生体から取得した信号は含まない。N、mm、s、MPa を用い、表中の伸び率は無次元で記録する。% 表示には 100 を掛ける。質量の列は単位を列名に含む。
 
+## 右示指 PIP・DIP 自由運動
+
+[広域屈伸試験](../ip-rom.md)の [保存状態別の履歴](ip-rom/motion.csv) と [検査要約](ip-rom/summary.json) は、厚さ方向 2 層、軟組織 20 領域での計算結果。角度は骨の変位から復元し、屈曲を正、過伸展を負とする。滑走距離は接触中の累積値。[動画](ip-rom/solid-rom.mp4) と [3D ビューア](ip-rom/motion.html) は同じ 167 状態を使う。個別の検算は [部位別の判定](ip-rom/checks.json) と [体積写像の下界](ip-rom/volume-bounds.json) に収録した。
+
+[DIP の支持と斜支靱帯](../ip-restraints.md)の [FDS だけを緩める比較](ip-restraints/coupling.csv)、通常屈伸の [全組織](ip-restraints/full.csv)・[斜支靱帯なし](ip-restraints/local.csv)、伸筋単独での [全組織](ip-restraints/extension-all.csv)・[DIP 局所支持なし](ip-restraints/extension-orl.csv) を収録した。各試行の `dip_supports` は追加の支持組織の構成。`orl_tension_N` は左右合計の斜支靱帯の断面張力、`orl_band_pull_N` は側索に伝える近位方向の力。
+
+[18 試行の検査記録](ip-restraints/checks.csv) は入出力のハッシュ、スレッド数、接触・幾何・残差の集計を含む。6 ms 刻みの [2 スレッド試験](ip-restraints/sensitivity.csv) は対照間の共通入力区間のずれで不合格。同じ入力の [1 スレッド試験](ip-restraints/serial.csv) と区別する。
+
+[二関節モデル](../pip-dip.md)の [荷重対照](pip-dip/compare.csv)・[深指屈筋腱を緩める荷重履歴](pip-dip/release.csv)・[時間刻み半減](pip-dip/refined.csv) は全保存時刻を収録した。`angle_deg` と `pip_angle_deg` は PIP 角、`dip_angle_deg` は中節骨に対する末節骨の屈伸角。両方とも屈曲正。
+
 ## M2　右示指 PIP
 
 [掌側板・側副靱帯の検証](../pip-restraints.md)の [組織の有無](pip-restraints/extension.csv)、[荷重・線維剛性の対照](pip-restraints/stiffness.csv)、[独立した接触縁の検査](pip-restraints/surface-overlap.csv)を分けて収録した。角度は屈曲正。支持部の弾性モーメントは N·mm。組織がない場合は該当する力と伸長比の列を空欄にした。

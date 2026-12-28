@@ -140,6 +140,10 @@ def command(args: argparse.Namespace) -> int:
             import h5py  # noqa: F401
         except ImportError as exc:
             raise ValueError("HDF5 には uv sync --extra fem が必要です") from exc
+    if args.action == "ip-rom":
+        from .pip.wide_study import run
+
+        return int(not run(args))
     if args.action == "pip-drive":
         from .pip.drive_study import run
 
@@ -543,37 +547,51 @@ def add_parser(sub):
     pip_mode.add_argument("--prepare-only", action="store_true", help="試験計画と入力を作成")
     pip_mode.add_argument("--collect-only", action="store_true", help="試験計画に従い XPLT とログから再集計")
     pips.add_argument("--out", type=Path, help="新しい集計ディレクトリ。省略時は入力下の analysis")
-    drive = actions.add_parser("pip-drive", help="PIP 自由運動。屈筋腱・伸筋腱の張力から角度を求める")
+    drive = actions.add_parser("pip-drive", help="腱張力から PIP 単独または PIP・DIP の自由運動を求める")
     drive.add_argument("directory", type=Path, help="入力と計算結果を置く新しいディレクトリ")
-    drive.add_argument("--fdp", type=float, help="深指屈筋腱の最大近位荷重 [N]（既定 0.60）")
-    drive.add_argument("--fds", type=float, help="浅指屈筋腱の一束あたりの最大近位荷重 [N]（既定 0.18）")
+    drive.add_argument("--dip", action="store_true", default=None, help="末節骨・終止腱を含む PIP・DIP 二関節モデル")
+    drive.add_argument("--dip-damping", type=float, help="DIP の相対回転の受動減衰 [N mm s/rad]（既定 0.65）")
+    drive.add_argument("--dip-supports", choices=("all", "local", "plate", "collaterals", "orl", "none"),
+                       help="DIP 掌側板・側副靱帯と斜支靱帯（既定 all）。local は斜支靱帯だけを外す")
+    drive.add_argument("--fdp", type=float, help="深指屈筋腱の最大近位荷重 [N]（既定 0.60、--orl-test は 0.42）")
+    drive.add_argument("--fds", type=float, help="浅指屈筋腱の一束あたりの最大近位荷重 [N]（既定 0.18、--orl-test は 0.32）")
     drive.add_argument("--extensor", type=float, help="伸筋の共通把持部の最大近位荷重 [N]（既定 0.68）")
     drive.add_argument("--duration", type=float, help="荷重履歴の長さ [s]（既定 0.24）")
     drive.add_argument("--steps", type=int, help="時間増分数（既定 80、自動細分あり）")
     drive.add_argument("--damping", type=float, help="受動回転ダンパ [N mm s/rad]（既定 1.2）")
     drive.add_argument("--supports", choices=("all", "plate", "collaterals", "none"),
-                       help="掌側板と左右の側副靱帯、掌側板のみ、側副靱帯のみ、両方なし（既定 all）")
+                       help="PIP の掌側板と左右の側副靱帯、掌側板のみ、側副靱帯のみ、両方なし（既定 all）")
     drive.add_argument("--plate-scale", type=float, help="掌側板の引張線維の剛性倍率（既定 1）")
     drive.add_argument("--collateral-scale", type=float, help="左右の側副靱帯の引張線維の剛性倍率（既定 1）")
     drive.add_argument("--plate-contact", choices=("fds", "plate"), help="浅指屈筋腱と掌側板の接触主面（既定 fds）")
     protocol = drive.add_mutually_exclusive_group()
+    protocol.add_argument("--orl-test", action="store_true",
+                          help="浅指屈筋腱だけを緩める試験と保持対照を、斜支靱帯の有無で比較")
     protocol.add_argument("--stiffness-test", action="store_true",
                           help="両組織を付けたまま基準、伸筋半荷重、引張線維の剛性2倍を比較")
     protocol.add_argument("--extension-test", action="store_true",
                           help="伸筋だけを引いて保持・除荷し、掌側板と側副靱帯の有無を4条件で比較")
-    protocol.add_argument("--compare", action="store_true", help="伸筋を弱いままにした対照と無荷重を加え、運動を比較")
+    protocol.add_argument("--compare", action="store_true", help="伸筋低荷重と無荷重、二関節ではさらに FDP 半荷重を比較")
     protocol.add_argument("--profile", type=Path, help="時刻・FDP・FDS 各束・伸筋の荷重 CSV")
     mode = drive.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="入力だけを作成")
     mode.add_argument("--collect-only", action="store_true", help="保存済みの一次出力から再検査・再生画面生成")
     drive.add_argument("--out", type=Path, help="集計用の新規ディレクトリ（既定は入力下の analysis）")
-    for p in (actions.choices["run"], solve, study, pips, drive):
+    rom = actions.add_parser("ip-rom", help="PIP・DIP の広域自由運動。全軟組織を厚さ方向 2 層の HEX8 で解く")
+    rom.add_argument("directory", type=Path, help="入力と計算結果を置く新しいディレクトリ")
+    rom.add_argument("--loading", choices=("release", "taper", "hold"), help="伸展後半に両伸筋を緩めるか、側索を緩めるか、維持するか")
+    rom.add_argument("--lateral", type=float, help="基礎荷重に加える左右側索の合計荷重 [N]")
+    rom.add_argument("--central", type=float, help="基礎荷重に加える中央索の荷重 [N]")
+    mode = rom.add_mutually_exclusive_group()
+    mode.add_argument("--prepare-only", action="store_true", help="入力だけを作成")
+    mode.add_argument("--collect-only", action="store_true", help="保存済みの一次出力を再検査・再生")
+    for p in (actions.choices["run"], solve, study, pips, drive, rom):
         p.add_argument("--solver", help="febio4 のパス。Windows の WSL Ubuntu は wsl、接触修正版は wsl-contact")
-        p.add_argument("--threads", type=int, default=4 if p in (study, pips, drive) else 1)
+        p.add_argument("--threads", type=int, default=4 if p in (study, pips, drive, rom) else 1)
         p.add_argument(
             "--timeout",
             type=float,
-            help="1 試行の制限時間 [s]。pip-study は 57600、P01・pip-drive は 14400、F09 は 3600、その他は 180",
+            help="1 試行の制限時間 [s]。pip-study は 57600、P01・pip-drive・ip-rom は 14400、F09 は 3600、その他は 180",
         )
         p.add_argument("--fields", action="store_true", help="HDF5 を併せて出力（fem extra）")
     p = actions.add_parser("inspect", help="保存した一次出力で再検査")

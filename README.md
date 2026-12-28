@@ -1,5 +1,9 @@
 # fingersim — 指背腱膜（指伸展機構）シミュレータ
 
+> **全シミュレーション共通の方針**
+>
+> 今後は MP・PIP・DIP を含むすべての関節角を、受動的な運動の結果として求めます。屈曲・伸展ともに、筋や腱への入力と組織・骨に働く力から各関節の運動を解きます。関節角の軌道や関節間の連動比は指定せず、目標角は求解後の評価に使います。[開発指針](AGENTS.md)・[厚みのある立体組織での検証](docs/fem/ip-rom.md)
+
 fingersim は、ヒトの指 1 本の伸展機構、すなわち指背腱膜（dorsal aponeurosis / extensor mechanism）の力学を、物理エンジン [MuJoCo](https://mujoco.org/) 4.2.0 の上で再現する研究・教育用のシミュレータです。出発点は、中手骨を空間に固定し、MP・PIP・DIP の 3 関節を可動域制限のないヒンジでつないだだけの「ぶらぶら」の指です。そこへ掌側板、総指伸筋腱、中央索、側索、終止腱、斜支靱帯、内在筋、屈筋腱など 15 種類の組織を 1 つずつ「張り付け」ていき、指の姿勢や関節どうしの連動がどう変わるかを、各組織の張力と一緒に観察できます。
 
 ブラウザで開くと、指を真横（矢状面）から見た図がリアルタイムに動きます。骨と 3 つの関節、その上を走る腱・靱帯が色分けされ、張っている組織は実線で（張力が大きいほど太く）、たるんでいる組織は薄い破線で描かれます。右側のパネルで組織のチェックを入れたり外したり、筋の張力スライダを動かしたりすると、その場で指が動き、各組織の張力 [N]、関節角のグラフ、PIP–DIP の連動を示す位相図が更新されます。計算が健全かどうか（エネルギーの収支、腱経路の不連続、張力のチャタリングなど）も常に画面に出ています。
@@ -556,6 +560,24 @@ finger-sim/
 
 ## FEBio による材料・接触試験
 
+**[PIP・DIP の広域屈伸](docs/fem/ip-rom.md)** では、20 領域の軟組織を厚さ方向 2 層の立体要素で解きました。近位の腱荷重で PIP は 84.59° から −27.38°、DIP は 88.68° から −23.83° まで動きました。各関節の最大屈曲と最大伸展は別々の時刻に生じています。[動画](docs/fem/measurements/ip-rom/solid-rom.mp4)・[オフライン 3D ビューア](docs/fem/measurements/ip-rom/motion.html)・[時系列 CSV](docs/fem/measurements/ip-rom/motion.csv)
+
+```powershell
+uv run --frozen --extra fem fingersim fem ip-rom reports/fem/ip-rom --solver wsl-contact --threads 4
+```
+
+**[PIP の伸展が DIP にどう伝わるか](docs/fem/ip-restraints.md)** を調べるには、次の対照試験を使います。二関節モデルには DIP の掌側板・左右の側副靱帯と、左右の側索に合流する斜支靱帯を追加しました。切替後は深指屈筋腱と伸筋の荷重を一定に保ち、中節骨に停止する浅指屈筋腱だけを緩めます。斜支靱帯の有無と、浅指屈筋腱を緩めずに保つ場合を含む 4 条件を `analysis/drive.html` で比較できます。
+
+```powershell
+uv run --frozen --extra fem fingersim fem pip-drive reports/fem/orl-demo --orl-test --solver wsl-contact --threads 2
+```
+
+**[腱張力で PIP と DIP を一緒に動かす](docs/fem/pip-dip.md)** には `pip-drive --dip` を使います。深指屈筋腱は末節骨底の掌側、左右の側索が合流する終止腱は背側に付着します。入力は近位の引張力です。両関節の角度と連動比は指定しません。[接触修正版 R5 の導入](docs/fem/running.md)後、Windows では次のコマンドで通常の屈伸、伸筋低荷重、無荷重、深指屈筋腱の半荷重を比較できます。`analysis/drive.html` に 3D、両関節の角度、屈伸の軌跡、末節骨へのモーメントを表示します。
+
+```powershell
+uv run --frozen --extra fem fingersim fem pip-drive reports/fem/ip-demo --dip --compare --solver wsl-contact --threads 4
+```
+
 **[掌側板と側副靱帯による過伸展の抑制](docs/fem/pip-restraints.md)** を調べるには `uv run --frozen --extra fem fingersim fem pip-drive reports/fem/extension --extension-test --solver wsl-contact` を実行します。伸筋だけを引き、荷重を保ってから放します。4種類の組織構成を `reports/fem/extension/analysis/drive.html` で比較できます。PIP の回転に角度制限は設けていません。
 
 **[腱張力で PIP を動かす](docs/fem/pip-drive.md)** には、屈筋側と伸筋側を一つのモデルで解く `pip-drive` を使います。中節骨の屈伸角度は自由です。実行後に `reports/fem/drive/analysis/drive.html` を開くと、3D の動きと荷重・角度の履歴を確認できます。下の例は Windows と WSL Ubuntu の接触修正版 R5 を使います。
@@ -599,7 +621,7 @@ uv run ruff check .               # 静的解析
 uv run fingersim validate --quick # 物理検証スイート（時間のかかる項目を省く）
 ```
 
-この版では、Windows 11・Python 3.12 の開発機で、pytest の全テスト（`slow` を含む）、ruff、`fingersim validate --quick`（20 passed, 0 failed, 3 informational）が通ることを確かめています。
+広域屈伸を追加した時点の[回帰確認と既知の失敗](docs/fem/HANDOFF.md)を記録しています。WSL Ubuntu では変更前にも再現する 3 件の失敗があり、Windows での Ruff と `fingersim validate --quick` は通過しました。
 
 GitHub Actions の定義（[.github/workflows/ci.yml](.github/workflows/ci.yml)）は、Ubuntu と Windows の Python 3.12 で `uv sync --frozen`、ruff、pytest、`fingersim validate --quick` を実行するものです。プルリクエストでは `slow` のテストを除き、main への push では全テストを実行します。あわせて Docker イメージをビルドし（push はしません）、コンテナを起動して `/healthz` などの応答を確かめます。**このワークフローは、まだ一度も実行されていません**（Ubuntu での動作と Docker イメージは、未確認です）。
 

@@ -1,5 +1,11 @@
 # FEBio 材料・接触試験の実行手順
 
+**[広域屈伸と全組織の再生](ip-rom.md)** には `uv run --frozen --extra fem fingersim fem ip-rom reports/fem/ip-rom --solver wsl-contact --threads 4` を使う。今後の関節運動は[共通方針](../../AGENTS.md)に従って腱駆動から求める。P01・P02 の指定角度試験の手順は従来の数値検証の再現用である。
+
+[斜支靱帯と DIP の支持組織](ip-restraints.md) を含む二関節モデルでは、`--orl-test` で浅指屈筋腱を緩めた効果を比較する。`--dip-supports` は DIP の支持と斜支靱帯、従来の `--supports` は PIP の支持を選ぶ。
+
+**[PIP・DIP 二関節の自由運動](pip-dip.md)** には接触修正版 R5 と `--extra fem` を使う。骨の離隔と腱の表面検査に libigl が必要。Windows の実行例は `uv run --frozen --extra fem fingersim fem pip-drive reports/fem/ip-demo --dip --compare --solver wsl-contact --threads 4`。
+
 [M2 の右示指 PIP](#pip) と、M0・M1 の合成試験片を扱う。[PIP の結果](pip.md)・[接触修正版の検証結果](contact.md)・[標準版の初回測定](results.md)。既存の MuJoCo サーバを起動する必要はない。
 
 ## 1. 環境

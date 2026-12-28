@@ -104,11 +104,17 @@ def batches(root):
                 # 保存済みの旧形式は同じ XML を再生成して厳しい検査を適用する。
                 options.setdefault("contact_fields", 1)
                 options.setdefault("max_augmentations", 25)
-            if options.get("test") == "PIP-free":
+            if options.get("test") == "IP-ROM":
+                from .pip.wide import WideCase
+
+                case = WideCase(**options)
+            elif options.get("test") == "PIP-free":
                 from .pip.drive import DriveCase
 
                 options.setdefault("supports", "none")  # 受動支持組織を導入する前の入力
                 options.setdefault("plate_contact", "plate")
+                if options.get("dip"):
+                    options.setdefault("dip_supports", "none")  # DIP 支持組織追加前の保存済み試験
                 case = DriveCase(**options)
             elif options.get("test") == "P01":
                 from .pip.model import PipCase
@@ -131,7 +137,7 @@ def execute(root: Path, solver: str | None, threads: int, timeout: float | None)
     if timeout is None:
         timeout = (
             14400
-            if any(c.test in {"P01", "PIP-free"} for _, c, _ in pending)
+            if any(c.test in {"P01", "PIP-free", "IP-ROM"} for _, c, _ in pending)
             else 3600
             if any(c.test == "F09" for _, c, _ in pending)
             else 180
@@ -279,7 +285,7 @@ def export(job, deck, fields, signals, checks, hdf5):
 
     results = job / "results"
     results.mkdir(exist_ok=True)
-    pip = deck.case.test in {"P01", "PIP-free"}
+    pip = deck.case.test in {"P01", "PIP-free", "IP-ROM"}
     t = deck.times if pip else deck.case.times
     first = "time_s" if deck.case.dynamic else "load_parameter"
     with (results / "series.csv").open("w", newline="", encoding="utf-8") as fp:
@@ -305,6 +311,10 @@ def export(job, deck, fields, signals, checks, hdf5):
         if pip:
             h.create_dataset("mandatory_state", data=deck.base_indices)
             h.create_dataset("angle_deg", data=deck.angles)
+            if getattr(deck.case, "dip", False):
+                h["pip_angle_deg"] = h["angle_deg"]
+                h.create_dataset("dip_angle_deg", data=deck.dip_angles)
+                h.create_dataset("dip_center_mm", data=deck.dip_centers)
             h.create_dataset("reference_nodes_mm", data=np.concatenate([p[0] for p in deck.pieces.values()]))
         for name, (xyz, ids, faces) in deck.pieces.items():
             g = h.create_group("mesh/" + name)
@@ -408,7 +418,7 @@ def read_trial(job, c, meta) -> Trial:
     if worker.digest(job / "input/model.feb") != meta["input_sha256"]:
         raise ValueError("入力のハッシュ不一致")
     deck = make_deck(c)
-    pip = c.test in {"P01", "PIP-free"}
+    pip = c.test in {"P01", "PIP-free", "IP-ROM"}
     if pip and (
         meta.get("units") != ["N", "mm", "s", "t"] or meta["elements"] != deck.ne or meta.get("nodes") != deck.n
     ):
@@ -509,6 +519,8 @@ def read_trial(job, c, meta) -> Trial:
             from .pip.pressure import verify_rules
 
             verify_rules(deck, log)
+        elif c.test == "IP-ROM":
+            from .pip.wide_study import analyse
         else:
             from .pip.drive import analyse
         times, indices = xplt.state_times(raw / "solve.xplt", times)

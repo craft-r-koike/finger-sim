@@ -1,0 +1,48 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示指の屈伸 ｜ PIP・DIP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09131d;color:#ecf4f5;font:16px "Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1800px;padding:22px 32px;margin:auto}
+header,article,nav,.numbers,.keys,.signals,.buttons{display:flex;align-items:center;gap:20px}
+header{justify-content:space-between;margin-bottom:16px}h1{font-size:29px;margin:3px 0 0;font-weight:600}
+small{font:600 14px "Segoe UI",sans-serif;color:#7bd1c7;letter-spacing:2px}
+em{font-style:normal;color:#f9ba7a;font-size:16px;letter-spacing:0}#time{font-size:23px;color:#b0c4d4}
+.numbers b{font:600 40px "Segoe UI";display:inline-block;text-align:right;min-width:122px}
+.numbers span{font-weight:bold;font-size:20px}.pip{color:#77dee7}.dip{color:#f7bb82}
+section{display:grid;grid-template-columns:1.65fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:clamp(558px,65vh,835px)}
+.pane,article{position:relative;border:1px solid #2b414e;border-radius:13px;background:radial-gradient(ellipse at 50% 48%,#172d3f,#101e2c 85%);overflow:hidden}
+.pane:first-child{grid-row:span 2}.pane canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.caption{position:absolute;top:10px;left:12px;padding:4px 8px;border-radius:5px;background:#102031e5;font-weight:600;pointer-events:none}
+.caption span{font-size:14px;color:#9fb5c6;margin-left:14px;font-weight:400}
+.reading{position:absolute;bottom:10px;right:12px;background:#102031eb;border-radius:5px;padding:4px 9px;color:#bdd1df;font-size:15px}
+.reading b{color:white;font-weight:600}
+.keys{flex-wrap:wrap;font-size:16px;gap:8px 18px;color:#d6e3eb;margin:14px 0}
+.keys i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px}
+article{padding:14px 18px;gap:22px;background:#0f1f2d}
+.signals{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;min-width:395px}
+.signals div{display:flex;justify-content:space-between;color:#c3d1dc;font-size:16px}
+.signals b{font-size:17px;color:#f6f9fa}
+#plot{height:90px;width:58%;flex:1.72;min-width:0}
+nav{padding:14px 0 0}button,select{font:inherit;color:#eaf5ff;border:1px solid #405e71;background:#142a39;padding:6px 13px;border-radius:6px}
+button{cursor:pointer}#scrub{flex:1;accent-color:#77dee7}#play{background:#5ecfc4;color:#122635;font-weight:600}
+#note{font-size:14px;color:#aac0cf;line-height:1.6;margin:9px 0 0}#plot{cursor:crosshair}
+.film nav{display:none}.film main{padding:22px 34px 8px}.film section{height:64vh}.film #note{font-size:16px}
+.film .keys{font-size:17px;gap:9px 20px}.film .caption{font-size:19px}.film .reading{font-size:17px}
+@media(max-width:980px){section{grid-template-columns:1fr 1fr;grid-template-rows:1.7fr 1fr;height:82vh}.pane:first-child{grid-row:auto;grid-column:span 2}header,article,nav{flex-wrap:wrap}.numbers b{min-width:0;font-size:27px}.caption span{display:none}main{padding:12px}.signals{min-width:285px}#plot{min-width:280px}}
+</style>
+<main>
+<header><div><small>FEBio　/　HEX8　　3D CONTINUUM</small><h1>示指の屈曲と伸展　<em id="flag"></em></h1></div>
+<div class="numbers"><div id="time"></div><span class="pip">PIP <b id="pip"></b></span><span class="dip">DIP <b id="dip"></b></span></div></header>
+<section>
+<div class="pane"><canvas></canvas><canvas></canvas><div class="caption" id="title">全体像<span>基節骨を固定</span></div><div class="reading">白い標点は同じ材料断面を追跡</div></div>
+<div class="pane"><canvas></canvas><canvas></canvas><div class="caption">DIP 周囲<span>中節骨を基準に表示</span></div><div class="reading">終止腱と中節骨の累積滑走　<b id="terminal"></b></div></div>
+<div class="pane"><canvas></canvas><canvas></canvas><div class="caption" id="zoom">掌側の腱と滑車<span>PIP 周囲を拡大</span></div><div class="reading" id="slide">深指屈筋腱と A3 の累積滑走　<b id="fdp"></b></div></div>
+</section>
+<div class="keys" id="keys"></div>
+<article><div class="signals" id="loads"></div><canvas id="plot"></canvas></article>
+<nav><button id="play" disabled>読込中</button><input id="scrub" type="range" min="0" value="0" step="1">
+<div class="buttons"><select id="jump" aria-label="関節の最大屈曲と最大伸展"><option value="">時刻を選ぶ</option></select><button id="reset">視点を戻す</button><button id="side">靱帯を拡大</button><label><input id="bone" type="checkbox" checked>骨</label></div></nav>
+<p id="note">荷重は近位端の入力値。角度は計算後の骨の相対回転から測定。負の値は過伸展。累積滑走は接触中の法線荷重で重み付けした移動距離。</p>
+<footer style="font:13px 'Segoe UI',sans-serif;color:#92aaba;margin-top:3px">骨形状を改変　OpenHands 2024-07 · T. A. Munyebvu et al. (2024) · doi.org/10.1007/s10439-024-03560-7 · CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script><script>@@SCENE@@</script><script>@@CODE@@</script></html>

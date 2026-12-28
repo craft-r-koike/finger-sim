@@ -1,3 +1,5 @@
 tools/*.sh text eol=lf
 tools/*.patch text eol=lf
 tools/*.sha256 text eol=lf
+docs/fem/measurements/ip-rom/motion.csv text eol=lf
+docs/fem/measurements/ip-rom/motion.html -diff text eol=lf

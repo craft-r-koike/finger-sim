@@ -7,11 +7,23 @@ import numpy as np
 from ..contact_metrics import _volume_rule, axial_fields, jacobian_minimum
 from ..solid import Layer, Solid
 from . import edge_spacing
-from .geometry import rotate
+from .geometry import dip_origin, rotate
 from .model import DENSITY, PLATE_TRAVEL, mounting_path
 
 norm = np.linalg.norm
 STATIONS = (16, 8, 0)  # 無荷重時に PIP 軸から近位へ何 mm の位置か
+
+
+def bone_displacement(d, key, xyz):
+    """剛体姿勢から各骨・付着位置の移動を復元。DIP は移動軸まわりの相対角。"""
+    if key == "p1":
+        return 0
+    if key == "p2":
+        return rotate(xyz, d.angles[:, None]) - xyz
+    if key == "p3":
+        local = rotate(xyz - getattr(d, "dip_axis", dip_origin()), (d.angles + d.dip_angles)[:, None])
+        return d.dip_centers[:, None] + local - xyz
+    raise ValueError(f"未知の骨です {key}")
 
 
 def history(d, f, *, with_support=False):
@@ -31,9 +43,9 @@ def history(d, f, *, with_support=False):
     for key, ids in d.bone_ids.items():
         xyz = d.pieces[key][0]
         u = f["displacement", 0][:, ids - 1]
-        expected = rotate(xyz, d.angles[:, None]) - xyz if key == "p2" else 0
-        if np.max(abs(u - expected)) > 8e-6:
-            raise ValueError(f"{key} の指定角度と実変位の不一致")
+        expected = bone_displacement(d, key, xyz)
+        if not np.isfinite(u).all() or np.max(abs(u - expected)) > 8e-6:
+            raise ValueError(f"{key} の剛体姿勢と実変位の不一致")
     return pos
 
 
