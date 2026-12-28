@@ -23,7 +23,11 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
-def solve(exe: str, directory: Path, threads: int, timeout: float) -> dict:
+# FEBio 4.13 で反転した要素を記録する診断専用の設定。解法・許容値は指定しない。
+JACOBIAN_LOG = b'<?xml version="1.0"?>\n<febio_config version="3.0">\n<output_negative_jacobians>-1</output_negative_jacobians>\n</febio_config>\n'
+
+
+def solve(exe: str, directory: Path, threads: int, timeout: float, *, log_inversions: bool = False) -> dict:
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), MKL_NUM_THREADS=str(threads), MKL_DYNAMIC="FALSE")
     start = time.monotonic()
     stats = {"system": platform.platform(), "threads": threads, "peak_rss_bytes": None}
@@ -31,11 +35,17 @@ def solve(exe: str, directory: Path, threads: int, timeout: float) -> dict:
     with tempfile.TemporaryDirectory(prefix="fem-") as scratch:
         tmp = Path(scratch)
         shutil.copyfile(directory / "input/model.feb", tmp / "model.feb")
+        command = [exe, "-i", "model.feb", "-o", "solve.log", "-p", "solve.xplt", "-nosplash"]
+        if log_inversions:
+            config = tmp / "negative-jacobians.xml"
+            config.write_bytes(JACOBIAN_LOG)
+            command.extend(["-config", config.name])
+            stats["jacobian_log_config_sha256"] = digest(config)
         before = time.monotonic()
         with (tmp / "console.txt").open("wb") as out:
             try:
                 result = subprocess.run(
-                    [exe, "-i", "model.feb", "-o", "solve.log", "-p", "solve.xplt", "-nosplash"],
+                    command,
                     cwd=tmp,
                     stdin=subprocess.DEVNULL,
                     stdout=out,
@@ -71,11 +81,31 @@ def solve(exe: str, directory: Path, threads: int, timeout: float) -> dict:
     if patch.is_file():
         stats["contact_patch_sha256"] = digest(patch)
         stats["libraries"] = {lib.name: digest(lib) for lib in (base / "lib").glob("*.so")}
+    for name in (
+        "visibility",
+        "contact16",
+        "quadrature",
+        "lattice",
+        "section",
+        "paired",
+        "variation",
+        "compression",
+        "distortion",
+        "precision",
+        "trace",
+    ):
+        extra = base / f"febio-4.13-{name}.patch"
+        if extra.is_file():
+            stats[name + "_patch_sha256"] = digest(extra)
+    for name in ("section", "variation", "visibility"):
+        header = base / f"febio-4.13-{name}.hpp"
+        if header.is_file():
+            stats[name + "_header_sha256"] = digest(header)
     stats["worker_s"] = time.monotonic() - start
     return stats
 
 
-def run_one(directory: Path, solver: str, threads: int, timeout: float):
+def run_one(directory: Path, solver: str, threads: int, timeout: float, *, log_inversions: bool = False):
     if not 1 <= threads <= 64 or not 0 < timeout <= 86400:
         raise ValueError("invalid threads or timeout")
     if solver in {"wsl-local", "wsl-contact-r5"}:
@@ -89,7 +119,7 @@ def run_one(directory: Path, solver: str, threads: int, timeout: float):
         raise ValueError("FEBio 入力のハッシュが一致しません")
     if (directory / "raw").exists():
         raise FileExistsError(f"出力済みの試行です {directory}")
-    stats = solve(str(Path(exe).absolute()), directory, threads, timeout)
+    stats = solve(str(Path(exe).absolute()), directory, threads, timeout, log_inversions=log_inversions)
     console = (directory / "raw/console.txt").read_text(encoding="utf-8", errors="replace")
     match = re.search(r"Default linear solver:\s*(\S+)", console)
     stats["linear_solver"] = match[1] if match else None
@@ -162,7 +192,11 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--batch", action="store_true")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--batch", action="store_true")
+    options.add_argument(
+        "--log-inversions", action="store_true", help="診断用。負のヤコビアンを生じた要素と積分点を記録"
+    )
     parser.add_argument("directory", type=Path)
     parser.add_argument("solver")
     parser.add_argument("threads", type=int)
@@ -170,4 +204,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.batch:
         sys.exit(int(not run_batch(args.directory, args.solver, args.threads, args.timeout)))
-    run_one(args.directory, args.solver, args.threads, args.timeout)
+    run_one(args.directory, args.solver, args.threads, args.timeout, log_inversions=args.log_inversions)

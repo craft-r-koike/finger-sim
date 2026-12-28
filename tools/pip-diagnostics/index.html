@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>右示指 PIP 関節 ｜ 接触と付着の検証</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="ribbon">
+  <svg viewBox="0 0 50 34" width="52" aria-hidden="true"><path d="M2 25L19 16M31 12L47 7" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="25" cy="14" r="5" fill="#8de4d4"/><path d="M2 13Q19 1 42 1M9 33Q27 21 49 18" stroke="#8de4d4" stroke-width="1.5" fill="none"/></svg>
+  <span>FINGER SIM<span class="light">　/　FEM　 M2</span></span><span class="status">P02　未達</span>
+ </div>
+ <div class="head"><h1>接触と付着の検証</h1><p>右示指の PIP 関節　 ·　FEBio 4.13</p></div>
+ <nav aria-label="表示内容">
+  <button data-tab="contact" aria-pressed="true">掌側の面圧</button><button hidden data-tab="edges" aria-pressed="false">腱の自由縁</button><button data-tab="central" aria-pressed="false">中央索の局所試験</button><button hidden data-tab="support" aria-pressed="false">骨への付着</button><button hidden data-tab="window" aria-pressed="false">基節骨との接触</button><button hidden data-tab="table" aria-pressed="false">再検証の一覧</button>
+ </nav>
+</header>
+<main>
+ <div id="loading" role="status">試験結果を読み込んでいます…</div>
+ <article id="graphs" hidden>
+  <div class="options" id="contact">
+   <label>接触する組織<select id="pair"><option value="fds_radial_fdp">橈側 FDS と FDP</option><option value="fds_ulnar_fdp">尺側 FDS と FDP</option><option value="fdp_a3">FDP と A3 腱鞘</option></select></label>
+   <label>求解・再積分<select id="rule"><option value="0">求解時の出力　4 点</option><option value="1">同じ形状で再積分　16,384 点</option></select></label>
+   <label>表示量<select id="metric"><option value="p">面圧 P95</option><option value="resultant">接触合力</option><option value="force">法線荷重の総和</option><option value="a">接触面積</option><option value="gap">積分点の最大貫入</option></select></label>
+   <label>注目姿勢<select id="jump"></select></label>
+  </div>
+  <div class="options" id="central" hidden>
+   <label>切断面の運動<select id="driver"></select></label>
+   <label><span class="line-a">試験片 A</span><select id="left"></select></label>
+   <label><span class="line-b">試験片 B</span><select id="right"></select></label>
+   <label>表示量<select id="signal">
+   <option value="J_raw">最小体積比 J</option><option value="insertion_moment_y_N_mm">停止端の曲げモーメント</option>
+   <option value="cut_work_N_mm">切断面の仕事</option><option value="distal_axial_MPa">停止端付近の平均軸応力</option></select></label>
+  </div>
+  <div class="options" id="support" hidden>
+   <label><span class="line-a">全体モデル A</span><select id="baseModel"></select></label>
+   <label><span class="line-b">全体モデル B</span><select id="bondModel"></select></label>
+   <label>停止縁の近位 0.853 mm<select id="bondSignal"></select></label>
+   <label>幅方向の位置<select id="lane"><option value="0">尺側の縁</option><option value="1">中央付近</option><option value="2" selected>橈側の縁</option></select></label>
+  </div>
+  <div id="materialPicker" hidden>
+   <label>同じ材料点で比較する組<select id="probePair"></select></label>
+   <span class="small">層数または層の配置だけが異なる組を選ぶと、下の断面に続いて極値が変わった内訳を表示します。</span>
+  </div>
+  <div id="explain" class="callout"></div>
+  <section class="timeline">
+   <div class="heading"><h2 id="plotTitle"></h2><span class="legend line-a" id="keyA"></span><span class="legend line-b" id="keyB"></span>
+    <button id="worst" class="pill"></button></div>
+   <div id="chart"></div>
+   <div id="transport">
+    <button id="prev" aria-label="前の保存点">−</button>
+    <input id="index" type="range" min="0" value="0" max="180" aria-label="保存姿勢">
+    <button id="next" aria-label="次の保存点">＋</button>
+    <output id="pose" aria-live="polite"></output>
+   </div>
+   <div class="small" id="curveNotes"></div>
+  </section>
+  <div class="sectionHead"><h2 id="mapTitle"></h2><label id="pickLabel">注目する主面<select id="face"></select></label><button class="pill" id="zoom" hidden aria-pressed="false">骨側を拡大</button></div>
+  <div class="compare"><section id="cardA"></section><section id="cardB"></section></div>
+  <div id="foot" class="small"></div>
+  <section id="probeDetails" hidden></section>
+  <section id="split" hidden></section>
+  <button class="pill" id="compareEdges" hidden>同じ姿勢で腱の自由縁までの距離を比較</button>
+  <section id="projection" hidden>
+   <div class="heading">
+    <h2>補間を変えて解き直した8条件</h2>
+    <label>切り替える成分<select id="prComponent">
+     <option value="2">長手方向の横せん断</option>
+     <option value="4">幅方向の横せん断</option>
+     <option value="1">厚さ方向の伸び</option>
+    </select></label>
+    <label>比較する量<select id="prMeasure">
+     <option value="0">節点から求めた最小 J</option>
+     <option value="1">材料計算に使った最小 J</option>
+     <option value="2">ひずみエネルギー ［N·mm］</option>
+    </select></label>
+   </div>
+   <p class="small">同じ両端の運動で、ひずみの求め方を一成分だけ変えています。各図の見出しは両方の解で共通して補間した成分です。横軸は予荷重からの保存順で、上のスライダーと連動します。</p>
+   <div id="prLegend"><span class="legend line-a">直接計算</span><span class="legend line-b">補間</span><output id="prPose"></output></div>
+   <div id="prAlert" class="callout" hidden></div>
+   <div id="prCases"></div>
+   <div id="prRange"><button id="prPrev" aria-label="局所再平衡の前の保存点">−</button><input id="prIndex" aria-label="局所再平衡の保存姿勢" type="range" min="0"><button id="prNext" aria-label="局所再平衡の次の保存点">＋</button></div>
+   <p class="small" id="prVerification"></p>
+   <section id="prMode" hidden>
+    <div class="heading">
+     <h3 id="prModeTitle"></h3>
+     <label>比較する平衡点<select id="prState"></select></label>
+     <label>節点面<select id="prSurface"><option value="0">下面</option><option value="1">上面</option></select></label>
+    </div>
+    <p id="prFinding"></p>
+    <div id="prDetails">
+     <div>
+      <strong id="prMapLabel"></strong>
+      <canvas id="prMap" aria-label="局所シェルの全節点の振幅"></canvas>
+      <output class="small"></output>
+      <div class="scale"><span>近位 → 停止端</span><span>0</span><i></i><span id="prMapMax"></span></div>
+     </div>
+     <div>
+      <strong id="prLambda"></strong>
+      <div class="prGrid" id="prDif"></div>
+      <p class="small">最小固有値の方向に全節点をずらしたときのひずみエネルギー差。両側差分で求めた曲率を接線剛性と照合します。</p>
+     </div>
+    </div>
+    <div id="prFEBio" hidden>
+     <strong>FEBio で直前の区間だけを細分</strong>
+     <div class="prGrid" id="prSteps"></div>
+     <p class="small" id="prOutcome"></p>
+    </div>
+   </section>
+  </section>
+  <section id="energy" hidden>
+   <div class="heading"><h2 id="energyTitle"></h2>
+    <label>標準シェルから移す先<select id="target"><option value="ans">ANS 解</option><option value="eas">EAS 解</option></select></label>
+   </div>
+   <p class="small">下のグラフは最終姿勢で両端の位置を固定した仮想変形です。標準シェルの節点を他の解の位置まで直線に沿って動かし、同じ材料で計算したひずみエネルギーを比べます。横軸は移した割合です。中間の点は平衡状態を表しません。</p>
+   <div id="energyCharts"></div>
+   <div id="energySlider"><span>標準シェル</span><input type="range" id="alpha" min="0" aria-label="変形を移す割合"><output id="portion"></output></div>
+   <div class="scroll"><table id="energyValues"></table></div>
+   <p class="small" id="energyNote"></p>
+  </section>
+  <details><summary>表示と計算の読み方</summary><div id="notes"></div></details>
+ </article>
+ <article id="edges" hidden>
+  <div class="options">
+   <label>接触組織<select id="ePair"><option value="fds_radial_fdp">橈側 FDS と FDP</option><option value="fds_ulnar_fdp">尺側 FDS と FDP</option><option value="fdp_a3">A3 腱鞘と FDP</option></select></label>
+   <label>調べる範囲<select id="eZone"><option value="fixed">求解時の P95 面</option><option value="p95">再積分後の P95 面</option><option value="all">接触した全域</option></select></label>
+   <label>位置の照合<select id="eOrder"><option value="8">区間 8 点で再積分</option><option value="4">区間 4 点で再積分</option></select></label>
+   <label>縁からの範囲 μm<select id="eBand"><option>25</option><option>50</option><option selected>100</option><option>200</option></select></label>
+  </div>
+  <div class="compare eChoose">
+   <label>条件 1<select id="eLeft"></select></label>
+   <label>条件 2<select id="eRight"></select></label>
+  </div>
+  <section>
+   <div class="heading">
+    <h2 id="eTitle">自由縁までの距離</h2>
+    <label>曲線<select id="eMetric"><option value="distance">主面　自由縁までの距離</option><option value="other">FDP　自由縁までの距離</option><option value="fraction">主面　縁にかかる荷重の割合</option><option value="p">面圧 P95</option><option value="force">総法線荷重</option><option value="area">総接触面積</option></select></label>
+   </div>
+   <div id="eLegend"></div>
+   <canvas id="eChart" aria-label="屈曲・伸展の比較。下のスライダーで姿勢を選択"></canvas>
+   <div id="eTransport">
+    <button id="ePrev" aria-label="前の姿勢">−</button>
+    <input type="range" id="eIndex" min="0" max="180" value="87" aria-label="自由縁の測定姿勢">
+    <button id="eNext" aria-label="次の姿勢">＋</button>
+    <output id="ePose" aria-live="polite"></output>
+    <button id="eJump" class="pill">最大差へ</button>
+   </div>
+   <p class="small" id="eMatch"></p>
+  </section>
+  <div class="compare"><section id="eA"></section><section id="eB"></section></div>
+  <section>
+   <h2>往復を通じた縁への荷重集中</h2>
+   <div class="small" id="eScope"></div>
+   <div class="scroll"><table id="eSummary"></table></div>
+   <p class="small" id="eNotes"></p>
+   <details><summary>求解条件と出典</summary><div class="small" id="eSource"></div></details>
+  </section>
+ </article>
+ <article id="window" hidden>
+  <div class="options">
+   <label>中央索の比較条件と切断位置<select id="windowPair"></select></label>
+   <label>地図の表示量<select id="windowMetric">
+    <option value="pressure">接触中の面圧　MPa</option>
+    <option value="area">接触面積の割合　%</option>
+    <option value="force">面ごとの法線荷重　mN</option>
+   </select></label>
+   <label>同じ材料面を追跡<select id="windowFace"></select></label>
+  </div>
+  <div id="windowIntro" class="callout"></div>
+  <section class="timeline">
+   <div class="heading"><h2>全体モデルの面圧 P95</h2><span class="legend line-a" id="winA"></span><span class="legend line-b" id="winB"></span><button id="windowPeak" class="pill">差が最大の姿勢</button></div>
+   <div id="windowChart"></div>
+   <div id="windowTransport">
+    <button id="windowPrev" aria-label="前の指定角">−</button>
+    <input id="windowIndex" type="range" min="0" value="0" aria-label="接触域の指定角">
+    <button id="windowNext" aria-label="次の指定角">＋</button>
+    <output id="windowPose" aria-live="polite"></output>
+   </div>
+  </section>
+  <div class="sectionHead"><h2>切断した中央索の骨側</h2><button id="windowZoom" class="pill" aria-pressed="false">同じ位置を拡大</button><div id="windowBar" class="small"></div></div>
+  <div class="small" id="windowHint">上が橈側、左が近位。色は主面ごとの値で、格子の幅は材料列の番号を示します。黒い菱形が P95 の面です。面を選ぶと 4 条件を同時に追跡できます。</div>
+  <div id="windowCards"></div>
+  <section id="windowSplit"></section>
+  <section id="windowScan" hidden>
+   <div class="sectionHead"><h2>両端の運動を揃えた試験</h2><span class="small" id="scanAngle"></span></div>
+   <div class="scanChoices">
+    <label>両端の運動を取った親<select id="scanCase"></select></label>
+    <label>局所条件を比較<select id="scanChange"></select></label>
+    <label>指定姿勢<select id="scanPose"></select></label>
+   </div>
+   <div id="scanRows" tabindex="0" role="region" aria-label="動きを固定したときの面積と荷重"></div>
+   <div id="scanEffects"></div>
+   <p class="small">面圧 P95 は、法線荷重を全接触面積で割った平均面圧に「P95 / 平均」を掛けた値です。3 項の対数差を MPa に換算して示します。分布には順位面の交代も含まれます。貫入の上界は予荷重から往復終了までの最大値です。</p>
+  </section>
+  <details><summary>この比較で分かること</summary>
+   <p>全体モデルで中央索が基節骨に接触する範囲を残して両側を切断。両端の全節点に親で保存した運動を与え、切り出した領域の接触と変形を解き直しました。厚み方向の分割が異なるときは、同じ材料位置へ端面変位を線形補間しています。</p>
+   <p>行ごとに両端の運動が共通、列ごとに局所の条件が共通です。対角の 2 試行は親と同じ分割・倍率での再現試験で、全節点の最大変位差、法線荷重と P95 の履歴を照合しました。局所の試験に合格しても全体の収束を意味しません。</p>
+   <p>面圧は主面の法線荷重を接触中の現在面積で割った値です。格子全体を着色しており、各面の内部で実際に接触した範囲を描いたものではありません。白地は非接触です。姿勢ごとに 4 枚の共通上限を表示します。</p>
+  </details>
+ </article>
+ <article id="table" hidden>
+  <div class="options"><label>比較する量<select id="surface"></select></label>
+  <label>変えた数値条件<select id="axis"></select></label><label>入力の状態<select id="accepted"><option value="">すべて</option><option value="True">両方が単独合格</option><option value="False">棄却を含む</option></select></label></div>
+  <div class="callout">同じ向きの共通角度で比較。面圧の許容差は細かい側のピークの 5% と 0.001 MPa の大きい方です。各列の判定は面圧単独の差に対するもので、三段階の収束や M2 全体の合否とは別です。完走したペアのうち面圧を比較できたものを示します。</div>
+  <section id="peakSplit" hidden></section>
+  <section><h2 id="count"></h2><div class="small" id="splitHint" hidden>厚さ分割の比較で「内訳」を選ぶと、最大差の出た姿勢で面圧差を分解します。</div><div class="scroll"><table><thead><tr><th>条件 1 → 条件 2</th><th>変更した条件</th><th>部位</th><th>最大差の姿勢</th><th>差 MPa</th><th>ピーク比</th><th>判定</th></tr></thead><tbody id="list"></tbody></table></div></section>
+ </article>
+</main>
+<footer>骨形状は OpenHands 平均モデル。軟部組織の一部に仮定を含む数値試験です。<br>腱の損傷、発症、治療効果を予測するためのデータではありません。</footer>
+<script id="data" type="application/octet-stream">__DATA__</script>
+<!--BLOCKS-->
+<script>/*APP*/</script>
+</body>
+</html>

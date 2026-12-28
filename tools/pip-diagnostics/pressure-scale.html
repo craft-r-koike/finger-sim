@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>法線荷重と接触域 ｜ PIP 立体解析</title>
+  <style>
+    /*CSS*/
+  </style>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">PIP　／　掌側の立体　　M2・接触の検証</div>
+        <h1>法線荷重と接触域</h1>
+        <p>
+          接触の法線係数を変え、同じ荷重履歴で屈曲・伸展を解き直した。主面と姿勢をそろえ、荷重が集まった場所を比べる。
+        </p>
+        <nav id="contacts" aria-label="主面と相手面"></nav>
+      </header>
+      <section class="intro">
+        <div>
+          <h2 id="pair"></h2>
+          <p id="pose"></p>
+          <a href="#scan" id="scanLink" hidden>係数を連続して調べる ↓</a>
+        </div>
+        <div>
+          <label>左側<select id="left"></select></label
+          ><span aria-hidden="true">→</span
+          ><label>右側<select id="right"></select></label>
+        </div>
+      </section>
+      <section id="result" aria-live="polite"></section>
+      <section class="compare">
+        <p class="note" id="direction">
+          上の変化率はこの姿勢の左の値が基準。往復の判定にはページ後半の曲線差を使う。
+        </p>
+        <div class="bar">
+          <h3>接触した主面</h3>
+          <div id="legend"></div>
+        </div>
+        <div class="sides" id="maps"></div>
+        <p class="note">
+          主面を材料座標の順に並べた展開図。1 区画が 1
+          要素で、長さや面積の縮尺は一定でない。色は接触部分の平均圧、灰色は非接触、枠は
+          P95 を担う面。面に触れると同じ面番号で左右の値を確認できる。
+        </p>
+        <div id="inspect" aria-live="polite"></div>
+        <div class="bar">
+          <h3>P95 を担う面の内側</h3>
+          <span>各面の四隅を単位正方形に展開</span>
+        </div>
+        <div class="sides" id="detail"></div>
+        <p class="note" id="sampleNote"></p>
+      </section>
+      <section class="table">
+        <div class="bar">
+          <h3>同じ姿勢での比較</h3>
+          <span id="fixed"></span>
+        </div>
+        <div class="scroll"><table id="values"></table></div>
+        <p class="note">
+          法線荷重は面圧の面積積分。向きごとに加えた力ベクトルの大きさとは異なる。有効面積は法線荷重の二乗を面圧の二乗の面積積分で割った値。圧力の偏りが大きいほど接触面積より小さくなる。
+        </p>
+      </section>
+      <section class="table" id="scan" hidden>
+        <div class="bar">
+          <h3>係数を少しずつ変えると、どこで順位面が替わるか</h3>
+          <div class="scanActions">
+            <label>積分と分割<select id="scanRule"></select></label>
+            <button id="scanCsv">区間を保存（CSV）</button>
+          </div>
+        </div>
+        <p class="note" id="scanIntro"></p>
+        <div class="scanChart">
+          <div class="bar"><b>主面の P95　MPa</b><span>法線係数の倍率　1 → 2</span></div>
+          <svg id="scanPlot" role="img" aria-label="法線係数と面圧。点が再平衡した状態、橙は順位面の交代区間"></svg>
+          <div class="scanControl">
+            <button id="backStep" aria-label="ひとつ前の区間">←</button>
+            <label>比較区間<input id="scanSeek" type="range" min="0" step="1"></label>
+            <button id="forwardStep" aria-label="ひとつ後の区間">→</button>
+            <button id="nextChange">次の交代へ</button>
+          </div>
+        </div>
+        <div id="scanRead" aria-live="polite"></div>
+        <p class="note" id="scanDetail"></p>
+        <details id="scanMath">
+          <summary>係数 1～2 倍の合計と、各点での圧力変化率</summary>
+          <p id="scanNet"></p>
+          <p class="note">表の単位は MPa / 倍。各係数で P95 を決めた面を固定。変形を固定した寄与と、各組織が変形する寄与を示す。微小な係数差を与えて解いた値を最後に並べた。</p>
+          <div class="scroll"><table id="scanSlope"></table></div>
+          <p class="note">接線方程式から求めた節点変位の変化率は、積分区間の移動を含む残差で 2 回補正。全組織の運動を許して事前に求めてから、接触面の片側ずつを動かして算出した。差分の係数幅は左右各 1/8192 倍。</p>
+        </details>
+      </section>
+      <section class="table">
+        <div class="bar">
+          <h3>往復の P95 曲線差</h3>
+          <span>指定姿勢全体での最大差</span>
+        </div>
+        <div class="scroll"><table id="cycles"></table></div>
+        <p class="note">
+          各倍率で 0 → 90 → 0°
+          の同一指定姿勢を比較。差の最大絶対値を大きい係数側の曲線の最大値で割った。許容は
+          5% または 0.001 MPa。4 倍以上は原因を調べる追加条件。0.5・1・2
+          倍の判定は維持している。
+        </p>
+      </section>
+      <section id="interactions" class="table" hidden>
+        <div class="bar">
+          <h3>どの接触対の係数が効くか</h3>
+          <span>列の係数だけを 1 → 2 倍にしたときの曲線差（%）</span>
+        </div>
+        <div class="scroll"><table id="influence"></table></div>
+        <p class="note">
+          他の 3 対は公称か 2 倍で固定。8
+          通りでの差の範囲を表示。赤は許容超過を含む比較。選択中の主面を行で示す。
+        </p>
+        <p class="note" id="discrepancy"></p>
+      </section>
+      <footer>
+        <span
+          >2 層の立体・区間 4 点・公称を 1
+          倍とする。未同定の材料定数を使った数値試験。</span
+        >
+        <a href="fixed-poses.csv" download>同じ姿勢の数値を保存（CSV）</a>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      /*DATA*/
+    </script>
+    <script>
+      /*JS*/
+    </script>
+  </body>
+</html>

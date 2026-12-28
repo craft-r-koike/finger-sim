@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>中央索の付着縁と材料線 ｜ PIP</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">M2　／　PIP 関節　　背側・右示指</div>
+    <h1>中央索の付着縁で、なぜ体積が減るのか</h1>
+    <p>接着した面の広さ、面に垂直だった材料線の伸縮、その傾きを分けて見ます。線が伸びても、面に沿って倒れると厚さは減ります。</p>
+  </header>
+  <section class="controls">
+    <div class="toolbar">
+      <label for="mode">評価点</label>
+      <select id="mode">
+        <option value="minimum">支持層全体の最小 J の点</option>
+        <option value="rim">付着縁で支持層の J が最小の点</option>
+        <option value="point">指定した幅の付着縁</option>
+      </select>
+      <button id="same" title="左側と同じモデルで、接着面の両側を照合します">接着面の両側</button>
+      <button id="compare">材料を比較</button>
+      <button id="edgeWidth" hidden>幅両端の細分を比較</button>
+      <button id="reset">最初に戻す</button>
+      <span id="inventory"></span>
+    </div>
+    <div class="toolbar inset" id="pick" hidden>
+      <label for="across">幅の位置</label><input id="across" type="range" min="0" max="100" value="17" aria-label="幅方向の位置">
+      <output for="across" id="width"></output>
+      <select id="side" aria-label="評価する要素の側"><option value="1">座標の大きい側の要素</option><option value="-1">小さい側の要素</option></select>
+      <small>格子ごとに最も近い隅を選択</small>
+    </div>
+    <div class="transport">
+      <div class="buttons">
+        <button id="prev" aria-label="前の姿勢">◀</button>
+        <button id="play">再生</button>
+        <button id="next" aria-label="次の姿勢">▶</button>
+      </div>
+      <input type="range" id="step" value="0" min="0" max="0" aria-label="共通の保存姿勢">
+      <output id="angle" for="step"></output>
+      <button id="bend">90°</button><button id="lowest">左の最小 J</button>
+    </div>
+    <p id="timelineHint" class="note"></p>
+  </section>
+  <div class="columns" id="columns"></div>
+  <section class="summary">
+    <div class="toolbar">
+      <h2>運動と最小体積比</h2><span id="scope"></span>
+      <button id="download">表示値の CSV</button>
+    </div>
+    <canvas id="series" aria-label="共通姿勢の体積比。押すと姿勢を変更" height="190"></canvas>
+    <p class="note">各姿勢の最小点は動きます。同じ材料点を追うには「指定した幅の付着縁」を選び、幅分割も揃えます。予荷重と自動追加された増分は下の記録に含みます。</p>
+    <details>
+      <summary>元の検査と読み方</summary>
+      <div id="sources"></div>
+      <p>左と右で J の基準はそれぞれ無荷重時の同じ材料点です。支持層の底面は中節骨側、上面は中央索側です。幅位置は基準格子の端を 0、反対端を 1 とします。付着縁は上面と近位壁の交線です。</p>
+      <p>立方体は単位長さの直交した材料線が局所変形勾配でどう変わるかを示します。実際の要素の辺や骨の輪郭とは異なります。面の基底を変形後の長手に揃え、回転を除いています。厚さ方向の倍率は、元の法線を写したベクトルを現在の面法線へ投影した符号付きの値です。</p>
+      <p>支持層の全域で求めた最小 J の下限と、表示した検査点の J の差は 0.000000011 以内です。稜線の検査は各幅要素の両端に限ります。共有節点に隣接する二要素の変形勾配は平均しません。傾きと伸縮の分解は幾何学的な恒等式です。因果関係を調べるには条件を変えた平衡解を比較します。</p>
+      <p>全体は FEBio の全付着試験、局所は全体から取り出した端面変位を与えて解いた中央索と仮想支持層の立体です。T と S は腱と支持層の厚さ分割、W と L は幅と長手の細分倍率。q は近位壁の後退比、a は圧縮指数、b は等容係数です。物性・接着範囲は感度検査の仮定です。棄却した条件は破綻位置の診断に限ります。単独検査の通過は P02 の収束合格を意味しません。</p>
+    </details>
+  </section>
+</main>
+<template id="panel">
+  <section class="panel">
+    <div class="selects"><span class="badge"></span><select class="model"></select></div>
+    <div class="options"><span class="status"></span><span class="config"></span></div>
+    <div class="equation"></div>
+    <div class="diagram">
+      <canvas class="cube" aria-label="局所変形した単位立方体。ドラッグで視点変更"></canvas>
+      <div class="numbers"></div>
+    </div>
+    <div class="orient">
+      <span class="sample"></span>
+      <button class="turn">側面</button><button class="home">斜め</button>
+    </div>
+    <div class="locator"></div>
+    <div class="edgeTitle"><h3>付着縁の J</h3><div><span class="dot bond"></span>支持層　<span class="dot tendon"></span>中央索</div></div>
+    <canvas class="ring" aria-label="幅要素ごとの支持層と腱の体積比。押すと幅位置を選択"></canvas>
+    <div class="edgeValues"></div>
+  </section>
+</template>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

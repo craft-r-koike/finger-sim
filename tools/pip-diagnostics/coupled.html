@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIP 関節｜面圧と腱の滑走</title>
+<style>/* style */</style>
+<main>
+<header>
+ <div><p class="over">PIP 関節　/　掌側の立体解析</p>
+ <h1>面圧の差はどこから生じるか</h1></div>
+ <p>浅指屈筋腱の左右の枝、深指屈筋腱、A3 腱鞘を同時に解いた往復。<br>検査を通過した連成解で、1 条件だけを変えたときの感度を調べます。</p>
+</header>
+<section class="choices">
+ <label>変える条件<select id="pair"></select></label>
+ <div class="pick"><p>接触する組織と P95 の曲線差</p><div id="contacts"></div></div>
+</section>
+<div class="scrub">
+ <strong id="angle"></strong>
+ <button id="play" aria-label="再生">再生</button>
+ <input id="pose" aria-label="屈曲から伸展までの姿勢" type="range" min="0">
+ <button id="peak">最大差へ</button>
+ <button id="flip">同じ角度の復路へ</button>
+</div>
+<div class="layout">
+ <section>
+  <div class="heading"><h2>面圧 P95 <small>MPa</small></h2><span id="grade"></span></div>
+  <div class="legend"><span class="before" id="before"></span><span class="after" id="after"></span><strong id="delta"></strong></div>
+  <canvas id="pressure" aria-label="屈曲と伸展の P95 曲線"></canvas>
+  <p id="compare"></p>
+  <hr>
+  <div class="heading"><label class="inline">同じ姿勢の観測量<select id="observe"></select></label></div>
+  <div class="legend"><span class="before" id="obs1"></span><span class="after" id="obs2"></span><strong id="obsDiff"></strong></div>
+  <canvas id="observation" aria-label="同じ時刻で選んだ観測量の推移"></canvas>
+  <p id="obsnote"></p>
+ </section>
+ <section>
+  <div class="heading"><h2>この姿勢での内訳 <small>MPa</small></h2><label class="toggle"><input type="checkbox" id="cross">両面を分ける</label></div>
+  <p id="direction"></p>
+  <div id="bars"></div>
+  <p id="note"></p>
+  <hr>
+  <h2>接触面の状態</h2>
+  <table><thead id="thead"></thead><tbody id="faces"></tbody></table>
+  <p id="movement"></p>
+ </section>
+</div>
+<details>
+ <summary>面の動きと集計範囲を入れ替えた結果</summary>
+ <p id="gap"></p>
+ <div class="two"><div><table><thead><tr><th>共通節点</th><th>追加の変形</th><th>元の区画</th><th>細分区画</th></tr></thead><tbody id="matrix"></tbody></table></div>
+ <div><h3>組み合わせの読み方</h3>
+ <p>左の 2 列は面形状の選択、右の 2 列は区画ごとに積分した面積と荷重から得た P95（MPa）です。非接触では値を定めません。途中の形状は力の釣り合いを取り直していない仮想的な配置です。</p>
+ <p>共通節点の位置を両面とも入れ替える場合は 6 通り、片方ずつ入れ替える場合は 24 通りの順序を平均します。両面を分けると相互作用の配分も変わります。</p>
+ <p id="interaction"></p></div></div>
+</details>
+<section id="joint" hidden>
+ <div class="heading"><h2>複数の組織を同時に細分した効果</h2><strong id="jointAngle"></strong></div>
+ <p>分割数を基準と2倍から選んで解き直した8通りの往復です。A3、FDP、左右のFDSを組み合わせて、面圧や滑走の変化が単独の効果の和に近いか調べます。</p>
+ <div class="jointControls">
+  <label>細分の方向<select id="jointAxis"></select></label>
+  <label>観測量<select id="jointMetric"></select></label>
+  <label>基準と比べる条件<select id="jointCase"></select></label>
+ </div>
+ <div class="scrub"><button id="jointPeak">全組織の最大差へ</button><input id="jointPose" type="range" min="0" max="180" aria-label="全組織を細分した比較の姿勢"><button id="jointEffect">交互作用の最大へ</button></div>
+ <div class="two">
+  <div>
+   <div class="legend"><span class="before" id="jointBase"></span><span class="after" id="jointNow"></span></div>
+   <canvas id="jointPlot" aria-label="基準と選択した細分の曲線"></canvas>
+   <table><thead><tr><th>細分する組織</th><th>値</th><th>基準との差</th></tr></thead><tbody id="jointCases"></tbody></table>
+  </div>
+  <div class="jointAnalysis">
+   <h3>全組織を細分したときの内訳</h3>
+   <p id="jointScope"></p>
+   <table><thead><tr><th>細分</th><th>単独の効果</th><th>順序平均</th></tr></thead><tbody id="jointContributions"></tbody></table>
+   <p>順序平均は組織を1組ずつ細分する6通りの順序で求めました。単独の効果は、他の組織を基準のまま保った値です。</p>
+   <div class="jointTotals">
+    <span>単独の効果の合計</span><b id="jointSolo"></b>
+    <span>交互作用</span><b id="jointExtra"></b>
+    <strong>全組織と基準との差</strong><strong id="jointTotal"></strong>
+   </div>
+   <p id="jointNote"></p>
+   <p>値は全8条件で同じ時刻を比較しています。複数条件を変えた差は感度の調査に使います。上の1条件ごとの判定はそのまま残しています。</p>
+   <button id="jointDownload">8条件の往復をCSVに保存</button>
+  </div>
+ </div>
+</section>
+<details open>
+ <summary>測定と判定の範囲</summary>
+ <p>面圧は各主面での法線荷重をその時点の接触面積で割り、面積重み付きの 95 パーセンタイルを取ります。曲線差は両方が接触した姿勢での最大絶対差を後者の最大絶対値で割った値です。P95 の許容は後者の 5% と 0.001 MPa の大きい方です。片方でだけ接触する姿勢数も示します。</p>
+ <p>内訳では、元の配置を新しい格子へ写して再積分し、両解に共通の節点の動きと、追加節点で生じる補間からのずれを分けました。集計範囲の効果は同じ面積と荷重を元の区画に戻して比べます。応力やひずみ自体は平滑化していません。</p>
+ <p>FDS は浅指屈筋腱、FDP は深指屈筋腱です。A3 は PIP の掌側にある輪状腱鞘です。表示する閾値は一組の曲線の照合用です。全体系の収束には、連続する細分、接触条件、仕事収支などの検査も必要です。</p>
+ <p class="provenance" id="origin"></p>
+</details>
+</main>
+<script id="source" type="application/json">/* payload */</script>
+<script>/* script */</script>
+</html>

@@ -16,7 +16,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-fem = ["h5py>=3.12"]
+fem = [
+    "h5py>=3.12",
+    "libigl>=2.6,<2.7",
+    "scipy>=1.14",
+]
+# 背側立体で、縫合された組織の自己接触を追加する比較実験だけに使用する。
+ipc = ["ipctk==1.6.2"]
 # 公式 3D ビューア(MuJoCo Studio / Web Viewer)を使う場合のみ。
 studio = ["mujoco==4.2.0"]
 

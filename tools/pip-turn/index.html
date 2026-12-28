@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>側索に現れる複数の平衡点 ｜ PIP 検証</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header><div class="head wrap">
+ <div><div class="eyebrow"><span class="mark" aria-hidden="true"></span>指の力学実験　/　PIP 背側　/　中央索の停止を解除</div>
+ <h1>同じ角度で側索の位置が変わる</h1></div>
+ <div class="head-side"><div class="flag">局所診断　<span>M2 判定対象外</span></div>
+ <div id="cases" aria-label="比較する関節角"></div></div>
+</div></header>
+<main class="wrap">
+ <p id="summary" class="intro"></p>
+ <div class="grid">
+ <section class="specimen">
+  <div class="stage">
+   <canvas id="model" aria-label="基節骨・中節骨と六つの軟部組織。ドラッグで回転"></canvas><canvas id="hud" aria-hidden="true"></canvas>
+   <div class="tools"><div class="views">
+    <button data-view="full">全体</button><button data-view="focus">側索</button><button data-view="side">側面</button><button data-view="back">背側</button>
+   </div>
+   <div><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button></div></div>
+   <div class="view-hint">ドラッグで回転</div>
+   <div class="stage-base">
+    <button id="bones" aria-pressed="true">骨</button>
+    <button id="sheets" aria-pressed="true">周辺組織</button>
+    <button id="edges" aria-pressed="false">要素</button>
+    <button id="other" aria-pressed="true">他の解の輪郭</button>
+   </div>
+  </div>
+  <div class="legend"><span><i class="band"></i>橈側側索</span><span><i class="ret"></i>横支靱帯</span><span><i class="cs"></i>中央索</span><span><i class="tr"></i>三角靱帯</span><span><i class="bu"></i>尺側側索</span></div>
+  <div id="readings" aria-live="polite"></div>
+ </section>
+ <section class="panel compare">
+  <div class="title"><h2>同じ角度の三つの解</h2><span class="tiny">行を選択</span></div>
+  <div class="choose">
+   <div class="row titles"><span>解</span><span>側索の位置<small>mm</small></span><span>保持トルク<small>N·mm</small></span><span>増分剛性<small>N/mm</small></span></div>
+   <div id="solutions"></div>
+  </div>
+  <div class="title"><h2>側索の位置と屈曲角</h2><span id="number" class="tiny"></span></div>
+  <canvas class="chart" id="curve" aria-label="横軸は側索位置、縦軸は関節角。点を選んで節点位置を表示"></canvas>
+  <div class="scrub"><button id="prev" aria-label="一つ前の保存状態">‹</button>
+   <input id="point" type="range" min="0" aria-label="変位を指定した経路の保存状態"><button id="next" aria-label="次の保存状態">›</button></div>
+  <p class="explain">薄い破線は比較する角度です。実線は観測点の変位を増やしながら、関節角も未知数として求めた経路です。解 A は角度を指定して進めた区間で求めました。点を選ぶと立体が切り替わります。</p>
+ </section>
+ </div>
+ <div class="grid lower">
+ <section class="panel load">
+  <div class="title"><h2>観測点の変位と必要な外力</h2><span id="loadLabel" class="tiny"></span></div>
+  <canvas id="force" class="chart" aria-label="横軸は指定変位、縦軸は観測方向の外力"></canvas>
+  <div class="amp"><label for="amplitude">変位の範囲</label><input id="amplitude" type="range" min="0" max="6" value="6" step="1"><output id="extent" for="amplitude"></output></div>
+  <p class="explain">選択した解に対し、関節角を固定し、観測方向だけに変位を与えました。他の自由度は再び釣り合わせています。破線は微小変位に対する接線です。</p>
+ </section>
+ <section class="panel notes">
+  <div class="title"><h2>力の向きの読み方</h2><span class="tiny" id="chosen"></span></div>
+  <div class="forceStats" id="stats"></div>
+  <p id="result"></p>
+  <p>中央の解では、正の変位を保つために逆向きの力を加えます。この方向での増分剛性が負です。ほかの方向の安定性や、実際の指がどの解をとるかは判定していません。</p>
+  <p class="caution">指定角の往復に失敗した計算を起点にしています。折り返しを含む経路を、単調に屈伸した結果としては使えません。</p>
+ </section>
+ </div>
+ <details><summary>計算条件と検査範囲</summary>
+  <div id="details"></div>
+  <p>側索の位置は、角度指定で最後に釣り合った状態をゼロとし、直前の二状態で最も動いた自由節点の変位方向へ投影した距離です。観測点は角度の組ごとに異なります。比較角では橈側側索の両縁を別の解と比べられます。破線は奥行きで隠さずに重ねています。変形は実寸で、表示の拡大率を全組織に共通に適用しています。</p>
+  <p>基節骨は固定し、中節骨を回転。共通把持部に 1 N を与えました。2 層の HEX8、無摩擦、登録した骨三角形を使用しています。組織同士の接触は 0.01 mm から反力を生じる試験条件で、この経路での活性数は下に示します。表示用座標だけを単精度に変換しました。</p>
+  <code id="checks"></code>
+ </details>
+</main>
+<footer class="wrap">PIP　/　側索の位置を指定する再平衡試験</footer>
+<script src="data.js"></script>
+<script>{{scene}}</script>
+<script>{{script}}</script>
+</body></html>

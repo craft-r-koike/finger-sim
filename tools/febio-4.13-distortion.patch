@@ -1,0 +1,111 @@
+--- a/FEBioMech/FENeoHookean.h
++++ b/FEBioMech/FENeoHookean.h
+@@ -42,4 +42,5 @@
+ public:
+ 	FEParamDouble		m_E;	//!< Young's modulus
++	double m_fsDistortion = 0.0;  //!< Isochoric quadratic coefficient in units of mu
+ 	double m_fsCompression = 0.0;  //!< Exponent of the optional volumetric law for J < 1
+ 	FEParamDouble		m_v;	//!< Poisson's ratio
+--- a/FEBioMech/FENeoHookean.cpp
++++ b/FEBioMech/FENeoHookean.cpp
+@@ -36,9 +36,23 @@
+ 	ADD_PARAMETER(m_v, FE_RANGE_RIGHT_OPEN(-1, 0.5), "v")->setLongName("Poisson's ratio");
+ 	ADD_PARAMETER(m_fsCompression, FE_RANGE_CLOSED(0.0, 8.0), "fs_compression");
++	ADD_PARAMETER(m_fsDistortion, FE_RANGE_CLOSED(0.0, 8.0), "fs_distortion");
+ END_FECORE_CLASS();
+ 
+-// Extra volumetric energy in units of lambda and its derivatives w.r.t. ln J.
+ // Use the original expressions without modification when the option is off.
+ namespace {
++	// Additional energy W = mu*b/4 * (J^(-2/3) I1 - 3)^2.
++	// G = identity in the spatial frame, inverse C in the reference frame.
++	// D = dev(B) or its pull-back. Supply mu*b/J or mu*b respectively.
++	struct FSDistortion {
++		double k, g, a, m;
++		FSDistortion(double scale, double J, double I1)
++			: k(scale), g(pow(J, -2.0/3.0)), a(I1/3.0), m(k*g*(g*I1-3.0)) {}
++		template <class T> tens4ds tangent(const mat3ds& D, const T& G) const {
++			return dyad1s(D)*(2*k*g*g) + dyad4s(G)*(2*a*m)
++				- (dyad1s(D,G) + dyad1s(G)*a)*(2*m/3.0);
++		}
++	};
++
++	// Extra volumetric energy in units of lambda and its derivatives w.r.t. ln J.
+ 	struct FSCompression {
+ 		double w, first, second;
+@@ -81,9 +95,13 @@
+ 	if (m_fsCompression > 0 && detF < 1) {
+ 		const FSCompression f(m_fsCompression, lndetF);
+-		return (b - I)*(mu*detFi) + I*(lam*f.first*detFi);
++		lndetF = f.first;
+ 	}
+ 	// calculate stress
+ 	mat3ds s = (b - I)*(mu*detFi) + I*(lam*lndetF*detFi);
+ 
++	if (m_fsDistortion > 0) {
++		const FSDistortion term(mu*m_fsDistortion*detFi, detF, b.tr());
++		s += (b - I*term.a)*term.m;
++	}
+ 	return s;
+ }
+@@ -115,5 +133,11 @@
+     mat3dd I(1);
+ 
+-	return dyad1s(I)*lam1 + dyad4s(I)*(2*mu1);
++	tens4ds c = dyad1s(I)*lam1 + dyad4s(I)*(2*mu1);
++	if (m_fsDistortion > 0) {
++		const mat3ds b = pt.LeftCauchyGreen();
++		const FSDistortion term(mu*m_fsDistortion/detF, detF, b.tr());
++		c += term.tangent(b - I*term.a, I);
++	}
++	return c;
+ }
+ 
+@@ -138,9 +162,13 @@
+ 	double mu  = 0.5*E/(1+v);
+ 	
++	double sed = mu*((I1-3)/2.0 - lnJ)+lam*lnJ*lnJ/2.0;
+ 	if (m_fsCompression > 0 && J < 1) {
+ 		const FSCompression f(m_fsCompression, lnJ);
+-		return mu*((I1-3)/2.0 - lnJ) + lam*f.w;
+-	}
+-	double sed = mu*((I1-3)/2.0 - lnJ)+lam*lnJ*lnJ/2.0;
++		sed = mu*((I1-3)/2.0 - lnJ) + lam*f.w;
++	}
++	if (m_fsDistortion > 0) {
++		const double z = pow(J, -2.0/3.0)*I1 - 3.0;
++		sed += 0.25*mu*m_fsDistortion*z*z;
++	}
+ 	
+ 	return sed;
+@@ -171,8 +199,12 @@
+     if (m_fsCompression > 0 && detF < 1) {
+         const FSCompression f(m_fsCompression, lndetF);
+-        return (I - Ci)*mu + Ci*(lam*f.first);
++        lndetF = f.first;
+     }
+     mat3ds S = (I - Ci)*mu + Ci*(lam*lndetF);
+     
++    if (m_fsDistortion > 0) {
++        const FSDistortion term(mu*m_fsDistortion, detF, C.tr());
++        S += (I - Ci*term.a)*term.m;
++    }
+     return S;
+ }
+@@ -194,9 +226,13 @@
+     double mu  = 0.5*E/(1+v);
+     
++    tens4ds c = dyad1s(Ci)*lam + dyad4s(Ci)*(2*(mu-lam*log(J)));
+     if (m_fsCompression > 0 && J < 1) {
+         const FSCompression f(m_fsCompression, log(J));
+-        return dyad1s(Ci)*(lam*f.second) + dyad4s(Ci)*(2*(mu-lam*f.first));
+-    }
+-    tens4dmm c = dyad1s(Ci)*lam + dyad4s(Ci)*(2*(mu-lam*log(J)));
++        c = dyad1s(Ci)*(lam*f.second) + dyad4s(Ci)*(2*(mu-lam*f.first));
++    }
++    if (m_fsDistortion > 0) {
++        const FSDistortion term(mu*m_fsDistortion, J, C.tr());
++        c += term.tangent(mat3dd(1) - Ci*term.a, Ci);
++    }
+     
+     return c;

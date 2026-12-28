@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIP関節 ｜ 変形と区画による面圧の変化</title>
+<style>/* style */</style>
+<main>
+ <header>
+  <div><p class="over">PIP関節　／　掌側の連成立体</p>
+  <h1>面圧を変えたのは変形か、集計区画か</h1></div>
+  <a href="curves.csv" download>曲線差をCSVで保存 ↓</a>
+ </header>
+ <p class="lead">変形を解く格子と、接触面積・荷重を足し合わせる区画を別々に選べます。判定は元の格子で求めた面圧P95に限ります。離隔時は空欄です。</p>
+ <section class="controls">
+  <label>細分する方向<select id="axis"></select></label>
+  <label>接触対<select id="pair"></select></label>
+  <label>立体の格子<select id="native"></select></label>
+  <label>共通の集計区画<select id="partition"></select></label>
+ </section>
+ <nav aria-label="曲線に表示する差">
+  <button data-kind="original"><small>P02の対象</small><b>元の解の差</b><strong></strong></button>
+  <button data-kind="motion"><small>区画を固定</small><b>変形だけの差</b><strong></strong></button>
+  <button data-kind="partition"><small>変形を固定</small><b>区画だけの差</b><strong></strong></button>
+ </nav>
+ <div class="columns">
+  <section class="card history">
+   <h2>面圧P95の往復曲線 <small>MPa</small></h2>
+   <div class="legend"><b id="labelA"></b><b id="labelB"></b></div>
+   <div class="chart"><canvas id="plot" aria-label="屈曲から伸展まで。クリックで姿勢を選択"></canvas></div>
+   <div class="scrub">
+    <strong id="pose"></strong>
+    <button id="play">再生</button><button id="peak">最大差へ</button><button id="flip">往復切替</button>
+    <input type="range" min="0" max="180" id="frame" aria-label="姿勢">
+   </div>
+   <p id="metric"></p>
+  </section>
+  <section class="card">
+   <h2>選んだ姿勢のP95 <small>MPa</small></h2>
+   <div id="values"><strong></strong><strong></strong><strong></strong></div>
+   <h3>表で選んだ格子と区画で再積分</h3>
+   <dl id="values2"></dl>
+   <p id="notes"></p>
+  </section>
+ </div>
+ <section class="card bottom">
+  <h2>同じ姿勢で集計区画を替えたときのP95 <small>MPa</small></h2>
+  <p>行は立体の格子、列は各親面を等分する倍率です。値を選ぶと、その格子と区画での再積分結果が上に表示されます。曲線は隣り合う倍率を比較します。</p>
+  <div class="scroll"><table id="matrix"></table></div>
+  <p id="regrade"></p>
+ </section>
+ <details>
+  <summary>計算方法と判定範囲</summary>
+  <p>元の解では、主面ごとに接触中の現在面積と法線荷重を積分し、面ごとの平均面圧を接触面積で重み付けして95パーセンタイルを求めています。比較は同じ角度・位相での最大絶対差を細かい側の最大絶対値で割った値です。面圧の許容差は5%と0.001 MPaの大きい方です。</p>
+  <p>共通の集計区画では節点位置を動かしません。双一次の主面をさらに分け、同じ細かい区画の接触面積と法線荷重を足し合わせてから面圧を計算します。主面の一部だけが接触しているときも、離隔した部分の面積を加えません。再集計時の圧力は診断専用です。</p>
+  <p>FDSは浅指屈筋腱、FDPは深指屈筋腱、A3はPIP関節の腱鞘部です。外縁細分では両端の親要素を縁から三次の間隔で分割し、各親要素の材料軸と形状を維持しています。形状・材料や荷重を仮定した数値実験です。</p>
+ </details>
+</main>
+<script>const data=/* data */;
+/* script */</script>
+</html>

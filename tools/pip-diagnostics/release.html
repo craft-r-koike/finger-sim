@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIP 関節｜深指屈筋腱の幅方向の変形と面圧</title>
+<style>/* style */</style>
+<main>
+ <header><div><p class="over">PIP 関節　/　掌側の立体モデル　/　幅方向の細分</p>
+ <h1>深指屈筋腱のどの部分が面圧に効くか</h1></div><span>原因の検証用</span></header>
+ <p class="intro">幅の分割数を2倍にしたFDPで、追加節点を自由にする位置だけを変えました。荷重と材料をそろえ、8条件と元の幅分割について、屈曲・伸展の力の釣り合いをそれぞれ解き直しています。</p>
+ <div class="controls">
+  <label>観測量<select id="quantity"></select></label>
+  <div class="scrub">
+   <strong id="angle"></strong><button id="play">再生</button>
+   <input type="range" min="0" max="180" id="pose" aria-label="屈曲から伸展までの姿勢">
+   <button id="peak">最大差へ</button><button id="flip">同じ角度の復路へ</button>
+  </div>
+ </div>
+ <div class="grid">
+  <section>
+   <h2>幅の中点で変形を許す場所</h2>
+   <p>層ごとに切り替えられます。図はFDP断面の模式図です。</p>
+   <div id="layers"></div>
+   <div class="legend small"><span class="fixed">元の節点</span><span class="free">自由</span><span class="bound">両隣の中点に拘束</span></div>
+   <div class="options"><button id="none">すべて拘束</button><button id="all">すべて自由</button><button id="invert">選択を反転</button></div>
+   <div class="readout"><div><p>選んだ条件での値</p><strong id="value"></strong></div>
+   <div><p>元の幅との差</p><strong id="delta"></strong></div></div>
+   <p id="context"></p>
+  </section>
+  <section class="chart"><div class="heading"><h2 id="metric"></h2><small id="unit"></small></div>
+   <div class="legend"><span class="baseline">元の幅</span><span class="filled">すべて自由</span><span class="selected" id="selected"></span></div>
+   <canvas id="plot" aria-label="元の幅、すべて自由、選んだ条件の曲線。下の表でも確認できます"></canvas>
+   <p id="compare"></p>
+  </section>
+ </div>
+ <div class="grid bottom">
+  <section>
+   <div class="heading"><h2>元の幅からの変化</h2><small id="unit2"></small></div>
+   <p>節点を拘束したまま幅を細分した効果と、各部分を自由にした効果を分けました。</p>
+   <div id="contributions"></div>
+   <div class="sum"><b>すべて自由 − 元の幅</b><strong id="sum"></strong></div>
+   <p id="missing"></p><p>自由にする順序は6通りあります。棒は各段階で生じた変化の平均、下段はその最小値と最大値です。</p>
+  </section>
+  <section>
+   <div class="heading"><h2>同じ姿勢での9条件</h2><small id="tableUnit"></small></div>
+   <p>条件名を押すと上の曲線が切り替わります。</p>
+   <table><thead><tr><th>自由にした場所</th><th>値</th><th>元の幅との差</th><th id="face">面番号</th></tr></thead>
+    <tbody id="values"></tbody></table>
+   <p id="faceNote">面番号はP95に達した主面の番号です。格子の異なる主面の番号は直接比較できません。</p>
+  </section>
+ </div>
+ <details>
+  <summary>測定と拘束の検査</summary>
+  <p>深指屈筋腱（FDP）の厚さ2層、A3腱鞘と橈側・尺側の浅指屈筋腱（FDS）を含む連成系です。元の材料軸を維持し、幅を二分した各辺の中点で変位の線形補間を課すか、独立に変形を解くかを選びます。元の幅と全拘束の差には、面圧を平均する区画と積分点の変化が含まれます。</p>
+  <p>面圧P95は各主面の法線荷重を接触面積で割り、低い方から積算した面積が全体の95%に達したときの値です。非接触時には面圧を定義しません。曲線差は同じ位相・角度の最大絶対差を細分してすべて自由にした曲線の最大絶対値で割ります。この比較だけでM2の合否は判定しません。</p>
+  <p id="proof"></p><p id="source"></p>
+ </details>
+ <footer><span>9往復　/　各205状態のうち予荷重後の181姿勢</span><button id="download">選んだ観測量をCSV保存</button></footer>
+</main>
+<script type="application/json" id="data">/* payload */</script>
+<script>/* script */</script>
+</html>

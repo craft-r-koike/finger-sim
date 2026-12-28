@@ -1,0 +1,508 @@
+--- a/FEBioMech/FESlidingElasticInterface.h
++++ b/FEBioMech/FESlidingElasticInterface.h
+@@ -29,6 +29,7 @@
+ #pragma once
+ #include "FEContactInterface.h"
+ #include "FEContactSurface.h"
++#include <deque>
+ 
+ // Elastic sliding contact, reducing the algorithm of biphasic sliding contact
+ // (FESlidingInterface2) to elastic case.  The algorithm derives from Bonet
+@@ -100,6 +101,7 @@
+         double normalSlip = 0, normalSlipX = 0, peakPressure = 0;
+         double normal = 0, magnitude = 0, loss = 0, peakGap = 0, area = 0;
+     };
++    bool m_fs_section_primary=false;
+     vector<FaceTotals> totals;
+     vector<vec3d> nodalContact;
+     vec3d    m_Ft;     //!< total contact force (from equivalent nodal forces)
+@@ -188,6 +190,27 @@
+     bool			m_btension;		//!< allow tension across interface
+     
+     bool            m_fs_tensor_penalty = false; //!< use physical normal compliance
++    // The additional points use the existing traction and tangent. They
++    // never own constitutive history, and are rebuilt before every assembly.
++    struct SectionPoint {
++        FESlidingElasticSurface::Data contact;
++        double H[4], Gr[4], Gs[4], weight;
++        vec3d x, xp, g[2], gp[2];
++        void bases(vec3d y[2], bool previous=false) const {
++            y[0]=previous ? gp[0] : g[0];
++            y[1]=previous ? gp[1] : g[1];
++        }
++    };
++    struct SectionFace {
++        int used=0;
++        std::deque<SectionPoint> points;
++    };
++    int m_fs_section_order=0;
++    std::deque<SectionFace> m_fs_sections;
++    void ProjectSections();
++    SectionPoint* Section(int face, int ip) {
++        return m_fs_section_order ? &m_fs_sections[face].points[ip] : nullptr;
++    }
+     int             m_fs_quad_points = 4; //!< points per primary quad4
+     double          m_fs_vreg = 0.0;  //!< smoothing speed (length/time), 0 selects legacy friction
+     double          m_mu;           //!< friction coefficient
+--- a/FEBioMech/FESlidingElasticInterface.cpp
++++ b/FEBioMech/FESlidingElasticInterface.cpp
+@@ -29,6 +29,7 @@
+ #include "stdafx.h"
+ #include <limits>
+ #include "FESlidingElasticInterface.h"
++#include "FSSection.hpp"
+ #include "FECore/FENormalProjection.h"
+ #include "FECore/FEModel.h"
+ #include "FECore/FEAnalysis.h"
+@@ -55,6 +56,7 @@
+ 	ADD_PARAMETER(m_naugmax  , "maxaug"             );
+ 	ADD_PARAMETER(m_breloc   , "node_reloc"         );
+     ADD_PARAMETER(m_fs_tensor_penalty, "fs_tensor_penalty");
++    ADD_PARAMETER(m_fs_section_order, "fs_section_order");
+     ADD_PARAMETER(m_fs_quad_points, "fs_quad_points");
+ 	ADD_PARAMETER(m_fs_vreg, FE_RANGE_GREATER_OR_EQUAL(0.0), "fs_vreg")->setUnits(UNIT_VELOCITY);
+     ADD_PARAMETER(m_mu       , "fric_coeff"         );
+@@ -175,6 +177,11 @@
+ //-----------------------------------------------------------------------------
+ double FESlidingElasticSurface::GetContactArea()
+ {
++    if (m_fs_section_primary) {
++        double area=0;
++        for (const auto& f:totals) area+=f.area;
++        return area;
++    }
+     // initialize contact area
+     double a = 0;
+     
+@@ -356,6 +363,22 @@
+     // when the friction coefficient is non-zero include higher-order terms in stiffness matrix
+     if (m_mu != 0) m_knmult = 1;
+     
++    if (m_fs_section_order) {
++        if ((m_fs_section_order!=2 && m_fs_section_order!=4 && m_fs_section_order!=8)
++            || m_fs_quad_points!=4 || m_btwo_pass || m_btension || m_breloc
++            || m_bshellbs || m_bshellbm || m_bsymm || m_laugon!=FECore::PENALTY_METHOD
++            || m_knmult!=1 || m_fs_vreg<=0 || m_offset!=0 || m_srad<=0 || m_nsegup!=0) {
++            feLogError("Section integration requires a single pass, stateless penalty and regularized friction.");
++            return false;
++        }
++        for (int i=0;i<m_ss.Elements();++i)
++            if (m_ss.Element(i).Nodes()!=4) return false;
++        for (int i=0;i<m_ms.Elements();++i)
++            if (m_ms.Element(i).Nodes()!=4 && m_ms.Element(i).Nodes()!=3) return false;
++        m_ss.m_fs_section_primary=true;
++        m_fs_sections.resize(m_ss.Elements());
++        feLog("fs_section_order = %d, quad4 faces = %d\n",m_fs_section_order,m_ss.Elements());
++    }
+     // Change only the quadrature of the integrating surface. Preserve the
+     // connectivity and recreate contact state before material point init.
+     if (m_fs_quad_points != 4) {
+@@ -463,11 +486,12 @@
+         for (int j=0; j<ss.Elements(); ++j)
+         {
+             FESurfaceElement& se = ss.Element(j);
+-            int nint = se.GaussPoints();
++            int nint = m_fs_section_order ? m_fs_sections[j].used : se.GaussPoints();
+             int* sn = &se.m_node[0];
+             for (k=0; k<nint; ++k)
+             {
+-				FESlidingElasticSurface::Data& data = static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(k));
++				auto* pt = Section(j,k);
++                auto& data = pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(k));
+ 
+                 FESurfaceElement* pe = data.m_pme;
+                 
+@@ -532,6 +556,66 @@
+ 			FESlidingElasticSurface::Data& data = static_cast<FESlidingElasticSurface::Data&>(*el.GetMaterialPoint(j));
+             data.m_epsn = eps;
+         }
++    }
++}
++
++//-----------------------------------------------------------------------------
++// Bilinear primary, bilinear or triangular secondary, current configuration.
++// Each stored weight belongs to this configuration only. Residual, tangent,
++// nodal and face totals all use exactly the same weighted samples.
++void FESlidingElasticInterface::ProjectSections()
++{
++    auto& mesh=GetFEModel()->GetMesh();
++    auto face = [&](FESurfaceElement& el, int i) {
++        FSSection::V p[4];
++        for (int j=0;j<el.Nodes();++j) {
++            const vec3d& x=mesh.Node(el.m_node[j]).m_rt;
++            p[j]={x.x,x.y,x.z};
++        }
++        return FSSection::Face(i,p,el.Nodes());
++    };
++    std::vector<FSSection::Face> other;
++    other.reserve(m_ms.Elements());
++    for (int i=0;i<m_ms.Elements();++i) {
++        auto& el=m_ms.Element(i);
++        if (el.isActive()) other.push_back(face(el,i));
++    }
++    const FSSection::Targets targets(other);
++#pragma omp parallel for schedule(dynamic)
++    for (int i=0;i<m_ss.Elements();++i) {
++        auto& list=m_fs_sections[i];
++        auto& el=m_ss.Element(i);
++        list.used=0;
++        if (!el.isActive()) continue;
++        // AutoPenalty is constant on each facet, including at new points.
++        const auto& first=static_cast<FESlidingElasticSurface::Data&>(*el.GetMaterialPoint(0));
++        FSSection::integrate(face(el,i),targets,m_fs_section_order,m_srad,[&](const FSSection::Sample& q){
++            if (list.used==int(list.points.size())) list.points.emplace_back();
++            auto& p=list.points[list.used++];
++            auto& d=p.contact;
++            d.m_epsn=first.m_epsn;
++            d.m_pme=&m_ms.Element(q.target);
++            d.m_pmep=nullptr;
++            d.m_gap=q.gap;
++            d.m_nu=vec3d(q.normal.x,q.normal.y,q.normal.z);
++            d.m_rs=vec2d(q.r,q.s);
++            d.m_Lmd=0;
++            d.m_Lmt=vec3d(0,0,0);
++            d.m_bstick=false;
++            const double u=q.u,v=q.v;
++            // Shape derivatives on [-1,1]^2. Section weights use [0,1]^2.
++            p.weight=4*q.weight;
++            p.H[0]=(1-u)*(1-v); p.H[1]=u*(1-v); p.H[2]=u*v; p.H[3]=(1-u)*v;
++            p.Gr[0]=-.5*(1-v); p.Gr[1]=-p.Gr[0]; p.Gr[2]=.5*v; p.Gr[3]=-p.Gr[2];
++            p.Gs[0]=-.5*(1-u); p.Gs[1]=-.5*u; p.Gs[2]=-p.Gs[1]; p.Gs[3]=-p.Gs[0];
++            p.x=p.xp=p.g[0]=p.g[1]=p.gp[0]=p.gp[1]=vec3d(0,0,0);
++            for (int k=0;k<4;++k) {
++                const auto& node=mesh.Node(el.m_node[k]);
++                p.x+=node.m_rt*p.H[k]; p.xp+=node.m_rp*p.H[k];
++                p.g[0]+=node.m_rt*p.Gr[k]; p.g[1]+=node.m_rt*p.Gs[k];
++                p.gp[0]+=node.m_rp*p.Gr[k]; p.gp[1]+=node.m_rp*p.Gs[k];
++            }
++        });
+     }
+ }
+ 
+@@ -737,7 +821,8 @@
+     // project the surfaces onto each other
+     // this will update the gap functions as well
+     static bool bfirst = true;
+-    ProjectSurface(m_ss, m_ms, bupseg, (m_breloc && bfirst));
++    if (m_fs_section_order) ProjectSections();
++    else ProjectSurface(m_ss, m_ms, bupseg, (m_breloc && bfirst));
+     bfirst = false;
+     if (m_btwo_pass) ProjectSurface(m_ms, m_ss, bupseg);
+     
+@@ -750,7 +835,7 @@
+     }
+     
+     // Update the net contact pressures
+-    UpdateContactPressures();
++    if (!m_fs_section_order) UpdateContactPressures();
+     
+     if (niter == 0) m_bfreeze = false;
+     
+@@ -767,7 +852,8 @@
+     FESurfaceElement& se = ss.Element(nel);
+     
+     // get integration point data
+-	FESlidingElasticSurface::Data& data = static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(nint));
++	auto* pt=Section(nel,nint);
++    auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(nint));
+ 	double g = data.m_gap;
+     vec3d nu = data.m_nu;
+     
+@@ -776,20 +862,20 @@
+     
+     // calculate previous positions
+     vec3d x2p = ms.Local2GlobalP(*pme, data.m_rs[0], data.m_rs[1]);
+-    vec3d x1p = ss.Local2GlobalP(se, nint);
++    vec3d x1p = pt ? pt->xp : ss.Local2GlobalP(se, nint);
+     
+     // calculate dx2
+     vec3d x2 = ms.Local2Global(*pme, data.m_rs[0], data.m_rs[1]);
+     vec3d dx2 = x2 - x2p;
+     
+     // calculate dx1
+-    vec3d x1 = ss.Local2Global(se, nint);
++    vec3d x1 = pt ? pt->x : ss.Local2Global(se, nint);
+     vec3d dx1 = x1 - x1p;
+     
+     // get current and previous covariant basis vectors
+     vec3d gscov[2], gscovp[2];
+-    ss.CoBaseVectors(se, nint, gscov);
+-    ss.CoBaseVectorsP(se, nint, gscovp);
++    if (pt) pt->bases(gscov); else ss.CoBaseVectors(se, nint, gscov);
++    if (pt) pt->bases(gscovp,true); else ss.CoBaseVectorsP(se, nint, gscovp);
+     
+     // calculate delta gscov
+     vec3d dgscov[2];
+@@ -834,7 +920,8 @@
+ 	FESurfaceElement& se = ss.Element(nel);
+ 
+     // get the integration point data
+-	FESlidingElasticSurface::Data& data = static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(n));
++	auto* pt=Section(nel,n);
++    auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(n));
+ 
+     // penalty
+     double eps = m_epsn*data.m_epsn*psf;
+@@ -1025,7 +1112,7 @@
+     
+     vector<int> sLM, mLM, LM, en;
+     vector<double> fe;
+-    double detJ[FEElement::MAX_INTPOINTS], w[FEElement::MAX_INTPOINTS], Hm[MN];
++    double Hm[MN];
+     double N[MN*6];
+     
+     m_ss.nodalContact.assign(m_ss.Nodes(), vec3d(0,0,0));
+@@ -1053,32 +1140,22 @@
+ 			{
+ 				// get the nr of nodes and integration points
+ 				int nseln = se.Nodes();
+-				int nint = se.GaussPoints();
++				int nint = m_fs_section_order ? m_fs_sections[i].used : se.GaussPoints();
+ 
+ 				// copy the LM vector; we'll need it later
+ 				ss.UnpackLM(se, sLM);
+-
+-				// we calculate all the metrics we need before we
+-				// calculate the nodal forces
+-				for (int j = 0; j < nint; ++j)
+-				{
+-					// get the base vectors
+-					vec3d g[2];
+-					ss.CoBaseVectors(se, j, g);
+-
+-					// jacobians: J = |g0xg1|
+-					detJ[j] = (g[0] ^ g[1]).norm();
+-
+-					// integration weights
+-					w[j] = se.GaussWeights()[j];
+-				}
+ 
+ 				// loop over all integration points
+ 				// note that we are integrating over the current surface
+ 				for (int j = 0; j < nint; ++j)
+ 				{
+ 					// get integration point data
+-					FESlidingElasticSurface::Data& data = static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(j));
++					auto* pt=Section(i,j);
++					auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(j));
++					vec3d basis[2];
++					if (pt) pt->bases(basis); else ss.CoBaseVectors(se,j,basis);
++					const double jac=(basis[0] ^ basis[1]).norm();
++					const double weight=pt ? pt->weight : se.GaussWeights()[j];
+ 
+ 					// calculate contact pressure and account for stick
+ 					double pn;
+@@ -1123,7 +1200,7 @@
+ 						for (int k = 0; k < nmeln; ++k) en[k + nseln] = me.m_node[k];
+ 
+ 						// get primary element shape functions
+-						double* Hs = se.H(j);
++						double* Hs = pt ? pt->H : se.H(j);
+ 
+ 						// get secondary element shape functions
+ 						double r = data.m_rs[0];
+@@ -1136,7 +1213,7 @@
+                             // to the regularized slip. Store only on the primary side.
+                             if (m_fs_vreg > 0.0) {
+                                 auto& sum = ss.totals[i];
+-                                const double da = detJ[j]*w[j];
++                                const double da = jac*weight;
+                                 const vec3d shear = (t + data.m_nu*pn)*da;
+                                 sum.normal += pn*da;
+                                 sum.normalSlip += pn*da*data.m_fsSlip.norm();
+@@ -1167,7 +1244,7 @@
+ 								N[3 * (k + nseln) + 2] = -Hm[k] * t.z;
+ 							}
+ 
+-							for (int k = 0; k < ndof; ++k) fe[k] += N[k] * detJ[j] * w[j];
++							for (int k = 0; k < ndof; ++k) fe[k] += N[k] * jac * weight;
+ 
+ 							// calculate contact forces
+ 							for (int k = 0; k < nseln; ++k)
+@@ -1200,7 +1277,7 @@
+     
+     const int MN = FEElement::MAX_NODES;
+     
+-    double detJ[FEElement::MAX_INTPOINTS], w[FEElement::MAX_INTPOINTS], Hm[MN];
++    double Hm[MN];
+     double N[MN*6];
+     vector<int> sLM, mLM, LM, en;
+     FEElementMatrix ke;
+@@ -1225,32 +1302,21 @@
+ 			{
+ 				// get nr of nodes and integration points
+ 				int nseln = se.Nodes();
+-				int nint = se.GaussPoints();
++				int nint = m_fs_section_order ? m_fs_sections[i].used : se.GaussPoints();
+ 
+ 				// copy the LM vector
+ 				ss.UnpackLM(se, sLM);
+-
+-				// we calculate all the metrics we need before we
+-				// calculate the nodal forces
+-				for (int j = 0; j < nint; ++j)
+-				{
+-					// get the base vectors
+-					vec3d g[2];
+-					ss.CoBaseVectors(se, j, g);
+-
+-					// jacobians: J = |g0xg1|
+-					detJ[j] = (g[0] ^ g[1]).norm();
+-
+-					// integration weights
+-					w[j] = se.GaussWeights()[j];
+-
+-				}
+ 
+ 				// loop over all integration points
+ 				for (int j = 0; j < nint; ++j)
+ 				{
+ 					// get integration point data
+-					FESlidingElasticSurface::Data& data = static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(j));
++					auto* pt=Section(i,j);
++					auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(j));
++					vec3d basis[2];
++					if (pt) pt->bases(basis); else ss.CoBaseVectors(se,j,basis);
++					const double jac=(basis[0] ^ basis[1]).norm();
++					const double weight=pt ? pt->weight : se.GaussWeights()[j];
+ 
+ 					// calculate contact pressure and account for stick
+ 					double pn;
+@@ -1296,7 +1362,7 @@
+ 						for (int k = 0; k < nmeln; ++k) en[k + nseln] = me.m_node[k];
+ 
+ 						// primary shape functions
+-						double* Hs = se.H(j);
++						double* Hs = pt ? pt->H : se.H(j);
+ 
+ 						// secondary shape functions
+ 						double r = data.m_rs[0];
+@@ -1325,19 +1391,19 @@
+ 
+ 								// evaluate basis vectors on primary surface
+ 								vec3d gscov[2];
+-								ss.CoBaseVectors(se, j, gscov);
++								if (pt) pt->bases(gscov); else ss.CoBaseVectors(se, j, gscov);
+ 
+ 								// identity tensor
+ 								mat3d I = mat3dd(1);
+ 
+ 								// evaluate Mc and Ac and combine them into As
+-								double* Gsr = se.Gr(j);
+-								double* Gss = se.Gs(j);
++								double* Gsr = pt ? pt->Gr : se.Gr(j);
++								double* Gss = pt ? pt->Gs : se.Gs(j);
+ 								mat3d As[MN];
+ 								mat3d gscovh[2];
+ 								gscovh[0].skew(gscov[0]); gscovh[1].skew(gscov[1]);
+ 								for (int k = 0; k < nseln; ++k) {
+-									mat3d Ac = (gscovh[1] * Gsr[k] - gscovh[0] * Gss[k]) / detJ[j];
++									mat3d Ac = (gscovh[1] * Gsr[k] - gscovh[0] * Gss[k]) / jac;
+ 									As[k] = t & (Ac * nu);
+ 								}
+ 
+@@ -1349,7 +1415,7 @@
+ 								for (int k = 0; k < nseln; ++k) N[k] = Hs[k];
+ 								for (int k = 0; k < nmeln; ++k) N[k + nseln] = -Hm[k];
+ 
+-								double tmp = dtn * detJ[j] * w[j];
++								double tmp = dtn * jac * weight;
+ 								for (int l = 0; l < nseln + nmeln; ++l)
+ 								{
+ 									for (int k = 0; k < nseln + nmeln; ++k)
+@@ -1371,7 +1437,7 @@
+ 								// b. A-term
+ 								//-------------------------------------
+ 
+-								tmp = detJ[j] * w[j];
++								tmp = jac * weight;
+ 								// non-symmetric
+ 								for (int l = 0; l < nseln; ++l)
+ 								{
+@@ -1418,7 +1484,7 @@
+ 
+ 								// evaluate basis vectors on both surfaces
+ 								vec3d gscov[2], gmcov[2];
+-								ss.CoBaseVectors(se, j, gscov);
++								if (pt) pt->bases(gscov); else ss.CoBaseVectors(se, j, gscov);
+ 								ms.CoBaseVectors(me, r, s, gmcov);
+ 								mat2d A;
+ 								A[0][0] = gscov[0] * gmcov[0]; A[0][1] = gscov[0] * gmcov[1];
+@@ -1427,7 +1493,7 @@
+ 
+ 								// evaluate covariant basis vectors on primary surface at previous time step
+ 								vec3d gscovp[2];
+-								ss.CoBaseVectorsP(se, j, gscovp);
++								if (pt) pt->bases(gscovp,true); else ss.CoBaseVectorsP(se, j, gscovp);
+ 
+ 								// calculate delta gscov
+ 								vec3d dgscov[2];
+@@ -1463,8 +1529,8 @@
+ 								// evaluate m, c, B, and R
+ 								// evaluate L1 from Mg and R
+ 								vec3d m = ((dgscov[0] ^ gscov[1]) + (gscov[0] ^ dgscov[1]));
+-								vec3d c = Sh1 * Nh1 * m * (1 / detJ[j]);
+-								mat3d Mg = (mat3dd(1) * (nu * m) + (nu & m)) * (1 / detJ[j]);
++								vec3d c = Sh1 * Nh1 * m * (1 / jac);
++								mat3d Mg = (mat3dd(1) * (nu * m) + (nu & m)) * (1 / jac);
+ 								mat3d B = (c & (Nb1 * nu)) * m_knmult - Sh1 * Nh1;
+ 								mat3d R = mat3dd(1) * (nu * dr) + (nu & dr);
+ 								mat3d L1 = Sh1 * ((Nh1 * Mg - mat3dd(1)) * (-g) * m_knmult + R) * Nh1;
+@@ -1472,8 +1538,8 @@
+ 								// evaluate Mc and Ac and combine them into As
+ 								// evaluate s1 dyad (N1*mc - Ac*nu) + c dyad (N1*mc + Ac*nu)*g*hd as Pc
+ 								// evaluate Fc from Ac_bar (Ab)
+-								double* Gsr = se.Gr(j);
+-								double* Gss = se.Gs(j);
++								double* Gsr = pt ? pt->Gr : se.Gr(j);
++								double* Gss = pt ? pt->Gs : se.Gs(j);
+ 								mat3d As[MN];
+ 								mat3d gscovh[2];
+ 								mat3d dgscovh[2];
+@@ -1484,8 +1550,8 @@
+ 								for (int k = 0; k < nseln; ++k) {
+ 									vec3d mc = gscnt[0] * Gsr[k] + gscnt[1] * Gss[k];
+ 									mat3d Mc = nu & mc;
+-									mat3d Ac = (gscovh[1] * Gsr[k] - gscovh[0] * Gss[k]) / detJ[j];
+-									mat3d Ab = (dgscovh[1] * Gsr[k] - dgscovh[0] * Gss[k]) / detJ[j];
++									mat3d Ac = (gscovh[1] * Gsr[k] - gscovh[0] * Gss[k]) / jac;
++									mat3d Ab = (dgscovh[1] * Gsr[k] - dgscovh[0] * Gss[k]) / jac;
+ 									Pc[k] = (s1 & (N1 * mc * m_knmult - Ac * nu)) + ((c & (N1 * mc + Ac * nu)) * (-g) * m_knmult);
+ 									As[k] = Ac + Mc * N1 * m_knmult;
+ 									Jc[k] = (L1 * Ac - (Sh1 * Nh1 * Ab * (-g) * m_knmult));
+@@ -1536,7 +1602,7 @@
+ 								for (int k = 0; k < nseln; ++k) N[k] = Hs[k];
+ 								for (int k = 0; k < nmeln; ++k) N[k + nseln] = -Hm[k];
+ 
+-								double tmp = detJ[j] * w[j];
++								double tmp = jac * weight;
+ 								for (int l = 0; l < nseln + nmeln; ++l)
+ 								{
+ 									for (int k = 0; k < nseln + nmeln; ++k)
+@@ -1558,7 +1624,7 @@
+ 								// b. Na,Nb-term
+ 								//-------------------------------------
+ 
+-								tmp = tn * detJ[j] * w[j];
++								tmp = tn * jac * weight;
+ 								// non-symmetric
+ 								for (int l = 0; l < nseln; ++l)
+ 								{
+@@ -1581,7 +1647,7 @@
+ 								// c. Nc,Nd-term
+ 								//---------------------------------------
+ 
+-								tmp = tn * detJ[j] * w[j];
++								tmp = tn * jac * weight;
+ 								// non-symmetric
+ 								for (int k = 0; k < nmeln; ++k)
+ 								{
+@@ -1604,7 +1670,7 @@
+ 								// c. Gbc-term
+ 								//---------------------------------------
+ 
+-								tmp = tn * detJ[j] * w[j];
++								tmp = tn * jac * weight;
+ 								for (int k = 0; k < nmeln; ++k)
+ 								{
+ 									for (int l = 0; l < nseln; ++l)

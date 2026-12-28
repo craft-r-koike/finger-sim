@@ -1,0 +1,229 @@
+--- a/FEBioMech/FESlidingElasticInterface.h
++++ b/FEBioMech/FESlidingElasticInterface.h
+@@ -195,6 +195,7 @@
+     struct SectionPoint {
+         FESlidingElasticSurface::Data contact;
+         double H[4], Gr[4], Gs[4], weight;
++        int target;
+         vec3d x, xp, g[2], gp[2];
+         void bases(vec3d y[2], bool previous=false) const {
+             y[0]=previous ? gp[0] : g[0];
+@@ -207,9 +208,12 @@
+     };
+     int m_fs_section_order=0;
+     std::deque<SectionFace> m_fs_sections;
+-    void ProjectSections();
+-    SectionPoint* Section(int face, int ip) {
+-        return m_fs_section_order ? &m_fs_sections[face].points[ip] : nullptr;
++    void ProjectSections(FESlidingElasticSurface& primary, FESlidingElasticSurface& other);
++    SectionFace& IntegrationFace(FESlidingElasticSurface& side, int face) {
++        return m_fs_sections[(&side == &m_ss ? 0 : m_ss.Elements()) + face];
++    }
++    SectionPoint* Section(FESlidingElasticSurface& side, int face, int ip) {
++        return m_fs_section_order ? &IntegrationFace(side, face).points[ip] : nullptr;
+     }
+     int             m_fs_quad_points = 4; //!< points per primary quad4
+     double          m_fs_vreg = 0.0;  //!< smoothing speed (length/time), 0 selects legacy friction
+--- a/FEBioMech/FESlidingElasticInterface.cpp
++++ b/FEBioMech/FESlidingElasticInterface.cpp
+@@ -365,18 +365,22 @@
+     
+     if (m_fs_section_order) {
+         if ((m_fs_section_order!=2 && m_fs_section_order!=4 && m_fs_section_order!=8)
+-            || m_fs_quad_points!=4 || m_btwo_pass || m_btension || m_breloc
++            || m_fs_quad_points!=4 || (m_btwo_pass && (m_bautopen || m_fs_tensor_penalty)) || m_btension || m_breloc
+             || m_bshellbs || m_bshellbm || m_bsymm || m_laugon!=FECore::PENALTY_METHOD
+             || m_knmult!=1 || m_fs_vreg<=0 || m_offset!=0 || m_srad<=0 || m_nsegup!=0) {
+-            feLogError("Section integration requires a single pass, stateless penalty and regularized friction.");
++            feLogError("Section integration requires stateless penalty and regularized friction. Paired integration requires a common prescribed coefficient.");
+             return false;
+         }
+         for (int i=0;i<m_ss.Elements();++i)
+             if (m_ss.Element(i).Nodes()!=4) return false;
+         for (int i=0;i<m_ms.Elements();++i)
+-            if (m_ms.Element(i).Nodes()!=4 && m_ms.Element(i).Nodes()!=3) return false;
++            if (m_ms.Element(i).Nodes()!=4 && (m_btwo_pass || m_ms.Element(i).Nodes()!=3)) return false;
+         m_ss.m_fs_section_primary=true;
+-        m_fs_sections.resize(m_ss.Elements());
++        m_ms.m_fs_section_primary=m_btwo_pass;
++        m_fs_sections.resize(m_ss.Elements() + (m_btwo_pass ? m_ms.Elements() : 0));
++        if (m_btwo_pass)
++            feLog("fs_paired_order = %d, primary = %d, secondary = %d, weights = 0.5 0.5\n",
++                  m_fs_section_order, m_ss.Elements(), m_ms.Elements());
+         feLog("fs_section_order = %d, quad4 faces = %d\n",m_fs_section_order,m_ss.Elements());
+     }
+     // Change only the quadrature of the integrating surface. Preserve the
+@@ -486,11 +490,11 @@
+         for (int j=0; j<ss.Elements(); ++j)
+         {
+             FESurfaceElement& se = ss.Element(j);
+-            int nint = m_fs_section_order ? m_fs_sections[j].used : se.GaussPoints();
++            int nint = m_fs_section_order ? IntegrationFace(ss,j).used : se.GaussPoints();
+             int* sn = &se.m_node[0];
+             for (k=0; k<nint; ++k)
+             {
+-				auto* pt = Section(j,k);
++				auto* pt = Section(ss,j,k);
+                 auto& data = pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(k));
+ 
+                 FESurfaceElement* pe = data.m_pme;
+@@ -563,7 +567,7 @@
+ // Bilinear primary, bilinear or triangular secondary, current configuration.
+ // Each stored weight belongs to this configuration only. Residual, tangent,
+ // nodal and face totals all use exactly the same weighted samples.
+-void FESlidingElasticInterface::ProjectSections()
++void FESlidingElasticInterface::ProjectSections(FESlidingElasticSurface& primary, FESlidingElasticSurface& opposing)
+ {
+     auto& mesh=GetFEModel()->GetMesh();
+     auto face = [&](FESurfaceElement& el, int i) {
+@@ -575,16 +579,16 @@
+         return FSSection::Face(i,p,el.Nodes());
+     };
+     std::vector<FSSection::Face> other;
+-    other.reserve(m_ms.Elements());
+-    for (int i=0;i<m_ms.Elements();++i) {
+-        auto& el=m_ms.Element(i);
++    other.reserve(opposing.Elements());
++    for (int i=0;i<opposing.Elements();++i) {
++        auto& el=opposing.Element(i);
+         if (el.isActive()) other.push_back(face(el,i));
+     }
+     const FSSection::Targets targets(other);
+ #pragma omp parallel for schedule(dynamic)
+-    for (int i=0;i<m_ss.Elements();++i) {
+-        auto& list=m_fs_sections[i];
+-        auto& el=m_ss.Element(i);
++    for (int i=0;i<primary.Elements();++i) {
++        auto& list=IntegrationFace(primary,i);
++        auto& el=primary.Element(i);
+         list.used=0;
+         if (!el.isActive()) continue;
+         // AutoPenalty is constant on each facet, including at new points.
+@@ -594,7 +598,7 @@
+             auto& p=list.points[list.used++];
+             auto& d=p.contact;
+             d.m_epsn=first.m_epsn;
+-            d.m_pme=&m_ms.Element(q.target);
++            d.m_pme=&opposing.Element(q.target);
+             d.m_pmep=nullptr;
+             d.m_gap=q.gap;
+             d.m_nu=vec3d(q.normal.x,q.normal.y,q.normal.z);
+@@ -604,7 +608,10 @@
+             d.m_bstick=false;
+             const double u=q.u,v=q.v;
+             // Shape derivatives on [-1,1]^2. Section weights use [0,1]^2.
+-            p.weight=4*q.weight;
++            // The two current-area integrals represent one interface.
++            // Use the same weights for residual, tangent, work and pressure.
++            p.weight=(m_btwo_pass ? 2 : 4)*q.weight;
++            p.target=q.target;
+             p.H[0]=(1-u)*(1-v); p.H[1]=u*(1-v); p.H[2]=u*v; p.H[3]=(1-u)*v;
+             p.Gr[0]=-.5*(1-v); p.Gr[1]=-p.Gr[0]; p.Gr[2]=.5*v; p.Gr[3]=-p.Gr[2];
+             p.Gs[0]=-.5*(1-u); p.Gs[1]=-.5*u; p.Gs[2]=-p.Gs[1]; p.Gs[3]=-p.Gs[0];
+@@ -821,10 +828,13 @@
+     // project the surfaces onto each other
+     // this will update the gap functions as well
+     static bool bfirst = true;
+-    if (m_fs_section_order) ProjectSections();
++    if (m_fs_section_order) {
++        ProjectSections(m_ss, m_ms);
++        if (m_btwo_pass) ProjectSections(m_ms, m_ss);
++    }
+     else ProjectSurface(m_ss, m_ms, bupseg, (m_breloc && bfirst));
+     bfirst = false;
+-    if (m_btwo_pass) ProjectSurface(m_ms, m_ss, bupseg);
++    if (m_btwo_pass && !m_fs_section_order) ProjectSurface(m_ms, m_ss, bupseg);
+     
+ 	int nsolve_iter = GetFEModel()->GetCurrentStep()->GetFESolver()->m_niter;
+     if (nsolve_iter == 0)
+@@ -852,7 +862,7 @@
+     FESurfaceElement& se = ss.Element(nel);
+     
+     // get integration point data
+-	auto* pt=Section(nel,nint);
++	auto* pt=Section(ss,nel,nint);
+     auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(nint));
+ 	double g = data.m_gap;
+     vec3d nu = data.m_nu;
+@@ -920,7 +930,7 @@
+ 	FESurfaceElement& se = ss.Element(nel);
+ 
+     // get the integration point data
+-	auto* pt=Section(nel,n);
++	auto* pt=Section(ss,nel,n);
+     auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(n));
+ 
+     // penalty
+@@ -1140,7 +1150,7 @@
+ 			{
+ 				// get the nr of nodes and integration points
+ 				int nseln = se.Nodes();
+-				int nint = m_fs_section_order ? m_fs_sections[i].used : se.GaussPoints();
++				int nint = m_fs_section_order ? IntegrationFace(ss,i).used : se.GaussPoints();
+ 
+ 				// copy the LM vector; we'll need it later
+ 				ss.UnpackLM(se, sLM);
+@@ -1150,7 +1160,7 @@
+ 				for (int j = 0; j < nint; ++j)
+ 				{
+ 					// get integration point data
+-					auto* pt=Section(i,j);
++					auto* pt=Section(ss,i,j);
+ 					auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(j));
+ 					vec3d basis[2];
+ 					if (pt) pt->bases(basis); else ss.CoBaseVectors(se,j,basis);
+@@ -1209,21 +1219,24 @@
+ 
+ 						if (pn != 0) {
+ 
+-							// Integrate actual current-area loads and the work conjugate
+-                            // to the regularized slip. Store only on the primary side.
++							// Each sample is applied once. Record the same integral
++                            // separately in the coordinates of each side in paired mode.
+                             if (m_fs_vreg > 0.0) {
+-                                auto& sum = ss.totals[i];
+                                 const double da = jac*weight;
+                                 const vec3d shear = (t + data.m_nu*pn)*da;
+-                                sum.normal += pn*da;
+-                                sum.normalSlip += pn*da*data.m_fsSlip.norm();
+-                                sum.normalSlipX += pn*da*data.m_fsSlip.x;
+-                                if (pn > sum.peakPressure) sum.peakPressure = pn;
+-                                sum.area += da;
+-                                sum.shear += shear;
+-                                sum.magnitude += shear.norm();
+-                                sum.loss -= shear*data.m_fsSlip;
+-                                if (data.m_gap > sum.peakGap) sum.peakGap = data.m_gap;
++                                auto add = [&](FESlidingElasticSurface::FaceTotals& sum, double sign) {
++                                    sum.normal += pn*da;
++                                    sum.normalSlip += pn*da*data.m_fsSlip.norm();
++                                    sum.normalSlipX += sign*pn*da*data.m_fsSlip.x;
++                                    if (pn > sum.peakPressure) sum.peakPressure = pn;
++                                    sum.area += da;
++                                    sum.shear += shear*sign;
++                                    sum.magnitude += shear.norm();
++                                    sum.loss -= shear*data.m_fsSlip;
++                                    if (data.m_gap > sum.peakGap) sum.peakGap = data.m_gap;
++                                };
++                                add(ss.totals[i], 1.0);
++                                if (pt && m_btwo_pass) add(ms.totals[pt->target], -1.0);
+                             }
+ 
+                             // calculate the force vector
+@@ -1302,7 +1315,7 @@
+ 			{
+ 				// get nr of nodes and integration points
+ 				int nseln = se.Nodes();
+-				int nint = m_fs_section_order ? m_fs_sections[i].used : se.GaussPoints();
++				int nint = m_fs_section_order ? IntegrationFace(ss,i).used : se.GaussPoints();
+ 
+ 				// copy the LM vector
+ 				ss.UnpackLM(se, sLM);
+@@ -1311,7 +1324,7 @@
+ 				for (int j = 0; j < nint; ++j)
+ 				{
+ 					// get integration point data
+-					auto* pt=Section(i,j);
++					auto* pt=Section(ss,i,j);
+ 					auto& data=pt ? pt->contact : static_cast<FESlidingElasticSurface::Data&>(*se.GetMaterialPoint(j));
+ 					vec3d basis[2];
+ 					if (pt) pt->bases(basis); else ss.CoBaseVectors(se,j,basis);

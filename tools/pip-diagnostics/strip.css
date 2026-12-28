@@ -1,0 +1,215 @@
+#main {
+  max-width: 1240px;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.line:first-child {
+  align-items: flex-end;
+  margin: 0;
+}
+.preset {
+  flex: 1.2 1 290px;
+}
+.metric {
+  flex: 1 1 160px;
+}
+#plot {
+  height: 168px;
+  aspect-ratio: auto;
+  background: #fff;
+}
+.plotHeader {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 13px 0 7px;
+}
+#angle {
+  font-size: 18px;
+  min-width: 100px;
+}
+#legend,
+#error {
+  font-size: 13px;
+}
+#error {
+  margin-left: auto;
+}
+#legend strong {
+  margin-right: 16px;
+}
+.scrub {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 9px;
+  align-items: center;
+  margin-top: 7px;
+}
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: #154751;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.card {
+  padding: 12px 16px;
+}
+.card canvas {
+  aspect-ratio: 3.25;
+}
+.card label {
+  color: var(--tone);
+  font-weight: 650;
+}
+.card select {
+  color: var(--tone);
+  border-color: var(--tone);
+  margin: 4px 0 6px;
+}
+.small {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.rej {
+  color: #a43115;
+  font-weight: 650;
+  background: #fff0e7;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.pass {
+  color: #11635a;
+  font-weight: 650;
+  background: #e0f5ed;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.readout {
+  font-size: 13px;
+  padding: 5px 0;
+  color: #38535c;
+  min-height: 31px;
+}
+#mapControls {
+  margin: 0 4px;
+}
+#scale {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+}
+#scale i {
+  display: inline-block;
+  width: 100px;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c2eae3, #49b4af, #24668c, #423260, #b33550, #ffae43);
+}
+#split dl {
+  grid-template-columns: repeat(5, 1fr);
+  margin-bottom: 10px;
+}
+#rectangle dl {
+  grid-template-columns: repeat(4, 1fr);
+}
+#rectangle button {
+  margin-top: 6px;
+  border-color: #a4bfbd;
+}
+#rectangle .part {
+  background: #f1f6f6;
+  margin: 8px 0;
+  padding: 9px 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  font-size: 14px;
+}
+#scope {
+  margin-top: 6px;
+}
+#source {
+  overflow-wrap: anywhere;
+}
+#matrix {
+  overflow: auto;
+  max-height: 370px;
+}
+#matrix table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+}
+#matrix button {
+  padding: 3px 9px;
+  margin: 0 2px;
+}
+#views p {
+  font-size: 12px;
+}
+.card .scale {
+  justify-content: space-between;
+}
+@media (max-width: 800px) {
+  #split dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #rectangle dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #plot {
+    height: 152px;
+  }
+  .plotHeader {
+    gap: 5px;
+  }
+  #error {
+    width: 100%;
+  }
+}
+@media (max-width: 550px) {
+  #split dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #rectangle .part {
+    grid-template-columns: 1fr;
+  }
+  dd {
+    font-size: 15px;
+  }
+  #main {
+    padding: 10px;
+  }
+  #legend strong {
+    margin-right: 7px;
+  }
+  #mapControls {
+    gap: 7px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  #plot {
+    height: 156px;
+  }
+}
+.card .scale span {
+  height: auto;
+  background: none;
+  color: var(--muted);
+}

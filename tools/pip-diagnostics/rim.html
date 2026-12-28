@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中央索の自由縁と面圧｜右示指 PIP</title>
+<style>__CSS__</style>
+<header><div><div class="label">M2　／　右示指 PIP　／　中央索と基節骨</div>
+<h1>荷重は縁に残るか</h1>
+<p>骨と両端の動きを揃え、幅方向のどの列が荷重を受けるかを比較します。屈曲中の抜き出し姿勢による原因診断です。</p></div></header>
+<main>
+<section class="panel">
+<div class="choices">
+<label>屈曲角<select id="angle"></select></label>
+<label>初期形状<select id="shape"></select></label>
+<label>細分する範囲<select id="grid"></select></label>
+<label>比較する量<select id="metric"></select></label>
+</div>
+<div class="key"><span class="pill green">●　ペナルティ法</span><span class="pill purple">◆　圧力を未知数にした混合法</span><span class="hint" id="note"></span></div>
+<svg id="plot" role="img" aria-label="外縁の分割数と選択した量の関係"></svg>
+<div id="levels" role="group" aria-label="元の最外列の分割数"></div>
+</section>
+<div class="columns"><section class="panel card" id="penalty"></section><section class="panel card" id="weighted"></section></div>
+<section class="panel">
+<div class="bar"><h2>P95 を担う面の断面</h2>
+<label class="check"><input type="checkbox" id="detail" checked>順位面の周辺を拡大</label></div>
+<p class="hint">各解の順位面を長手中央で横切る線を、幅と高さの平面に投影しています。橙が P95 の区画、灰色が同じ位置の基節骨の背側。下段の棒は同じ長手列の主面平均圧です。幅と高さの縮尺は異なります。</p>
+<div class="slices">
+<div><div class="bar"><strong class="green">ペナルティ法</strong><span class="hint" id="which-penalty"></span></div>
+<svg id="view-penalty" role="img" aria-label="変形後の中央索下面と基節骨、各主面の平均圧"></svg>
+<p class="hint" id="area-penalty"></p></div>
+<div><div class="bar"><strong class="purple">混合法</strong><span class="hint" id="which-weighted"></span></div>
+<svg id="view-weighted" role="img" aria-label="変形後の中央索下面と基節骨、各主面の平均圧"></svg>
+<p class="hint" id="area-weighted"></p></div>
+</div>
+<p class="hint">横軸は尺側から橈側への座標。骨面は幅方向に約 0.01 mm 以下の間隔で標本化しました。図の鉛直差は法線貫入の判定値と異なります。面圧の集計は接触域全体を使い、断面線上の点だけに限定しません。</p>
+</section>
+<section class="panel">
+<div class="bar"><h2>縁から何列で荷重を受けたか</h2>
+<label class="check"><input type="checkbox" id="zoom" checked>両側の最外列の内側を拡大</label></div>
+<p class="hint" id="caption"></p>
+<svg id="force" role="img" aria-label="縁から内側に向けて荷重の割合を合計した曲線"></svg>
+<p class="hint">接触面ごとの法線荷重を長手方向で合計し、両縁から同時に足します。横軸は元の材料格子の列数で、長さの単位ではありません。各列の端の値を直線で結んでいます。</p>
+</section>
+<details class="panel" open><summary>同じ分割数で形の違いを比べる</summary>
+<p class="hint">最外列は細分後の両側の 1 列ずつ、親の最外列は細分前の 1 列ずつです。圧力と接触面積は各手法の接触則に基づきます。</p>
+<div id="table" tabindex="0" role="region" aria-label="分割数ごとの圧力と荷重"></div>
+</details>
+<details class="panel"><summary>初期形状と計算上の限界</summary>
+<p>中央索の自由縁を背側に移す形状対照では、移動量を幅方向に 0.155 mm でゼロになるように減らします。全幅を動かす場合は、同じ高さのまま中央部も移します。両端近くではどちらも移動量をゼロまで減らし、厚みベクトル、材料軸、接触係数と両端の運動を保ちます。「両縁」は元の格子で加えた移動を補間し、「両縁・曲線」は細分後の標点でも同じ二次式を評価します。縁の高さは仮定で、実測の断面を示していません。</p>
+<p>元の格子は幅 12、長手 44、厚さ 2 層の立体です。骨の分割倍率は基節骨の関節近傍の各辺に対して示します。三次補間は元の CT 頂点を保って、細分点を曲面上に置いた対照です。平面は元の三角形上での細分、半分補間は両者の中点です。「最外列のみ」は両側の親の 1 列ずつを細分し、間の 10 列はそのままにします。幅を細分した主面ごとに、法線荷重を接触中の面積で割り、面積を重みに P95 を求めます。同一区画の P95 は元の 12 × 44 区画に面積と荷重を集計した診断値です。</p>
+<p>混合法では節点に対応した平均隙間に条件を与えます。圧力が正の領域を全て数えるため、離隔側で荷重を伝える場合があります。係数 200 MPa/mm は活動点の判定用です。ペナルティ法は基準係数 1 倍。最大貫入は面内の上界です。数値誤差、形状の角、接触条件の影響を含むため、組織の局所的な圧力を確定できません。</p>
+<p id="source"></p></details>
+</main>
+<footer>局所の抜き出し試験は P01・P02 の判定に含めません。右示指の骨の出典　
+<a href="https://doi.org/10.1007/s10439-024-03560-7">Munyebvu ほか（2024）</a>　
+<a href="https://github.com/abel-research/OpenHands/tree/576d5908a453a51f26999f6ec6ecbfb3fba97ee6">OpenHands</a>　
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">骨データ CC BY-SA 4.0</a></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>__JS__</script>
+</html>

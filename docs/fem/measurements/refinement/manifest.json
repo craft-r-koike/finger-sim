@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "diagnostic_only": true,
+  "absent": [
+    "paired",
+    "paired_margin",
+    "paired_steps",
+    "section_components"
+  ],
+  "unique": {
+    "completed": 372,
+    "rejected": 55,
+    "failed": 16
+  },
+  "eligible_pairs": 651,
+  "eligible_sweeps": 173,
+  "files": {
+    "studies.csv": {
+      "rows": 28,
+      "sha256": "1ef15003ba87e9ad86ac127286d8d191d23b5d87092419cf781c40c984e878e5"
+    },
+    "names.csv": {
+      "rows": 614,
+      "sha256": "2eab06641e523f01ae8f2c432ead2fa1ab241c72677eee1add61b63be1c3ffce"
+    },
+    "trials.csv": {
+      "rows": 443,
+      "sha256": "a003af6f5fbe25bf14b33d8b098f58fd06f173bdfc6fcb60a4e231339d357088"
+    },
+    "pairs.csv": {
+      "rows": 856,
+      "sha256": "b53784914138229b70d3019410adca782c57e7dd37c4a130b0138b6170b73ba3"
+    },
+    "pressure.csv": {
+      "rows": 2278,
+      "sha256": "a85998120332dae6314428562600a004b2383239e2755aed92d00b04f928043a"
+    },
+    "motion.csv": {
+      "rows": 5365,
+      "sha256": "69bb2af8a94167b5788779b1abcaffc69132ba3a9df62adf634c8d84c5db5727"
+    },
+    "sweeps.csv": {
+      "rows": 212,
+      "sha256": "2a3801478dcdd8237fe31bec336c9fbe73b5be78461c3cbb7350b528b91de5d8"
+    }
+  }
+}

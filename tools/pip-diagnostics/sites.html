@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央索から基節骨に伝わる力｜PIP 局所試験</title>
+<style>__CSS__</style>
+<header><div><div class="label">M2　／　右示指 PIP　／　中央索の局所立体</div>
+<h1>基節骨のどこに荷重が集まるか</h1>
+<p>両端の動きを揃えて再計算した接触域。地図上で同じ場所を選ぶと、左右の条件を比較できます。</p></div></header>
+<main id="loading">保存した荷重を読み込んでいます…</main>
+<main id="main" hidden>
+<div class="panel">
+<div class="toolbar"><label>両端の運動を取った全体モデル<select id="case"></select></label>
+<label>指定姿勢<select id="pose"></select></label><label>視線<select id="angle"></select></label>
+<label>地図に表示<select id="metric"><option value="force">法線荷重の和</option><option value="pressure">平均面圧</option><option value="area">接触面積</option></select></label>
+<label>投影枠の一辺<select id="size"><option value="1">0.05 mm</option><option value="2" selected>0.10 mm</option><option value="4">0.20 mm</option></select></label></div>
+<div class="line"><div id="key"></div><label class="check"><input type="checkbox" id="mesh" checked>骨面の三角形</label>
+<button type="button" id="peak">荷重が最大の枠</button></div></div>
+<div class="columns" id="views"></div>
+<section class="panel">
+<h2>同じ姿勢での変化</h2><p id="focus"></p><div id="effects"></div>
+<p class="hint">辺までの距離は各接触点の法線荷重で加重平均。骨面を細分した場合も、元の CT 由来の三角形に戻して同じ辺から測ります。腱側は変形後の四角形要素の辺から測ります。</p></section>
+<details class="panel" open><summary>同じ端面運動での全条件</summary>
+<div id="matrix" tabindex="0" role="region" aria-label="各試験の荷重と面積"></div>
+<p class="hint">有効面積は荷重の二乗を面圧の二乗の面積積分で割った値です。圧力が均一なら全接触面積と一致し、偏るほど小さくなります。合否の判定には使いません。</p></details>
+<details class="panel"><summary>地図と検算の読み方</summary>
+<p>中央索と基節骨の接触を含む区間を切り出し、中央索の両端の全節点に親の変位履歴を与えました。骨の上が橈側、下が尺側です。視線 0° は背側から見た図で、右が遠位。90° では遠位から見て右が掌側です。</p>
+<p>地図は主面上の積分点を法線に沿って骨の位置に写し、正射影した枠ごとに荷重と接触面積を集計したものです。投影枠内の平均面圧は荷重を中央索側の実接触面積で割った値です。奥行き方向に重なれば同じ枠に入ります。色の上限は左右で共通です。十字は荷重の重心です。</p>
+<p>各試験の面圧 P95 は元の主面ごとの荷重と面積から計算した判定値です。地図の向き・枠の大きさには左右されません。接触位置は保存変位から区間 4 点で再計算し、向かい合う面の位置、節点力、区間 8 点との違いを照合しました。出力の丸めによる差があります。</p>
+<p>「平面細分」は元の三角形をそのまま分割します。「曲面補間」は元の頂点を動かさず、新しい点を三次曲面に沿って移した形状対照です。補間は組織の実測形状や採用条件を意味しません。</p><p id="sources"></p></details>
+</main>
+<footer>右示指の数値試験用モデル。骨の平均形状を切り出し、座標変換、分割、形状対照を追加。
+<a href="https://doi.org/10.1007/s10439-024-03560-7">Munyebvu ほか（2024）</a>　
+<a href="https://github.com/abel-research/OpenHands/tree/576d5908a453a51f26999f6ec6ecbfb3fba97ee6">OpenHands</a>　
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">骨データ CC BY-SA 4.0</a>　
+<a href="https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Vlachos00.pdf#page=4">曲面補間 Vlachos ほか（2001）</a></footer>
+<script id="packed" type="application/octet-stream">__DATA__</script>
+<script>__JS__</script>
+</html>

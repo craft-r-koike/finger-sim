@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>付着縁の材料と変形 ｜ PIP 力学検証</title><style>/* style */</style></head>
+<body><main>
+<header><div><div class="kicker">PIP　/　中央索　/　屈曲 90°</div><h1>付着縁の材料と変形</h1></div>
+<p class="status">局所立体の原因検証</p></header>
+<p class="lede">中央索と骨の間の支持層を調べます。基質・線維の移行を切り替え、同じ材料点の変形と、支持層の最大せん断応力を比較できます。</p>
+<section class="settings" aria-label="条件の選択">
+<label>自由壁・長手の細分・積分則<select id="study"></select></label>
+<label>比較する材料<select id="compare"></select></label>
+<label>変形を比べる場所<select id="station"></select></label>
+</section>
+<div class="info" id="studyInfo"></div>
+<section class="pair" id="pair" aria-label="微小球の比較"></section>
+<div class="tools"><span class="legend"><i class="sphere"></i>初期の微小球　<i class="long"></i>材料の長手　<i class="short"></i>最小主伸長方向</span>
+<div class="group" aria-label="見る方向" id="camera"><button data-camera="iso" aria-pressed="true">斜視</button><button data-camera="minimum">圧縮方向</button><button data-camera="side">側面</button><button data-camera="front">正面</button><button data-camera="top">上面</button></div></div>
+<p class="caption">点の近くに置いた微小球を、その点の変形勾配で写した図です。左右は同じ縮尺で、ドラッグすると同時に回転します。赤い2点は最も縮んだ直径の両端です。「圧縮方向」でその直径を横から見られます。境界では指定要素側の値を使います。</p>
+<div class="message" id="insight" aria-live="polite"></div>
+<section class="summary"><h2>支持層全体での比較</h2>
+<p>行を選ぶと、左右の図をその行の最大点にそろえます。最大値は要素の隅を含む全域を検査し、得られた下限を示しています。</p>
+<div class="cases" id="cases"></div><div id="boundNote" class="info"></div>
+</section>
+<div class="twin">
+<section><h2>最大せん断応力の差</h2><p id="changeNote"></p><div id="decompose" class="chart"></div>
+<p class="caption">基質、線維、変形場、評価位置を入れ替える全24順序の平均です。中間の組合せは成分を調べるための仮想状態です。</p></section>
+<section><h2>変形と場所を固定した比較</h2><p>2つの材料を同じ変形に適用します。行は変形の出どころ、列は応力の計算に使う材料です。</p>
+<div id="cross"></div><p id="crossNote" class="caption"></p></section>
+</div>
+<section id="fiberPanel"><h2>引張線維の働き</h2>
+<p>線維だけを変えた対で、移行域の全積分点と、各条件の最大せん断を示す要素を調べました。どちらの変形にも同じ線維を仮定して伸長比とエネルギーを計算しています。</p><div id="fiber" class="twotable"></div>
+<p id="fiberNote" class="caption"></p></section>
+<section id="shapePanel"><h2>等容変形への抵抗を切り替える</h2><p>体積を保って形が変わるときの追加抵抗に掛ける係数を変更しました。まず元の最大点と変形を固定し、次に力の釣り合い、最後に最大点を求め直します。</p>
+<div id="shape"></div><p class="caption">係数は無次元、せん断応力と差は MPa。各列の差は左から順に変更したときの値です。</p></section>
+<footer><strong>検査の範囲</strong><p>長手方向を法線とする面のせん断応力です。主応力差の半分や、骨との接触面圧とは異なります。材料移行は仮定で、局所応力の大きさや許容限界を人体で同定したものではありません。P01・P02 の判定は別に行います。</p>
+<details><summary>積分区画と計算記録</summary><div id="hashes"></div></details></footer>
+</main>
+<script>const casesData=/* data */;
+/* script */</script>
+</body></html>

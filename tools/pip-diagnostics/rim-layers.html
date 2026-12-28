@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>付着縁の厚さ分割 ｜ PIP 力学検証</title><style>/* style */</style></head>
+<body><main>
+<header><div><div class="eyebrow">PIP　/　中央索　/　支持層</div><h1>付着縁の厚さ分割</h1></div><span>局所立体の原因検証</span></header>
+<p class="intro">最大応力が変わったとき、元の位置の応力も同じ向きに変わるでしょうか。分割前と分割後、それぞれで最大になった材料点を両方の解で追います。</p>
+<section class="controls" aria-label="比較する条件">
+<label>姿勢と材料<select id="case"></select></label><label>分割する層と倍率<select id="mesh"></select></label>
+<label>比較する条件<select id="mode"><option value="base">厚さ分割の前後</option><option value="corrected">壁形状を補正する前後</option></select></label>
+</section>
+<p id="method"></p>
+<section class="summary" aria-live="polite" id="metrics"></section>
+<section id="sides" class="sheet" hidden>
+<h2>骨側と腱側を別々に細分する</h2>
+<p id="sidesInfo"></p>
+<div class="grid">
+<div><div class="tools" id="fourcontrols"><button data-measure="shear_MPa">せん断応力</button><button data-measure="J">体積比</button><button data-measure="min_stretch">最小主伸長比</button></div>
+<div class="scroll"><table id="fourpoints"></table></div>
+<p>行ごとに一つの材料点を、最大になった要素と同じ側から追います。色の濃い対角は、その条件での最大せん断応力の位置です。</p>
+<p id="siteNote" aria-live="polite"></p></div>
+<div><div class="scroll"><table id="fourmetrics"></table></div>
+<p id="orderInfo"></p></div>
+</div>
+<details><summary>分割順序による差と、上下限の幅を確認</summary><div class="scroll"><table id="effects"></table></div><p>一方を先に分割した変化と後で分割した変化を平均し、各解の最大値を挟む幅を平均にも反映しています。2つの平均の和は基準から両側を分けた解への変化に一致します。</p></details>
+</section>
+<div class="grid">
+<section class="sheet">
+<h2>同じ材料点での変化</h2>
+<div id="key" class="legend"></div>
+<div class="tools" role="group" aria-label="比べる量">
+<button type="button" data-k="shear_MPa">せん断応力</button><button type="button" data-k="J">体積比 J</button><button type="button" data-k="min_stretch">最小主伸長比</button>
+</div>
+<svg id="bars" role="img" aria-label="元の最大点と新しい最大点で、両方の解を比較"></svg>
+<p id="point" class="note"></p>
+</section>
+<section class="sheet"><h2>最大になった場所</h2>
+<svg id="map" role="img" aria-label="支持層の幅と厚さによる材料座標"></svg>
+<div id="locations"></div>
+<p class="note">骨から中央索への厚さと幅をそれぞれ100%とした材料座標です。支持層を正面から見た投影で、変形後の長さや形は表しません。</p>
+</section></div>
+<section class="sheet">
+<h2>何を変えると応力が動くか</h2>
+<p id="mixInfo"></p>
+<div class="scroll"><table id="mix"><thead></thead><tbody></tbody></table></div>
+<p class="note">網掛けの行では一部の変位や位置を交換しています。未平衡であり、局所の J が小さいと応力が非常に大きくなることがあります。J が正でない場所の応力は表示しません。</p>
+<details><summary>交換する順序の影響を確認する</summary>
+<p>2種類の変更と測定点の移動を、一つずつ加えました。全6通りの順序での増減を示します。大きな正負が打ち消し合う場合、各項だけを物理的な寄与と解釈できません。</p>
+<div id="terms" class="scroll"></div>
+</details>
+</section>
+<section class="sheet"><h2>全体と局所の指標</h2><div class="scroll"><table id="detail"></table></div>
+<p class="note">最大せん断応力は要素内全域で確認した下限値です。上限との差は0.0001 MPa以下。面力差は最大点で接する共有面ごとに求めた面積平均のうち最大のものです。接触面圧 P95 とは別の量です。</p></section>
+<footer><p>親の立体から切断面の運動を与えた局所診断です。人体の物性や損傷の閾値は同定していません。M2の合否は元の往復試験と判定基準に従います。</p>
+<details><summary>入力の照合記録</summary><pre id="source"></pre></details></footer>
+</main><script>const runs=/* data */;/* script */</script></body></html>

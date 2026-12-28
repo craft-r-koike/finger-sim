@@ -1,0 +1,100 @@
+--- a/FEBioMech/FESlidingElasticInterface.h
++++ b/FEBioMech/FESlidingElasticInterface.h
+@@ -188,4 +188,5 @@
+     bool			m_btension;		//!< allow tension across interface
+     
++    bool            m_fs_closed_bone = false;
+     double          m_fs_vreg = 0.0;  //!< smoothing speed (length/time), 0 selects legacy friction
+     double          m_mu;           //!< friction coefficient
+--- a/FEBioMech/FESlidingElasticInterface.cpp
++++ b/FEBioMech/FESlidingElasticInterface.cpp
+@@ -35,4 +35,5 @@
+ #include <FECore/FELinearSystem.h>
+ #include <FECore/log.h>
++#include "FSVisibility.hpp"
+ 
+ //-----------------------------------------------------------------------------
+@@ -55,4 +56,5 @@
+ 	ADD_PARAMETER(m_naugmax  , "maxaug"             );
+ 	ADD_PARAMETER(m_breloc   , "node_reloc"         );
++    ADD_PARAMETER(m_fs_closed_bone, "fs_closed_bone");
+ 	ADD_PARAMETER(m_fs_vreg, FE_RANGE_GREATER_OR_EQUAL(0.0), "fs_vreg")->setUnits(UNIT_VELOCITY);
+     ADD_PARAMETER(m_mu       , "fric_coeff"         );
+@@ -371,4 +373,43 @@
+ 	if (m_bflipm) { m_ms.Invert(); m_bflipm = false; }
+ 
++    if (m_fs_closed_bone) {
++        if (m_btwo_pass || m_btension || m_breloc || m_offset != 0 ||
++            m_laugon == FECore::AUGLAG_METHOD || !m_ss.IsShellBottom() ||
++            m_ms.IsShellBottom() || m_mu != 0 || !(m_fs_vreg > 0)) {
++            feLogError("fs_closed_bone requires one-pass, frictionless, bottom-shell penalty contact.");
++            return false;
++        }
++        std::vector<fs_visibility::Face> ids;
++        std::vector<fs_visibility::Triangle> triangles;
++        FEMesh& mesh = GetFEModel()->GetMesh();
++        int body = -1;
++        for (int i=0; i<m_ms.Elements(); ++i) {
++            FESurfaceElement& el = m_ms.Element(i);
++            if (el.Nodes()!=3 || !el.isActive()) {
++                feLogError("fs_closed_bone requires active TRI3 faces.");
++                return false;
++            }
++            fs_visibility::Face face;
++            fs_visibility::Triangle tri;
++            for (int k=0; k<3; ++k) {
++                face[k] = el.m_node[k];
++                FENode& nd = mesh.Node(face[k]);
++                if (body < 0) body = nd.m_rid;
++                if (body < 0 || body != nd.m_rid) {
++                    feLogError("fs_closed_bone requires a single rigid secondary.");
++                    return false;
++                }
++                tri[k] = {{nd.m_r0.x, nd.m_r0.y, nd.m_r0.z}};
++            }
++            ids.push_back(face);
++            triangles.push_back(tri);
++        }
++        if (!fs_visibility::closed(ids, triangles)) {
++            feLogError("fs_closed_bone requires an outward, closed TRI3 surface.");
++            return false;
++        }
++        feLog(" fs_closed_bone interface %d verified %d triangles\n", GetID(), m_ms.Elements());
++    }
++
+     return true;
+ }
+@@ -584,6 +625,16 @@
+     }
+     
++    std::vector<fs_visibility::Triangle> bone;
++    int exteriorCount = 0;
++    if (m_fs_closed_bone) {
++        bone.resize(ms.Elements());
++        for (int i=0; i<ms.Elements(); ++i) {
++            vec3d t[3];
++            ms.GetNodalCoordinates(ms.Element(i), t);
++            for (int k=0; k<3; ++k) bone[i][k] = {{t[k].x,t[k].y,t[k].z}};
++        }
++    }
+     // loop over all integration points
+-#pragma omp parallel for schedule(dynamic)
++#pragma omp parallel for schedule(dynamic) reduction(+:exteriorCount)
+     for (int i=0; i<ss.Elements(); ++i)
+     {
+@@ -653,5 +704,8 @@
+ 					data.m_gap = (g <= m_srad ? g : 0);
+ 
+-					if ((g > m_srad) || ((!m_btension) && (Ln < 0))) {
++                    bool outside = m_fs_closed_bone && g > 0 && g <= m_srad &&
++                        fs_visibility::exterior({{r.x,r.y,r.z}},bone);
++                    if (outside) ++exteriorCount;
++                    if (outside || (g > m_srad) || ((!m_btension) && (Ln < 0))) {
+ 						data.m_Lmd = 0;
+ 						data.m_pme = 0;
+@@ -670,4 +724,5 @@
+ 		}
+ 	}
++    if (exteriorCount) feLog(" fs_closed_bone interface %d screened %d projections\n", GetID(), exteriorCount);
+ }
+ 

@@ -1,0 +1,107 @@
+--- a/FECore/FEElement.h
++++ b/FECore/FEElement.h
+@@ -75,7 +75,7 @@
+ {
+ public:
+ 	enum {MAX_NODES     = 27};	// max nr of nodes
+-	enum {MAX_INTPOINTS = 256};	// max nr of integration points
++	enum {MAX_INTPOINTS = 1597};	// max nr of integration points
+ 
+ 	// Status flags. 
+ 	enum Status {
+--- a/FECore/fecore_enum.h
++++ b/FECore/fecore_enum.h
+@@ -182,6 +182,10 @@
+     // Composite face integration for sliding-elastic. Keep existing IDs.
+     FE_QUAD4C64,
+     FE_QUAD4C256,
++    FE_QUAD4L89,
++    FE_QUAD4L233,
++    FE_QUAD4L625,
++    FE_QUAD4L1597,
+ 
+ 	// unspecified
+ 	FE_ELEM_INVALID_TYPE = 0xFFFF
+--- a/FECore/FEElementLibrary.cpp
++++ b/FECore/FEElementLibrary.cpp
+@@ -34,10 +34,10 @@
+ 
+ // Composite 2x2 Gauss integration of a single bilinear contact facet.
+ // Subcells refine integration only. Nodes, DOFs and face totals are unchanged.
+-class FSQuad4Composite : public FEQuad4_
++class FSQuad4Rule : public FEQuad4_
+ {
+ public:
+-    FSQuad4Composite(int divisions, FE_Element_Type type)
++    FSQuad4Rule(int divisions, FE_Element_Type type)
+         : FEQuad4_(4 * divisions * divisions, type)
+     {
+         assert(m_nint <= FEElement::MAX_INTPOINTS);
+@@ -53,6 +53,30 @@
+                         gw[n] = half * half;
+                         ++n;
+                     }
++        finish();
++    }
++
++    // A quarter-turn symmetric, equal-weight lattice. Each physical
++    // coordinate is sampled at n distinct ordinates, so that sweeping
++    // across an edge cannot activate an entire tensor-product row at once.
++    FSQuad4Rule(int n, int step, FE_Element_Type type) : FEQuad4_(n, type)
++    {
++        assert(n % 2 == 1 && n <= FEElement::MAX_INTPOINTS);
++        assert(step % 2 == 1 && (step * step + 1) % n == 0);
++        // Normalize the second moments to 1/3 on [-1,1]. The quarter-turn
++        // symmetry cancels r*s and all monomials of odd total degree.
++        const double scale = 1.0 / std::sqrt(double(n)*n - 1);
++        for (int i = 0; i < n; ++i) {
++            const int j = (step*i + (step-1)/2) % n;
++            gr[i] = (2*i + 1 - n)*scale;
++            gs[i] = (2*j + 1 - n)*scale;
++            gw[i] = 4.0 / n;
++        }
++        finish();
++    }
++
++    void finish()
++    {
+         init();
+         // Equal weights. Least-squares projection, as in FEQuad4G16.
+         matrix A = m_H.transpose() * m_H;
+@@ -189,10 +213,18 @@
+ 		n = m_pThis->RegisterTraits(new FEBeam2G1   ); assert(n==FE_BEAM2G1);
+ 		n = m_pThis->RegisterTraits(new FEBeam2G2   ); assert(n==FE_BEAM2G2);
+ 		n = m_pThis->RegisterTraits(new FEBeam3G2   ); assert(n==FE_BEAM3G2);
+-        n = m_pThis->RegisterTraits(new FSQuad4Composite(4, FE_QUAD4C64));
++        n = m_pThis->RegisterTraits(new FSQuad4Rule(4, FE_QUAD4C64));
+         assert(n == FE_QUAD4C64);
+-        n = m_pThis->RegisterTraits(new FSQuad4Composite(8, FE_QUAD4C256));
++        n = m_pThis->RegisterTraits(new FSQuad4Rule(8, FE_QUAD4C256));
+         assert(n == FE_QUAD4C256);
++        n = m_pThis->RegisterTraits(new FSQuad4Rule(89, 55, FE_QUAD4L89));
++        assert(n == FE_QUAD4L89);
++        n = m_pThis->RegisterTraits(new FSQuad4Rule(233, 89, FE_QUAD4L233));
++        assert(n == FE_QUAD4L233);
++        n = m_pThis->RegisterTraits(new FSQuad4Rule(625, 443, FE_QUAD4L625));
++        assert(n == FE_QUAD4L625);
++        n = m_pThis->RegisterTraits(new FSQuad4Rule(1597, 987, FE_QUAD4L1597));
++        assert(n == FE_QUAD4L1597);
+ 	}
+ 	return m_pThis;
+ }
+--- a/FEBioMech/FESlidingElasticInterface.cpp
++++ b/FEBioMech/FESlidingElasticInterface.cpp
+@@ -364,8 +364,12 @@
+         case 16: rule = FE_QUAD4G16; break;
+         case 64: rule = FE_QUAD4C64; break;
+         case 256: rule = FE_QUAD4C256; break;
++        case 89: rule = FE_QUAD4L89; break;
++        case 233: rule = FE_QUAD4L233; break;
++        case 625: rule = FE_QUAD4L625; break;
++        case 1597: rule = FE_QUAD4L1597; break;
+         default:
+-            feLogError("fs_quad_points must be 4, 16, 64 or 256.");
++            feLogError("Unsupported fs_quad_points quadrature rule.");
+             return false;
+         }
+         for (int pass = 0; pass < (m_btwo_pass ? 2 : 1); ++pass) {

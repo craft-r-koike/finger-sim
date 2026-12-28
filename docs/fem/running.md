@@ -1,12 +1,12 @@
 # FEBio 材料・接触試験の実行手順
 
-M0・M1 の材料試験と、同一シェルへの両面接触、動摩擦、二本の腱と腱鞘の連成を扱う。試験片は合成形状である。[接触修正版の検証結果](contact.md)・[標準版の初回測定](results.md)。既存の MuJoCo サーバを起動する必要はない。
+[M2 の右示指 PIP](#pip) と、M0・M1 の合成試験片を扱う。[PIP の結果](pip.md)・[接触修正版の検証結果](contact.md)・[標準版の初回測定](results.md)。既存の MuJoCo サーバを起動する必要はない。
 
 ## 1. 環境
 
 今回の開発 PC には WSL の Ubuntu に FEBio 4.13.0 と MKL PARDISO を導入した。Windows 側の Python から起動できる。WSL 内の実体は `~/.local/opt/fingersim/febio-4.13/bin/febio4`、起動用スクリプトは同ディレクトリの一つ上の `run` と、それを指す `~/.local/bin/febio4`。プロジェクトの仮想環境を再作成してもソルバは残る。
 
-F07〜F09 と `--vreg` を指定した試験には **このプロジェクトの修正版**を使う。標準版を上書きせず、Windows の `--solver wsl-contact` で `~/.local/opt/fingersim/febio-4.13-contact-r5/run` を呼び出す。Linux では実行ファイル名 `febio4-contact` または起動スクリプトの絶対パスを指定する。`--solver` を省略すると、修正版の必要な試験は `FEBIO4_CONTACT`、PATH、Windows では上記の WSL の順に選ぶ。標準版では修正版専用の接触入力と出力項目を解釈できない。
+P01、`pip-study`、F07〜F09 と `--vreg` を指定した試験には **このプロジェクトの修正版**を使う。標準版を上書きせず、Windows の `--solver wsl-contact` で `~/.local/opt/fingersim/febio-4.13-contact-r5/run` を呼び出す。Linux では実行ファイル名 `febio4-contact` または起動スクリプトの絶対パスを指定する。`--solver` を省略すると、修正版の必要な試験は `FEBIO4_CONTACT`、PATH、Windows では上記の WSL の順に選ぶ。標準版では修正版専用の接触入力と出力項目を解釈できない。
 
 - 実行先は `--solver`、環境変数 `FEBIO4`、PATH 上の `febio4` の順に解決する。Windows で見つからない場合は `--solver wsl` 相当。WSL では Ubuntu ディストリビューション、`python3`、上記の `run` を利用する。リポジトリと出力先はローカルドライブに置く。
 - バッチ生成と解析結果の検査には通常の開発環境を使える。HDF5 出力を使うときは `uv sync --frozen --extra fem`。従来の MuJoCo ユーザーは FEBio や h5py を導入しなくてもよい。
@@ -33,6 +33,78 @@ export FEBIO4_CONTACT="$HOME/febio-build-contact/solver/run"
 ## 2. 解析する
 
 リポジトリ直下から実行する。既存の試行を上書きしないので、再試行には新しい出力名を使う。
+
+<a id="pip"></a>
+
+### 右示指の PIP 関節（M2）
+
+以下は初回の試験。局所面圧、中央索の支持と断面での照合を追加した[再検証](pip-refinement.md)は、[追加試験の再現手順](pip-reproduce.md)および[局所立体の対照](pip-controls.md)を参照。ソルバの版と集計対象が異なるため、出力先を分ける。
+
+初めに `uv sync --frozen --extra fem` を実行する。PIP の接触面の独立検査には libigl、`--fields` には h5py が必要。求解する PC だけに FEBio 4.13.0 接触修正版 R5 と PARDISO を用意する。`pip.html` の閲覧には Python、FEBio、ネット接続は不要。
+
+```sh
+# 0→15→0° の掌側・背側。入力作成と求解を分ける例
+uv run --frozen --extra fem fingersim fem pip-study reports/fem/pip-small --suite small --prepare-only
+uv run --frozen --extra fem fingersim fem solve reports/fem/pip-small --threads 2
+uv run --frozen --extra fem fingersim fem pip-study reports/fem/pip-small --collect-only --fields
+
+# 0→90→0° の代表 9 条件。準備・求解・集計を通して実行
+uv run --frozen --extra fem fingersim fem pip-study reports/fem/pip-cycle --suite cycle --threads 2 --fields
+
+# 滑走の向きを追う掌側 4 条件。1 N・0.5 N と、接触係数 2 倍の立体・シェル
+uv run --frozen --extra fem fingersim fem pip-study reports/fem/pip-slip --suite slip --threads 2 --fields
+
+# P01 の全付着、独立の解除、初期配置の対照、P02 の細分・接触条件と立体照合
+uv run --frozen --extra fem fingersim fem pip-study reports/fem/pip-full --suite full --threads 4 --timeout 57600
+
+# 求解済みの入力と一次出力を読み直し、新しい出力先に集計
+uv run --frozen --extra fem fingersim fem pip-study reports/fem/pip-full --collect-only --out reports/fem/rechecked-pip
+
+# 入力の骨上の停止縁と変位指定を、生成器を使わず照合。求解前でも実行可能
+uv run --frozen --extra fem python tools/check-pip-attachments.py reports/fem/pip-full --out reports/fem/pip-attachments.csv
+
+# 全条件の集計後に、掌側で領域平均のひずみと区画ごとの接触荷重・面積を照合
+uv run --frozen --extra fem python tools/check-pip-regions.py reports/fem/pip-full --out reports/fem/pip-strain-window.csv --contact-out reports/fem/pip-contact-regions.csv
+```
+
+最後の二つは補足検査で、それぞれ新しいファイルを指定する。領域平均の検算は `volar`・`volar_medium`・`volar_fine` の入力、`worker.json`、`raw/solve.xplt`、`results/series.csv` と `results/checks.json` を使う。区画ごとの照合にはさらに `volar_four`・`volar_eight` が必要。入力だけの保存版からは計算できない。
+
+既定の集計先はバッチ内の `analysis/`。再集計時の `--suite` は不要で、作成時の `pip-input.json` を使う。全試験は数十 GB 規模の保存領域と長時間の求解を要する。既定の制限は一つの条件につき `pip-study` で 57,600 秒、`run P01` と P01 の `solve` で 14,400 秒。`--fields` は内部の全層を調べたい試験に付ける。別 PC に渡す場合は、生成済みのフォルダ構成と各入力を保ち、下記のワーカーで計算した `worker.json` と `raw/` を対応する場所へ戻す。
+
+**終了コード 1 のときも検査表を確認する。** `small` は各試行、`cycle` と `slip` は各試行と含まれる照合、`full` は M2 全項目を検査する。今回の `cycle` では全 9 試行が単独合格し、立体照合に基準外の量があったため 1 になった。終了コード 2 は入力・環境のエラー。比較条件やしきい値は [PIP の計測方法](pip.md) と [P02](verification.md#2-pip-の最初の実験) を参照。
+
+| 出力 | 内容 |
+|---|---|
+| `pip.html` | 代表条件の 3D、横断面と縦断面、材料点、接触、A3 の表面ひずみ、角度別の計測と照合結果。全試験では細分解などを「数値のみ」として破線で照合できる |
+| `trials.csv`・`contacts.csv` | 全条件の採否、求解時間と最大 RSS、未完了時の最終収束姿勢と初めて貫入が上限を超えた区間、接触組の開始区間・最大荷重・貫入 |
+| `bone-clearance.csv` | `full` で 0〜90° を 0.25° 刻みで調べた P1・P2 の三角面間の最短距離と最近点、角度標本の間での下限 |
+| `angles.csv`・`traces.csv` | 必須角度での計測値と、基準・荷重対照・符号付き滑走の全指定角度での計測値。後者は `cycle`、`slip`、`full` で出力。近位 16、8、0 mm に置いた標点の移動、接触ごとの摩擦散逸と仕事収支を含む |
+| `responses.csv` | 単独合格した掌側で荷重や物性などを一つだけ変更したときの差。第 2 条件から第 1 条件を引く。各試験のピークの差と、同じ角度・運動方向で差が最大になる点を区別 |
+| `excursion.csv` | 示指の標本実験との比較。近位端の荷重加重平均移動、角度に対する傾き、15〜60° での移動量の差。90° 往復のうち 1° ごとの保存状態があり、単独検査に合格した掌側が対象 |
+| `a3-layers.csv` | 単独合格した掌側の全指定角度で、A3 の外側から腱側へ層ごとに集計した周方向の応力と伸び率。シェルでは全厚平均のみ |
+| `constitutive.csv` | 単独合格した HEX8 の必須保存角度で、変位から独立に再計算した応力と要素ひずみエネルギーの最大差。立体の合格例がある場合に出力 |
+| `slip-check.csv` | `slip` と `full` で、滑走の積分出力と材料点の変位からの再構成を照合。距離と符号付き x 成分を別々に記録 |
+| `p95-faces.csv` | `full` で単独合格した掌側 4 層・8 層の対について、面圧 P95 の最大差が出た姿勢の主面ごとの荷重・接触面積・圧力。高圧側からの面積積算でも再検算 |
+| `differences.csv`・`p02.json` | 数値条件を一つ変えた組ごとの最大差・角度・判定、各比較点の符号付き差（ベクトルは差のノルム）、三段階の収束、別計算の掌背側を重ねた隙間。全試験では `repeats` に滑走 x 成分の出力有無だけが異なる再計算の全共通系列を記録。`differences.csv` は比較可能な組がある場合に出力 |
+| 各試行の `input/registration.json` | 骨の版、座標軸、支持部、付着位置、材料、接触面、初期の最小標本間隔 |
+| 各試行の `results/` | `series.csv` と `checks.json`。荷重立上げと自動細分を含む。準静的な `load_parameter` は時間ではない。任意の `fields.h5` に生の場、`mesh/*/reference_layers_mm`、`mandatory_state`、`angle_deg`、`series/`、`derived/` を保存。A3 の `circumferential_strain` は外・内、FDP の `inward_contact_N` は浅指側・A3 側の順 |
+
+#### 条件を個別に変更する
+
+```sh
+uv run --frozen --extra fem fingersim fem run P01 --variant flexors --increment 1 --dynamic --mu 0.04 --solid-layers 2 --load 1 --threads 2 --out reports/fem/pip-volar
+uv run --frozen --extra fem fingersim fem run P01 --variant flexors --increment 1 --dynamic --mu 0.04 --solid-layers 4 --load 1 --threads 2 --out reports/fem/pip-volar-4
+uv run --frozen --extra fem fingersim fem view reports/fem/pip-volar --reference reports/fem/pip-volar-4 --out reports/fem/pip-volar.html
+uv run --frozen --extra fem fingersim fem converge reports/fem/pip-volar reports/fem/pip-volar-4 --out reports/fem/pip-layers.json
+```
+
+背側は `--variant intact`（既定）、`central-release`、`triangle-release`、`transverse-release`。掌側は `--variant flexors`。シェルが既定で、全軟部組織を立体にするには `--solid-layers 2`、`4`、`8` を指定する。`--level` は軟部の面内、`--bone-level` は骨の接触三角形を独立に細分する。最大角は `--angle 15` または `90`、最大角度増分は `--increment 2`、`1`、`0.5`。正の `--mu` には `--dynamic` が必要。掌側の `--load` は FDP、`--fds-load` は左右各束の荷重。`--plate-travel` は 90° での掌側板の仮定移動量、`--attachment-shift` は停止域の移動量で、いずれも mm。掌側の `--traction area` は近位端の面積を用いて配分し、`--sheath-scale` は A3 の基質と線維を同じ倍率で変える。
+
+掌側で `--slip-x` を付けると、接触点での相対接線移動の x 成分も記録する。FDP が相手に対して遠位へ動くと正。背側の `--central-grid nested` は基準の中央索の幅方向の各辺を二分する。`uniform` は等間隔、`cosine` は縁の要素が細くなる旧方式で `--level 1` または `2` 用。接触条件は `--penalty-scale` と `--reverse` で変更できる。
+
+背側の `--extensor-profile surface`（既定）は中央索の停止縁を中節骨表面から直接作る。`fitted` と `qian` は停止部の同じ骨断面を二次式で近似する。前者は中央索と側索の厚さ 0.62、0.50 mm を維持し、後者は[解剖標本の平均](https://pmc.ncbi.nlm.nih.gov/articles/PMC5034858/)に合わせてともに 1.20 mm とする。厚さの比較では `fitted` と `qian` で荷重、角度、要素と接触設定を揃える。利用した寸法と基質・線維の係数の扱いは[骨と組織の登録](pip.md#骨と組織の登録)を参照。
+
+収束しなかった試験は `failed`。最後に収束した時刻が XPLT とログで一致するときだけ、最終姿勢の角度、貫入、体積比の最小値とその要素を記録する。不合格のまま完走した試験は `rejected` とし、数値は診断用に残す。両方とも対照実験の効果を集計する `responses.csv` から外す。
 
 ### 腱同士と腱鞘の連成
 

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央索の面圧と分割｜右示指 PIP</title>
+<style>__CSS__</style>
+<header><div><div class="label">M2　／　右示指 PIP　／　中央索と基節骨</div>
+<h1>端の動きを揃えた中央索の面圧</h1>
+<p>中央索の実際の計算格子と、同じ材料区画に集計し直した結果を比較します。全体モデルの合否とは別の局所試験です。</p></div></header>
+<main id="loading">解析結果を読み込んでいます…</main>
+<main id="main" hidden>
+<section class="panel">
+<div class="line">
+<label class="preset">条件を選ぶ<select id="preset"></select></label>
+<label class="metric">往復曲線<select id="metric"></select></label>
+<button type="button" id="peak">差が最大の姿勢</button>
+<button type="button" id="mirror">同じ角度の復路</button>
+</div>
+<div class="plotHeader"><strong id="angle" aria-live="polite"></strong><div id="legend"></div><div id="error"></div></div>
+<canvas id="plot" aria-label="屈曲と伸展の往復曲線。クリックで姿勢を指定"></canvas>
+<div class="scrub"><button type="button" id="prev" aria-label="前の姿勢">◀</button>
+<input id="step" type="range" min="0" step="1" aria-label="保存姿勢">
+<button type="button" id="next" aria-label="次の姿勢">▶</button></div>
+</section>
+<div class="line" id="mapControls">
+<label class="check"><input type="checkbox" id="group">両方を元と同じ区画に集計</label>
+<label class="check"><input type="checkbox" id="load">面ごとの荷重を表示</label>
+<div class="scale" id="scale"></div><button id="locate" type="button">右の P95 面を追う</button></div>
+<div class="columns" id="views"></div>
+<section class="panel" id="delta"><h2>同じ材料区画で比較した差</h2><div id="split"></div>
+<p class="hint">右 − 左。両条件の荷重と接触面積を元の同じ区画で合計し、面圧と順位を求め直しました。「区画の細かさによる差」は、実際の分割の差から同一区画での差を引いた値です。判定に使う P95 は実際の分割での値です。</p></section>
+<section class="panel" id="four"><h2>幅と長手のどちらが効いたか</h2>
+<p class="hint" id="caseName"></p><div id="rectangle"></div><p class="hint">片方だけを細かくした二通りの試験を用い、幅と長手のどちらを先に替えるかで生じる差を平均しました。交互作用は順序で変わる量で、合計には加えません。</p></section>
+<details class="panel" open><summary>条件別の記録と検査</summary><p id="scope"></p>
+<div id="matrix" tabindex="0" role="region" aria-label="条件別の検査記録"></div></details>
+<details class="panel"><summary>計算方法と限界</summary>
+<p id="source"></p>
+<p>面圧は主面要素の法線荷重を接触中の面積で割った値、P95 はその接触面積による加重 95 パーセンタイルです。橙の枠は表示中の区画で P95 を担った面。十字は選んだ材料位置で、図を押して変更できます。長手方向は近位から遠位、上が橈側です。面の格子は材料座標での表示です。色のない面は荷重がありません。接触面積が狭い場合も面全体に色を付けています。表示用の面積と荷重のみ単精度。順位と数表の値は丸める前に決めています。</p>
+<p>局所立体の両端は全体モデルの変位を補間して固定。幅・長手・厚みを別々に細分しても、元の形状、線維方向と基準の接触係数を維持します。面圧と貫入は別に調べ、面内の貫入が上限の 0.031 mm を超えた場合も棄却します。最大貫入は幾何から推定した上界です。実測の生体内圧ではありません。</p>
+<p>ペナルティ法は貫入量に係数を掛けて圧力を求めます。混合法では圧力も未知数です。節点ごとの重み付き隙間と圧力の相補性を満たしても、面内に貫入と離隔が同居することがあります。圧力が正の領域はすべて数え、離隔側に伝えた荷重の割合も併記しています。混合法の c は活動点の選択に使います。</p>
+<p>射影法では、節点乗数を補間した値に c と貫入量の積を加え、正の部分だけを面圧にします。射影の c は解に影響します。乗数は負にもなり、面圧とは異なります。「整合」と「対角」は乗数を節点に戻す積分方法の違いです。c の単位は MPa/mm です。</p>
+<p>骨の補間は元の三角形の頂点を保った形状対照です。補間だけでは真の曲率は分かりません。曲線差は、接触圧の場合、両方で接触した姿勢の差を調べます。未定義の圧力は 0 に置き換えません。合否の照合は別の数表で行います。</p></details>
+</main>
+<footer>右示指の数値モデル。中央索の端の運動と材料は試験条件に依存します。骨の平均形状から局所座標へ変換し、補間対照を作成。
+<a href="https://doi.org/10.1007/s10439-024-03560-7">Munyebvu ほか（2024）</a>　
+<a href="https://github.com/abel-research/OpenHands/tree/576d5908a453a51f26999f6ec6ecbfb3fba97ee6">OpenHands</a>　
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">骨データ CC BY-SA 4.0</a></footer>
+<script id="packed" type="application/octet-stream">__DATA__</script>
+<!--MAPS-->
+<script>__JS__</script>
+</html>

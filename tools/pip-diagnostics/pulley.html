@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>屈伸する A3 腱鞘の面圧と伸び | PIP</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="tag">PIP 関節　 /　掌側の立体解析　 /　M2</p>
+    <h1>A3 腱鞘の面圧と伸び</h1>
+    <p>深指屈筋腱（FDP）と付着端の動きを全体解から与え、A3 の内部の動きを解き直しました。同じ角度と倍率で比べます。</p>
+  </header>
+  <div id="loading" role="status">往復の記録を確認しています…</div>
+  <noscript>この比較には JavaScript が必要です。</noscript>
+  <div id="contents" hidden>
+    <section id="selectors">
+      <label>変える条件<select id="pair"></select></label>
+      <label>往復曲線<select id="metric"></select></label>
+      <div class="result"><span>曲線の最大差</span><b id="peak"></b><small id="absolute"></small></div>
+      <button id="worst">最大差の姿勢へ</button>
+    </section>
+    <div id="note"></div>
+    <section id="timeline">
+      <div class="buttons">
+        <button id="play" class="primary">再生</button>
+        <button id="previous" aria-label="一つ前の姿勢">−</button>
+        <output id="pose" for="step"></output>
+        <button id="next" aria-label="次の姿勢">＋</button>
+      </div>
+      <input aria-label="往復の姿勢" type="range" min="0" max="180" value="90" id="step">
+      <div class="buttons">
+        <button id="first">屈曲 0°</button><button id="turn">90°</button><button id="last">伸展 0°</button>
+      </div>
+    </section>
+    <section class="plot">
+      <div class="row"><h2 id="graphLabel"></h2><b id="delta"></b></div>
+      <canvas id="graph" aria-label="同じ角度における往復曲線"></canvas>
+      <div id="extra" hidden></div>
+    </section>
+    <div class="row tools">
+      <h2>腱鞘の内面</h2>
+      <div class="buttons">
+        <label><input id="wire" type="checkbox">FDP の格子</label>
+        <label><input id="group" type="checkbox">元の区画で集計</label>
+        <button id="reset">視点を戻す</button>
+      </div>
+    </div>
+    <div class="row legend">
+      <div class="row"><span class="key"></span>非接触　<span class="outline"></span>P95 の面</div>
+      <div class="row">0 <span id="scale"></span> <span id="top"></span></div>
+      <div>立体をドラッグして回転・展開図を押して同じ位置を選択</div>
+    </div>
+    <div id="views"></div>
+    <div class="foot" id="audit"></div>
+    <details>
+      <summary>値の読み方と比較の範囲</summary>
+      <p>屈曲 0° は予荷重が終わった状態で、90° で折り返します。中央面の伸びとひずみは組み立てた無荷重状態が基準です。各区画の圧力は接触域だけの現在面積で法線荷重を割った値です。展開図は材料の区画を等間隔に並べています。色は区画全体に付けるため、色の付いた部分の広さから接触面積は読めません。</p>
+      <p>P95 は面圧を小さい順に並べ、累積面積が接触面積の 95% に達する区画の値です。表示する「境界まで」は、その区画の累積面積区間の近い端までの面積差です。小さいと、わずかな変化で順位面が替わることがあります。元の区画での集計は、面の細分による変化を調べる追加診断です。P02 の判定には各主面での値を使います。</p>
+      <p>曲線差は同じ姿勢での最大絶対差を細かい側の最大絶対値で割ります。どちらも接触しているときだけ P95 を比べます。親の面圧と局所の面圧は独立に計算しています。FDP の分割を変えた比較で「共通節点」と表示する値は、細かい側で追加した節点だけを取り除いて解き直したものです。運動を入れ替える順序は一通りです。</p>
+      <p>A3 の面内分割を変えた比較では、両方にある節点の運動、細かい側で加わった節点の変形、面圧を平均する区画の広さを順番に替え、全 6 通りでの寄与を平均しています。残りは積分し直したことによる差です。いずれも入れ替え途中の形を固定した診断で、別の平衡解としては扱いません。</p>
+      <p>両端を基準に姿勢をそろえた実寸比の節点形状です。描画用座標は 0.0005 mm 刻みにし、FDP の格子は A3 に最も近い列の前後を元の分割で抜粋しています。前後関係にかかわらず格子を重ねて表示します。計算・判定には描画用の座標を使いません。</p>
+      <p>全体の荷重を再度釣り合わせずに、外から与える運動と腱鞘の応答を切り分けた局所試験です。全体モデルの収束や人体での測定との一致は別途検証が必要です。</p>
+    </details>
+  </div>
+</main>
+<template id="card">
+  <article>
+    <div class="row title"><h3></h3><strong></strong></div>
+    <div class="numbers"></div>
+    <canvas class="space" aria-label="A3 の立体。ドラッグで二つを同時に回転"></canvas>
+    <div class="row meta"><span class="mesh"></span><button class="rank">P95 の面へ</button></div>
+    <canvas class="map" aria-label="A3 の接触面を展開した面圧図"></canvas>
+    <div class="detail"></div>
+    <div class="condition"></div>
+  </article>
+</template>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

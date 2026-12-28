@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中央索の面圧と接触面積 | PIP 局所立体</title>
+<style>/* style */</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="small">右示指　／　PIP関節　<span>中央索と基節骨</span></div>
+<h1>面圧の順位が替わる場所</h1></div>
+<div class="chooser"><label for="series">姿勢と層の配置</label><select id="series"></select></div>
+</header>
+<p class="intro">接触した各面で、法線荷重を接触面積で割ります。その圧力が低い側から面積を足し、全体の95%に達する面の値が <b>P95</b> です。</p>
+<section class="workbench">
+<section class="plot" aria-label="立体での確認">
+<div class="bar">
+<div class="toggle" id="tabs"><button data-tab="3d" aria-pressed="true">立体</button><button data-tab="flat">接触面の展開</button></div>
+<div class="toggle" id="draw"><button data-draw="0" aria-pressed="true">A</button><button data-draw="1">B</button></div>
+</div>
+<canvas tabindex="0" id="scene" aria-label="実寸形状での局所試験。ドラッグして立体を回転。点の選択は下の表でも可能です。"></canvas>
+<div id="label"></div>
+<div id="tools"><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button><button id="reset">視点を戻す</button></div>
+<div class="under">
+<label id="bone"><input type="checkbox" id="boneToggle" checked>CT骨面</label>
+<label><input type="checkbox" id="gridToggle" checked>要素の辺</label>
+<span id="guide"></span></div>
+<div class="legend"><span class="ring"></span> P95 の面 <span class="box"></span> 選択中
+<div class="scale">0 <i></i> <span id="range"></span> MPa</div></div>
+</section>
+<section class="compare">
+<div class="pairTitle"><h2>二つの平衡解</h2><button id="origin">初期の比較へ</button></div>
+<div id="choices"></div>
+<div id="scores" aria-live="polite"></div>
+<div class="delta" id="delta"></div>
+<p class="explain" id="focus"></p>
+</section>
+</section>
+<section class="lower">
+<section class="paper">
+<h2>高圧側の面積と5%の境界</h2>
+<p id="meaning"></p>
+<div id="areaChart" aria-label="高圧側の面積率"></div>
+<div class="notes" id="verdict"></div>
+<div class="notes"><b>P95の面を足す前後の累積面積率</b><div id="position"></div><span id="context"></span></div>
+</section>
+<section class="paper">
+<div class="pairTitle"><h2>同じ面を追う</h2><label><input id="follow" type="checkbox" checked>P95に追従</label></div>
+<div id="pick"><button id="prev" aria-label="一つ上の面">↑</button><select id="selection" aria-label="選択する面"></select><button id="next" aria-label="一つ下の面">↓</button></div>
+<table class="reads" id="readings"></table><p id="triangles"></p>
+</section>
+</section>
+<section class="paper bottom">
+<div class="pairTitle"><h2>面ごとの圧力と累積面積</h2><button id="csv">比較をCSV保存</button></div>
+<p id="tableNote"></p>
+<div class="scroll"><table id="ranking"></table></div>
+</section>
+<details class="paper">
+<summary>検査範囲と数値の読み方</summary>
+<p>この画面は背側立体の中央索から、基節骨に触れる全幅を切り出して解いた局所試験です。切断した両端の運動を親から受け、残りの節点を再平衡しました。形状の違いは拡大していません。1姿勢だけの結果で往復曲線の収束や生体での妥当性は判定できません。</p>
+<p>立体ではCT骨面に重ねて、骨に向く腱下面の格子を透視しています。色は各面の平均圧力、点の位置は基節骨への投影点を法線荷重で重み付けした中心です。点の大きさは視認用で、接触面積は表で確認できます。面番号は親と共通です。展開図は格子の番号が等間隔になるように描いています。</p>
+<p id="terms"></p><p>線維方向を替えた試験は62°だけで行いました。圧力の区切りは各姿勢で親の2解のP95を平均した値です。区切りの前後にある面が入れ替わる場合は、P95の面そのものが替わったかどうかを累積面積率と合わせて確認してください。</p>
+<p>立体の空間座標は mm、荷重は N、圧力は MPa です。力の釣り合い、法線貫入、投影点、積分点の荷重を保存変位から再検査しました。軟組織の物性値は数値試験用です。</p>
+<div id="proof"></div>
+</details>
+</main>
+<script>const groups=/* data */;</script>
+<script>/* script */</script>
+</body>
+</html>

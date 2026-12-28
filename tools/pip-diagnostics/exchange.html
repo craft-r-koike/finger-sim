@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIP関節 ｜ 面圧の差を生んだ要因</title>
+<style>/* style */</style>
+<main>
+<header>
+ <div><p class="kicker">PIP関節　/　掌側の立体モデル　/　面内細分</p>
+ <h1>どこで面圧の差が生じたか</h1></div>
+ <a href="effects.csv" download>寄与のCSVを保存 ↓</a>
+</header>
+<p class="lede">2つの立体解を同じ細かい格子に移し、初期位置・変位・法線剛性・集計区画を交換します。判定には元の解の接触面積で重み付けした95パーセンタイル（P95）を使います。交換後の値は原因を調べるための再積分値です。</p>
+<div class="controls">
+ <label>格子の組み合わせ<select id="pair"></select></label>
+ <label>接触対<select id="joint"></select></label>
+ <div class="scrub">
+ <strong id="pose"></strong>
+ <button id="play">再生</button><button id="peak">最大差へ</button><button id="flip">往復切替</button>
+ <input type="range" id="time" min="0" max="180" value="41" aria-label="屈曲から伸展までの姿勢">
+ </div>
+</div>
+<div class="grid">
+<section>
+ <h2>元の立体解でのP95 <small>MPa</small></h2>
+ <div class="metrics">
+  <div><span class="coarse">細分前</span><strong id="a"></strong></div>
+  <div><span class="fine">細分後</span><strong id="b"></strong></div>
+  <div><span>細分後 − 細分前</span><strong id="delta"></strong></div>
+ </div>
+ <div class="legend"><span class="mixed">下で選んだ組み合わせ</span><span class="mark">一部の交換で貫入上限超過</span></div>
+ <canvas id="plot" role="img" aria-label="圧力の履歴。横軸は屈曲0度から90度を経て伸展0度まで。クリックで姿勢を選択"></canvas>
+ <p id="coverage"></p>
+</section>
+<section>
+ <h2>交換した順序による寄与の幅 <small>MPa</small></h2>
+ <div class="switch" aria-label="平均する交換順序">
+  <button id="all" aria-pressed="true">全順序</button><button id="kept" aria-pressed="false">貫入が上限内の順序</button>
+ </div>
+ <div id="bars"></div>
+ <p id="total"></p>
+ <p id="notice"></p>
+</section>
+</div>
+<section class="matrix">
+ <div class="tablebox">
+  <h2>交換した64条件の面圧 <small>MPa</small></h2>
+  <p>各セルを選ぶと、上の曲線と右の内訳が連動します。貫入は共通範囲の積分点での最大値です。</p>
+  <div class="scroll"><table id="lattice">
+   <thead><tr><th rowspan="2">形状と変位</th><th colspan="2">元の法線剛性</th><th colspan="2">細分後の法線剛性</th><th rowspan="2">貫入<br>µm</th></tr>
+    <tr><th>親区画</th><th>細区画</th><th>親区画</th><th>細区画</th></tr></thead>
+   <tbody></tbody>
+  </table></div>
+ </div>
+ <aside>
+ <h2>選んだ条件</h2>
+ <p>オンにした分だけ細分後の値に替えます。行の4桁は下の最初の4項に対応し、1がオンです。</p>
+ <div id="options"></div>
+ <div class="actions"><button id="base">すべてオフ</button><button id="end">すべてオン</button><button id="invert">選択を反転</button></div>
+ <div id="chosen"></div>
+ <h3>交換するときの最大節点差 <small>µm</small></h3>
+ <table id="bounds"><thead><tr><th>要因</th><th>主面</th><th>相手面</th></tr></thead><tbody></tbody></table>
+ <p>追加節点の差は、共通節点を双一次補間した値からのずれです。</p>
+ </aside>
+</section>
+<section class="notes"><h2>読み方と照合</h2>
+<p>各要因を1回ずつ交換する全720順序を調べました。寄与はその項を替えた前後のP95の差です。順序によって符号が変わる場合、ほかの要因との組み合わせに依存します。1つでも非接触の条件がある姿勢では平均を表示しません。非接触の値をゼロで補っていません。</p>
+<p>「貫入が上限内の順序」は、出発点から終点までの全段階で共通範囲の標本が上限内にある順序だけを選ぶ感度検査です。混合した形状は再平衡しておらず、未標本部分の貫入も保証されません。全順序への影響を確認するため併記します。</p>
+<p>区間8点で再積分し、区画ごとに接触面積と法線荷重を足してから圧力を求めました。両端の解と5種類の再集計を別計算と照合し、6項と積分・再分割・対象域の差の和を検算しました。表示値は丸めています。</p>
+<details><summary>入力と検算記録</summary><pre id="source"></pre><a href="inputs.json">入力のハッシュを表示</a></details>
+</section>
+</main>
+<script type="application/json" id="payload">/* data */</script>
+<script>/* script */</script>
+</html>

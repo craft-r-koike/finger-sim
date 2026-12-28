@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央索の付着縁を追う · PIP</title><style>/* style */</style>
+<body>
+<main>
+<header><div><small>PIP　／　中央索と中節骨　　・　局所立体</small><h1>付着縁の最大応力を追う</h1></div><div class="compare-actions"><span class="badge">原因診断用</span><button id="compareMaterials" hidden>4 材料を比較　↓</button></div></header>
+<p class="intro">支持層で最も大きなせん断応力と、自由側だけを探索した90°で最大だった要素の同じ材料点の応力を比べます。格子の境界では、要素ごとの値をそのまま残しています。</p>
+<nav><label>材料と計算経路<select id="case"></select></label><div class="controls"><button id="prev" aria-label="ひとつ前の姿勢">←</button><label class="span"><span id="step"></span><input type="range" id="scrub" min="0" step="1" aria-label="姿勢"></label><button id="next" aria-label="ひとつ後の姿勢">→</button></div><button id="peak">最大の姿勢へ</button></nav>
+<p id="range" role="status"></p>
+<section class="summary">
+<div class="hot"><label>全域の最大</label><b id="max"></b><small id="maxlabel"></small></div>
+<div class="cold"><label>基準点を追跡</label><b id="fixed"></b><small id="fixedlabel"></small></div>
+<div><label>同じ姿勢での差</label><b id="diff"></b><small id="which"></small></div>
+<div><label>最小体積比の下限</label><b id="volume"></b><small id="mean"></small></div>
+</section>
+<div class="panes">
+<section>
+<h2>せん断応力の推移 <span>MPa</span></h2>
+<div class="legend"><i class="a"></i>各姿勢の最大<i class="b"></i>90°の基準点</div>
+<canvas id="graph" aria-label="姿勢ごとの応力。指示位置で姿勢を選択"></canvas>
+<div class="note" id="trend"></div>
+<div id="sweep" hidden><strong id="sweepSummary"></strong><div id="sweepHere" aria-live="polite"></div>
+<div class="sweep-actions"><button id="sweepJump"></button><button id="sweepOther"></button></div>
+<details id="sweepDetails"><summary>選択区間の重なりを面ごとに確認</summary><div id="sweepBounds"></div></details></div>
+</section>
+<section>
+<h2>支持層の変形 <span id="unit"></span></h2>
+<div class="viewbar">
+<div id="camera"><button data-view="iso">斜め</button><button data-view="front">自由壁</button><button data-view="top">付着面</button></div><label><input type="checkbox" id="rest"> 初期形状</label>
+</div>
+<canvas id="solid" aria-label="支持層の自由壁と接着面。ドラッグまたは矢印で回転" tabindex="0"></canvas>
+<div class="note" id="position"></div>
+</section>
+</div>
+<section id="contrast" class="focus" hidden tabindex="-1">
+<div class="bar"><h2>付着層の材料を変えたときの差</h2><button id="exchangeCsv">全姿勢を保存（CSV）</button></div>
+<p class="note">中央索に近づくにつれて物性が変わる領域を、基質と引張線維のどちらに入れるかを比較します。格子と骨の動き、境界変位、接触の探索範囲は共通です。下の条件を選ぶと、上の立体も同じ姿勢に切り替わります。</p>
+<p id="extraTime" class="note" hidden>この追加姿勢は4条件の共通の保存時刻には含まれません。<button id="commonTime">直前の共通時刻へ</button></p>
+<div id="commonValues">
+<div class="bar"><strong id="comparisonTime"></strong><span class="note">支持層の最大せん断応力　MPa</span></div>
+<div id="materials"></div>
+<details id="extent" hidden>
+<summary>強く圧縮された支持層の体積</summary>
+<p class="note">体積比 J は変形後の体積を初期体積で割った値です。指定した値より小さい領域を、変形前と変形後のどちらの体積でも比較できます。観察用の値は合否の判定には使いません。</p>
+<div class="sweep-actions">
+<label>抽出する領域 <select id="limit"><option value="0">J &lt; 0.05</option><option value="1" selected>J &lt; 0.10</option><option value="2">J &lt; 0.20</option></select></label>
+<label>配置 <select id="configuration"><option value="initial">変形前</option><option value="deformed">変形後</option></select></label>
+<button id="largestVolume">圧縮域の体積上界が最大の姿勢へ</button>
+<button id="extentCsv">圧縮域を保存（CSV）</button>
+</div>
+<div id="volumeRows"></div>
+<p class="note" id="volumeNote"></p>
+<p class="note">体積の範囲は各要素の内部を細分して求めた下界と上界です。積分点だけの集計では、点の間で起きた圧縮を取りこぼすことがあります。体積上界の比較には、4 条件で共通する保存姿勢だけを使います。</p>
+</details>
+<div class="bar"><label>変更前と変更後の比較<select id="changePair"></select></label><strong id="sumChange"></strong></div>
+<div id="effectRows"></div>
+<p class="note" id="effectNote"></p>
+<details><summary>4条件の交互作用と数値の幅</summary>
+<p class="note" id="jointEffect"></p>
+<p class="note">材料の二つの成分、変形、評価位置を一つずつ変更します。4 項を入れ替える 24 通りの順序で、変更ごとの最大せん断応力の差を平均しました。棒の右側には平均、下段には順序による最小値と最大値を示します。符号付きの合計は変更後から変更前を引いた値です。最大点が稜や隅の場合は所属要素の側まで区別します。</p>
+</details>
+</div>
+</section>
+<section class="focus">
+<div class="bar"><h2>同じ材料点を共有する要素</h2><div id="side"><button data-side="maximum">現在の最大点</button><button data-side="fixed">90°の基準点</button></div></div>
+<p id="where"></p>
+<div id="limits" class="table"></div>
+</section>
+<section class="focus">
+<div class="bar"><h2>共有面に働く力の差</h2><label>積分 <select id="rule"></select></label></div>
+<p>同じ向きの法線で評価した両側の面力ベクトルの差を示します。平均と二乗平均平方根は現在の面積で重み付けしました。合力差は面全体で積分したベクトルの大きさです。</p>
+<div id="faces" class="table"></div>
+<p class="note">せん断応力は材料の長手軸、面力は共有面の法線を使うため、同じ点でも値が異なります。積分の変更はこの表にだけ反映されます。</p>
+</section>
+<details><summary>計算条件と数値の読み方</summary>
+<p>基準点は、自由側だけを探索した90°の解で材料と分割ごとに決めます。接着側も調べる場合や無負荷から解く場合も同じ材料点・同じ要素側を追うため、90°で最大点と一致しないことがあります。</p>
+<p id="meta"></p><p id="check"></p>
+<p>屈曲側を90°から逆にたどる系列と、90°から伸展側へ進む系列があります。これらは折り返しからの局所再計算です。無負荷から全区間を通した系列のみ往復の仕事収支を検査します。途中の区間から履歴依存性は判定できません。</p>
+<p>最大の位置は支持層の全要素を検査して下限値を与えた点です。要素が違えば同じ節点でも変形勾配が異なり得ます。全域の最大値の上下限の開きは0.0001 MPa以内です。履歴の線は保存点を結んだもので、点間の解や実測値を表しません。</p>
+<p>形状図には自由壁と中央索が接着する面を同じ縮尺で表示します。内部の点は面越しにも見えるようにしています。初期形状を選ぶと、現在の応力に対応する材料位置を変形前の配置で示します。</p>
+<p id="source"></p></details>
+<footer>支持層の材料分布は仮定値です。局所値の格子収束や生体での強度を示すものではありません。</footer>
+</main><script>const series=/* data */;
+/* script */</script></body></html>

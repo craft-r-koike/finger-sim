@@ -1,0 +1,215 @@
+--- a/FECore/FEElement.h
++++ b/FECore/FEElement.h
+@@ -75,7 +75,7 @@
+ {
+ public:
+ 	enum {MAX_NODES     = 27};	// max nr of nodes
+-	enum {MAX_INTPOINTS = 27};	// max nr of integration points
++	enum {MAX_INTPOINTS = 256};	// max nr of integration points
+ 
+ 	// Status flags. 
+ 	enum Status {
+--- a/FECore/fecore_enum.h
++++ b/FECore/fecore_enum.h
+@@ -178,6 +178,10 @@
+ 	FE_BEAM2G1,
+ 	FE_BEAM2G2,
+ 	FE_BEAM3G2,
++
++    // Composite face integration for sliding-elastic. Keep existing IDs.
++    FE_QUAD4C64,
++    FE_QUAD4C256,
+ 
+ 	// unspecified
+ 	FE_ELEM_INVALID_TYPE = 0xFFFF
+--- a/FECore/FEElementLibrary.cpp
++++ b/FECore/FEElementLibrary.cpp
+@@ -31,6 +31,50 @@
+ #include "FEElement.h"
+ #include "FESolidElementShape.h"
+ #include "FESurfaceElementShape.h"
++
++// Composite 2x2 Gauss integration of a single bilinear contact facet.
++// Subcells refine integration only. Nodes, DOFs and face totals are unchanged.
++class FSQuad4Composite : public FEQuad4_
++{
++public:
++    FSQuad4Composite(int divisions, FE_Element_Type type)
++        : FEQuad4_(4 * divisions * divisions, type)
++    {
++        assert(m_nint <= FEElement::MAX_INTPOINTS);
++        const double half = 1.0 / divisions;
++        const double offset = half / std::sqrt(3.0);
++        int n = 0;
++        for (int j = 0; j < divisions; ++j)
++            for (int i = 0; i < divisions; ++i)
++                for (int v : {-1, 1})
++                    for (int u : {-1, 1}) {
++                        gr[n] = -1.0 + (2*i+1)*half + u*offset;
++                        gs[n] = -1.0 + (2*j+1)*half + v*offset;
++                        gw[n] = half * half;
++                        ++n;
++                    }
++        init();
++        // Equal weights. Least-squares projection, as in FEQuad4G16.
++        matrix A = m_H.transpose() * m_H;
++        m_Ai.resize(NELN, NELN);
++        m_Ai = A.inverse();
++    }
++
++    void project_to_nodes(double* ai, double* ao) const override
++    {
++        double b[NELN] = {};
++        for (int i = 0; i < NELN; ++i)
++            for (int j = 0; j < m_nint; ++j)
++                b[i] += m_H[j][i] * ai[j];
++        for (int i = 0; i < NELN; ++i) {
++            ao[i] = 0.0;
++            for (int j = 0; j < NELN; ++j)
++                ao[i] += m_Ai[i][j] * b[j];
++        }
++    }
++private:
++    matrix m_Ai;
++};
+ 
+ FEElementLibrary* FEElementLibrary::m_pThis = 0;
+ 
+@@ -145,6 +189,10 @@
+ 		n = m_pThis->RegisterTraits(new FEBeam2G1   ); assert(n==FE_BEAM2G1);
+ 		n = m_pThis->RegisterTraits(new FEBeam2G2   ); assert(n==FE_BEAM2G2);
+ 		n = m_pThis->RegisterTraits(new FEBeam3G2   ); assert(n==FE_BEAM3G2);
++        n = m_pThis->RegisterTraits(new FSQuad4Composite(4, FE_QUAD4C64));
++        assert(n == FE_QUAD4C64);
++        n = m_pThis->RegisterTraits(new FSQuad4Composite(8, FE_QUAD4C256));
++        assert(n == FE_QUAD4C256);
+ 	}
+ 	return m_pThis;
+ }
+--- a/FEBioMech/FESlidingElasticInterface.h
++++ b/FEBioMech/FESlidingElasticInterface.h
+@@ -187,6 +187,8 @@
+ 
+     bool			m_btension;		//!< allow tension across interface
+     
++    bool            m_fs_tensor_penalty = false; //!< use physical normal compliance
++    int             m_fs_quad_points = 4; //!< points per primary quad4
+     double          m_fs_vreg = 0.0;  //!< smoothing speed (length/time), 0 selects legacy friction
+     double          m_mu;           //!< friction coefficient
+     
+--- a/FEBioMech/FESlidingElasticInterface.cpp
++++ b/FEBioMech/FESlidingElasticInterface.cpp
+@@ -54,6 +54,8 @@
+ 	ADD_PARAMETER(m_naugmin  , "minaug"             );
+ 	ADD_PARAMETER(m_naugmax  , "maxaug"             );
+ 	ADD_PARAMETER(m_breloc   , "node_reloc"         );
++    ADD_PARAMETER(m_fs_tensor_penalty, "fs_tensor_penalty");
++    ADD_PARAMETER(m_fs_quad_points, "fs_quad_points");
+ 	ADD_PARAMETER(m_fs_vreg, FE_RANGE_GREATER_OR_EQUAL(0.0), "fs_vreg")->setUnits(UNIT_VELOCITY);
+     ADD_PARAMETER(m_mu       , "fric_coeff"         );
+ 	ADD_PARAMETER(m_bsmaug   , "smooth_aug"         );
+@@ -354,6 +356,34 @@
+     // when the friction coefficient is non-zero include higher-order terms in stiffness matrix
+     if (m_mu != 0) m_knmult = 1;
+     
++    // Change only the quadrature of the integrating surface. Preserve the
++    // connectivity and recreate contact state before material point init.
++    if (m_fs_quad_points != 4) {
++        FE_Element_Type rule;
++        switch (m_fs_quad_points) {
++        case 16: rule = FE_QUAD4G16; break;
++        case 64: rule = FE_QUAD4C64; break;
++        case 256: rule = FE_QUAD4C256; break;
++        default:
++            feLogError("fs_quad_points must be 4, 16, 64 or 256.");
++            return false;
++        }
++        for (int pass = 0; pass < (m_btwo_pass ? 2 : 1); ++pass) {
++            auto& surface = pass ? m_ms : m_ss;
++            int count = 0;
++            for (int i = 0; i < surface.Elements(); ++i) {
++                auto& el = surface.Element(i);
++                if (el.Nodes() != 4) continue;
++                el.ClearData();
++                el.SetType(rule);
++                if (el.GaussPoints() != m_fs_quad_points) return false;
++                ++count;
++            }
++            if (count) surface.CreateMaterialPointData();
++            feLog("fs_quad_points = %d, quad4 faces = %d\n", m_fs_quad_points, count);
++        }
++    }
++
+     // XML names the parent shell with the original node order on BOTH faces.
+     // Reverse the chart once, before surface-local connectivity is initialized.
+     if (m_bshellbs) { m_ss.SetShellBottom(true); m_ss.Invert(); m_bshellbs = false; }
+@@ -489,7 +519,7 @@
+         FESurfaceElement& el = s.Element(i);
+         
+         // calculate a penalty
+-        double eps = AutoPenalty(el, s);
++        double eps = AutoPenalty(el, s, m_fs_tensor_penalty);
+         
+         // assign to integation points of surface element
+         int nint = el.GaussPoints();
+@@ -991,7 +1021,7 @@
+     
+     vector<int> sLM, mLM, LM, en;
+     vector<double> fe;
+-    double detJ[MN], w[MN], Hm[MN];
++    double detJ[FEElement::MAX_INTPOINTS], w[FEElement::MAX_INTPOINTS], Hm[MN];
+     double N[MN*6];
+     
+     m_ss.nodalContact.assign(m_ss.Nodes(), vec3d(0,0,0));
+@@ -1166,7 +1196,7 @@
+     
+     const int MN = FEElement::MAX_NODES;
+     
+-    double detJ[MN], w[MN], Hm[MN];
++    double detJ[FEElement::MAX_INTPOINTS], w[FEElement::MAX_INTPOINTS], Hm[MN];
+     double N[MN*6];
+     vector<int> sLM, mLM, LM, en;
+     FEElementMatrix ke;
+--- a/FEBioMech/FEContactInterface.h
++++ b/FEBioMech/FEContactInterface.h
+@@ -71,7 +71,7 @@
+ 	FEContactInterface() : FESurfacePairConstraint(0){}
+ 
+ 	//! auto-penalty calculation
+-	double AutoPenalty(FESurfaceElement& el, FESurface& s);
++	double AutoPenalty(FESurfaceElement& el, FESurface& s, bool tensorPenalty = false);
+ 
+ 	// serialize the element pointers
+ 	void SerializeElementPointers(FEContactSurface& ss, FEContactSurface& ms, DumpStream& ar);
+--- a/FEBioMech/FEContactInterface.cpp
++++ b/FEBioMech/FEContactInterface.cpp
+@@ -61,7 +61,7 @@
+ //! This function calculates a contact penalty parameter based on the 
+ //! material and geometrical properties of the primary and secondary surfaces
+ //!
+-double FEContactInterface::AutoPenalty(FESurfaceElement& el, FESurface &s)
++double FEContactInterface::AutoPenalty(FESurfaceElement& el, FESurface &s, bool tensorPenalty)
+ {
+ 	// get the mesh
+ 	FEMesh& m = GetFEModel()->GetMesh();
+@@ -115,7 +115,19 @@
+         
+         // evaluate normal component of the compliance matrix
+         // (equivalent to inverse of Young's modulus along n)
+-        eps = 1./(n*(vdotTdotv(n, C, n)*n));
++        if (tensorPenalty) {
++            // tens4ds::inverse inverts the 6x6 stiffness as a matrix. Its
++            // inverse maps physical stress to engineering shear strain.
++            // Contract with the six components of n (x) n exactly once.
++            const double a[6] = {n.x*n.x, n.y*n.y, n.z*n.z,
++                                 n.x*n.y, n.y*n.z, n.x*n.z};
++            double compliance = 0;
++            for (int i=0; i<6; ++i)
++                for (int j=0; j<6; ++j)
++                    compliance += a[i] * C(i,j) * a[j];
++            eps = 1.0 / compliance;
++        }
++        else eps = 1./(n*(vdotTdotv(n, C, n)*n));
+     }
+     else {
+         FERigidMaterial* prm = GetFEModel()->GetMaterial(pe->GetMatID())->ExtractProperty<FERigidMaterial>();

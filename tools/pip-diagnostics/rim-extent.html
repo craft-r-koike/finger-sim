@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央索の圧縮域 ｜ PIP 力学検証</title><style>/* style */</style>
+</head><body>
+<main><header><div><div class="eyebrow">PIP　/　中央索　/　骨付着部</div>
+<h1>支持層のどこが縮むか</h1></div><span>局所立体の原因検証</span></header>
+<p class="lead">体積比 J は現在の体積を初期体積で割った値です。たとえば J &lt; 0.1 を選ぶと、初期の 10% 未満に縮んだ部分を追えます。せん断応力が最大の点と J が最小の点は異なる場合があります。</p>
+<section class="panel controls" aria-label="計算条件">
+<label>姿勢・材料移行・厚さの分割位置<select id="series"></select></label>
+<label>隣接 2 層の細分<select id="factor"></select></label>
+<label>圧縮域を測る条件<select id="limit"></select></label>
+</section><p class="hint" id="method"></p>
+<section class="metrics" aria-live="polite" id="summary"></section>
+<section class="panel workspace">
+<div class="head"><h2>付着縁と要素内の断面</h2><div class="toolbar" id="locate">
+<button id="lowest">最小 J</button><button id="peak">最大応力</button><button id="largest">圧縮域の体積が最大</button>
+</div></div>
+<div class="control-line"><label>調べる要素<select id="which"></select></label>
+<div class="status" id="status"></div></div>
+<div class="split"><div>
+<div class="bar"><div class="toolbar"><button data-shape="X">初期</button><button data-shape="x">変形後</button></div>
+<div class="toolbar"><button data-view="rim">付着縁</button><button data-view="cell">選択要素</button><button data-view="near">局所</button></div><button id="reset">視点を戻す</button></div>
+<canvas tabindex="0" id="scene" aria-label="立体をドラッグまたは矢印キーで回転。色付き要素を選択できます"></canvas>
+<div id="heat" class="key"><div><i class="swatch red"></i>条件を満たす</div><div><i class="swatch blue"></i>条件外</div></div><div class="key" id="sceneKey"><div><i class="square"></i>選択要素</div><div><i class="circle"></i>最小 J</div><div><i class="diamond"></i>最大せん断応力</div></div>
+<div class="scale" id="scale"><span>0.001% 以下</span><i></i><span>100%</span></div>
+<p class="hint" id="explain"></p>
+</div><div>
+<div class="bar"><label class="axis">断面の法線<select id="axis"><option>長手</option><option>幅</option><option>厚さ</option></select></label>
+<div class="toolbar"><button id="local">要素の最小 J</button><button id="cursor">追跡点</button></div></div>
+<canvas tabindex="0" id="section" aria-label="選択した要素の体積比。クリックまたは矢印キーで値を照会できます"></canvas>
+<div class="slider"><label for="offset">断面位置</label><input type="range" min="0" max="10000" value="0" id="offset"><output id="number" for="offset"></output></div>
+<div class="key"><div><i class="swatch red"></i>条件を満たす</div><div><i class="swatch blue"></i>条件外</div><div><i class="cross">＋</i>照会位置</div></div>
+<p class="hint" id="sectionInfo" aria-live="polite"></p>
+</div></div>
+<p id="detail" class="detail"></p></section>
+<div class="split lower"><section class="panel">
+<h2>格子を替えた時の圧縮域</h2>
+<div class="toolbar"><button data-vol="initial">初期体積</button><button data-vol="deformed">現在体積</button></div>
+<div class="scroll"><table id="volumes"></table></div>
+<p class="hint">下界と上界は要素内部を再分割して求めています。「点の和」は平衡計算の積分点で条件を満たす分だけを足した参考値です。試料全体の体積と誤差幅は各行の細分を選んで確認できます。</p>
+<div id="resolution" class="note"></div></section>
+<section class="panel">
+<h2>最大点を別の格子で追う</h2>
+<div class="toolbar"><button data-metric="shear_MPa">せん断応力</button><button data-metric="J">体積比 J</button><button data-metric="min_stretch">最小主伸長比</button></div>
+<div class="scroll"><table id="tracking"></table></div>
+<p class="hint">行は各格子の最大せん断応力の位置、列はその点を調べる格子。数値を選ぶと同じ材料点の断面を表示します。共有面上では要素を観察する側も合わせました。</p>
+<div id="contributions" class="note"></div>
+</section></div>
+<footer><h2>読み方と検査範囲</h2>
+<p>J の条件は変形の分布を調べるための目印です。材料の破損や M2 の合否を示しません。初期体積はその物質部分が変形前に占めた量、現在体積は変形後の量です。数値は計算上の上下界で、組織の実測値ではありません。</p>
+<p>同一の骨と切断面の運動を与えた準静的な局所立体です。平衡・接触を再検査し、体積・位置・応力成分を照合した試行のみを表示しています。力学量の最大は要素全体で評価し、画面の色や断面上の標本値から決めていません。</p>
+<div class="toolbar"><button id="download">この系列の体積を CSV で保存</button><button id="points">追跡点の数値を CSV で保存</button></div>
+<p class="hint" id="source"></p>
+</footer></main>
+<script>const seriesData=/* data */;</script><script>/* script */</script></body></html>

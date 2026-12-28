@@ -1,0 +1,79 @@
+--- a/FEBioMech/FENeoHookean.h
++++ b/FEBioMech/FENeoHookean.h
+@@ -42,4 +42,5 @@
+ public:
+ 	FEParamDouble		m_E;	//!< Young's modulus
++	double m_fsCompression = 0.0;  //!< Exponent of the optional volumetric law for J < 1
+ 	FEParamDouble		m_v;	//!< Poisson's ratio
+ 
+--- a/FEBioMech/FENeoHookean.cpp
++++ b/FEBioMech/FENeoHookean.cpp
+@@ -35,6 +35,22 @@
+ 	ADD_PARAMETER(m_E, FE_RANGE_GREATER(0.0), "E")->setUnits(UNIT_PRESSURE)->setLongName("Young's modulus");
+ 	ADD_PARAMETER(m_v, FE_RANGE_RIGHT_OPEN(-1, 0.5), "v")->setLongName("Poisson's ratio");
++	ADD_PARAMETER(m_fsCompression, FE_RANGE_CLOSED(0.0, 8.0), "fs_compression");
+ END_FECORE_CLASS();
+ 
++// Extra volumetric energy in units of lambda and its derivatives w.r.t. ln J.
++// Use the original expressions without modification when the option is off.
++namespace {
++	struct FSCompression {
++		double w, first, second;
++		FSCompression(double a, double x) {
++			const double t = -a*x;
++			const double e = expm1(t);
++			w = (t < 1e-4 ? t*t*(0.5 + t*(1.0/6.0 + t*(1.0/24.0 + t/120.0))) : e - t) / (a*a);
++			first = -e/a;
++			second = e + 1;
++		}
++	};
++}
++
+ //-----------------------------------------------------------------------------
+ FENeoHookean::FENeoHookean(FEModel* pfem) : FEElasticMaterial(pfem) {}
+@@ -63,4 +79,8 @@
+ 	mat3dd I(1);
+ 
++	if (m_fsCompression > 0 && detF < 1) {
++		const FSCompression f(m_fsCompression, lndetF);
++		return (b - I)*(mu*detFi) + I*(lam*f.first*detFi);
++	}
+ 	// calculate stress
+ 	mat3ds s = (b - I)*(mu*detFi) + I*(lam*lndetF*detFi);
+@@ -87,4 +107,9 @@
+ 	double lam1 = lam / detF;
+ 	double mu1  = (mu - lam*log(detF)) / detF;
++	if (m_fsCompression > 0 && detF < 1) {
++		const FSCompression f(m_fsCompression, log(detF));
++		lam1 *= f.second;
++		mu1 = (mu - lam*f.first) / detF;
++	}
+ 	
+     mat3dd I(1);
+@@ -113,4 +138,8 @@
+ 	double mu  = 0.5*E/(1+v);
+ 	
++	if (m_fsCompression > 0 && J < 1) {
++		const FSCompression f(m_fsCompression, lnJ);
++		return mu*((I1-3)/2.0 - lnJ) + lam*f.w;
++	}
+ 	double sed = mu*((I1-3)/2.0 - lnJ)+lam*lnJ*lnJ/2.0;
+ 	
+@@ -140,4 +169,8 @@
+     
+     // calculate stress
++    if (m_fsCompression > 0 && detF < 1) {
++        const FSCompression f(m_fsCompression, lndetF);
++        return (I - Ci)*mu + Ci*(lam*f.first);
++    }
+     mat3ds S = (I - Ci)*mu + Ci*(lam*lndetF);
+     
+@@ -161,4 +194,8 @@
+     double mu  = 0.5*E/(1+v);
+     
++    if (m_fsCompression > 0 && J < 1) {
++        const FSCompression f(m_fsCompression, log(J));
++        return dyad1s(Ci)*(lam*f.second) + dyad4s(Ci)*(2*(mu-lam*f.first));
++    }
+     tens4dmm c = dyad1s(Ci)*lam + dyad4s(Ci)*(2*(mu-lam*log(J)));
+     

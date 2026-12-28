@@ -52,22 +52,39 @@ def prepare(root: Path, cases: list[Case]):
     for case in cases:
         deck = make_deck(case)
         job = root / case.key
+        record = None
+        if case.test == "P01":
+            from .pip.registration import registration
+            from .pip.surfaces import validate_assembly
+
+            record = registration(deck, validate_assembly(deck))
         (job / "input").mkdir(parents=True)
         source = job / "input/model.feb"
         source.write_bytes(deck.xml())
+        extra = {}
+        if record is not None:
+            path = job / "input/registration.json"
+            save(path, record)
+            extra["registration_sha256"] = worker.digest(path)
         save(
             job / "case.json",
             {
                 "format": 1,
-                "case": asdict(case),
+                "case": case.input_parameters() if case.test == "P01" else asdict(case),
                 "units": ["N", "mm", "s", "t"],
                 "input_sha256": worker.digest(source),
                 "nodes": deck.n,
                 "elements": deck.ne,
+                **extra,
             },
         )
         index.append(case.key)
     save(root / "batch.json", {"format": 1, "jobs": index})
+
+
+def verify_registration(job, meta):
+    if "registration_sha256" in meta and worker.digest(job / "input/registration.json") != meta["registration_sha256"]:
+        raise ValueError("P01 の付着・支持位置ファイルのハッシュ不一致")
 
 
 def batches(root):
@@ -87,18 +104,32 @@ def batches(root):
                 # 保存済みの旧形式は同じ XML を再生成して厳しい検査を適用する。
                 options.setdefault("contact_fields", 1)
                 options.setdefault("max_augmentations", 25)
-            case = Case(**options)
+            if options.get("test") == "P01":
+                from .pip.model import PipCase
+
+                if options.get("level") and options.get("variant") != "flexors":
+                    options.setdefault("central_grid", "cosine")
+                case = PipCase(**options)
+            else:
+                case = Case(**options)
         except (TypeError, KeyError) as exc:
             raise ValueError("invalid case data") from exc
         if name != case.key or meta["format"] != 1:
             raise ValueError("invalid case")
+        verify_registration(job, meta)
         yield job, case, meta
 
 
 def execute(root: Path, solver: str | None, threads: int, timeout: float | None):
     pending = list(batches(root))
     if timeout is None:
-        timeout = 3600 if any(c.test == "F09" for _, c, _ in pending) else 180
+        timeout = (
+            14400
+            if any(c.test == "P01" for _, c, _ in pending)
+            else 3600
+            if any(c.test == "F09" for _, c, _ in pending)
+            else 180
+        )
     if not 1 <= threads <= 64 or not 0 < timeout <= 86400:
         raise ValueError("invalid threads or timeout")
     if solver is None:
@@ -242,7 +273,7 @@ def export(job, deck, fields, signals, checks, hdf5):
 
     results = job / "results"
     results.mkdir(exist_ok=True)
-    t = deck.case.times
+    t = deck.times if deck.case.test == "P01" else deck.case.times
     first = "time_s" if deck.case.dynamic else "load_parameter"
     with (results / "series.csv").open("w", newline="", encoding="utf-8") as fp:
         writer = csv.writer(fp)
@@ -264,8 +295,17 @@ def export(job, deck, fields, signals, checks, hdf5):
             components="xx yy zz xy yz xz",
         )
         h.create_dataset(first, data=t)
+        if deck.case.test == "P01":
+            h.create_dataset("mandatory_state", data=deck.base_indices)
+            h.create_dataset("angle_deg", data=deck.angles)
+            h.create_dataset("reference_nodes_mm", data=np.concatenate([p[0] for p in deck.pieces.values()]))
         for name, (xyz, ids, faces) in deck.pieces.items():
             g = h.create_group("mesh/" + name)
+            if deck.case.test == "P01" and name in deck.deformable:
+                sheet = deck.deformable[name]
+                xyz = sheet.reference[-len(ids) :].reshape(-1, 3)
+                g.create_dataset("reference_layers_mm", data=sheet.reference)
+                g.attrs["fiber_axis"] = ("none", "width", "length")[sheet.axis]
             g.create_dataset("xyz_mm", data=xyz)
             g.create_dataset("node_id", data=ids)
             g.create_dataset("plane_faces", data=faces)
@@ -275,7 +315,7 @@ def export(job, deck, fields, signals, checks, hdf5):
             g.attrs["domain_id"] = part_id
             g.attrs["type"] = block.get("type")
             g.create_dataset("element_id", data=[int(item.get("id")) for item in block])
-            if block.get("type") == "q4eas":
+            if block.get("type") in ("q4eas", "quad4"):
                 g.attrs["reference_thickness_mm"] = float(deck.domains[part_id - 1].findtext("shell_thickness"))
             g.create_dataset("connectivity", data=np.array(nodes))
         for i, surf in enumerate(deck.mesh.findall("Surface"), 1):
@@ -290,6 +330,36 @@ def export(job, deck, fields, signals, checks, hdf5):
             ds.attrs["vreg_mm_s"] = float(contact.findtext("fs_vreg", "0"))
         for (name, idx), a in fields.items():
             h.create_dataset(f"fields/{name}/{idx}", data=a, chunks=(1, *a.shape[1:]), compression="lzf")
+        if deck.case.test == "P01":
+            from .contact_metrics import axial_fields
+            from .pip.mechanics import history as pip_history
+            from .pip.mechanics import surface_strain
+            from .pip.metrics import through_forces
+            from .solid import Solid
+
+            h.attrs["strain"] = "derived material line strain = length / initial length - 1"
+            for i, (name, grid) in enumerate(pip_history(deck, fields).items(), 1):
+                transverse = deck.sheets[name].axis == 1
+                stress, strain = axial_fields(Solid(grid, None), "sheath" if transverse else name, fields["stress", i])
+                g = h.create_group("derived/" + name)
+                g.attrs["material_direction"] = "width" if transverse else "length"
+                g.attrs["axes"] = "time,layer,row,column"
+                g.create_dataset("axial_cauchy_MPa", data=stress, compression="lzf")
+                g.create_dataset("material_line_strain", data=strain, compression="lzf")
+                if name == "a3":
+                    surface = g.create_dataset(
+                        "circumferential_strain", data=surface_strain(grid[:, [0, -1]]), compression="lzf"
+                    )
+                    surface.attrs["axes"] = "time,face,row,column"
+                    surface.attrs["face_order"] = "outside,inside"
+                if name == "fdp":
+                    push = g.create_dataset(
+                        "inward_contact_N", data=through_forces(deck.sheets[name], fields, grid), compression="lzf"
+                    )
+                    push.attrs["axes"] = "time,face,row,column"
+                    push.attrs["face_order"] = "FDS,A3"
+            for key, values in signals.items():
+                h.create_dataset("series/" + key, data=values)
         if deck.case.test == "F09":
             from .contact_metrics import axial_fields, body_history
 
@@ -310,6 +380,7 @@ class Trial:
     fields: dict | None = None
     series: dict | None = None
     checks: dict | None = None
+    normal_bounds: list | None = None
 
 
 def read_trial(job, c, meta) -> Trial:
@@ -329,6 +400,12 @@ def read_trial(job, c, meta) -> Trial:
     if worker.digest(job / "input/model.feb") != meta["input_sha256"]:
         raise ValueError("入力のハッシュ不一致")
     deck = make_deck(c)
+    if c.test == "P01" and (
+        meta.get("units") != ["N", "mm", "s", "t"] or meta["elements"] != deck.ne or meta.get("nodes") != deck.n
+    ):
+        raise ValueError("P01 の単位またはメッシュ数が一致しません")
+    if c.test == "P01":
+        row["nodes"] = deck.n
     if (job / "input/model.feb").read_bytes() != deck.xml():
         raise ValueError("入力と検査器のモデル版が一致しません")
     info = json.loads((job / "worker.json").read_text(encoding="utf-8"))
@@ -343,35 +420,99 @@ def read_trial(job, c, meta) -> Trial:
         libraries=info.get("libraries"),
         system=info["system"],
     )
+    for key in (
+        "visibility_patch_sha256",
+        "visibility_header_sha256",
+        "contact16_patch_sha256",
+        "quadrature_patch_sha256",
+        "lattice_patch_sha256",
+        "section_patch_sha256",
+        "section_header_sha256",
+        "paired_patch_sha256",
+        "variation_patch_sha256",
+        "variation_header_sha256",
+        "compression_patch_sha256",
+        "distortion_patch_sha256",
+        "precision_patch_sha256",
+        "trace_patch_sha256",
+    ):
+        if key in info:
+            row[key] = info[key]
     if (job / "launch.json").is_file():
         row["elapsed_s"] = json.loads((job / "launch.json").read_text("utf8"))["elapsed_s"]
     for name in ("console.txt", "solve.log", "solve.xplt"):
         if name in info["files"] and worker.digest(raw / name) != info["files"][name]:
             raise ValueError(f"{name} のハッシュ不一致")
     log = (raw / "solve.log").read_text(encoding="utf-8", errors="replace")
+    if c.test == "P01":
+        # 最終の失敗を再試行として数えない。未完了条件にも実測の計算規模を残す。
+        row.update(
+            retries=log.count("Retrying time step."),
+            peak_equations=max(map(int, re.findall(r"Nr of equations\s*\.+\s*:\s*(\d+)", log)), default=None),
+            raw_bytes=sum(
+                (raw / name).stat().st_size
+                for name in ("console.txt", "solve.log", "solve.xplt")
+                if name in info["files"]
+            ),
+            worker_s=info.get("worker_s"),
+            registration_sha256=meta.get("registration_sha256"),
+            xplt_sha256=info["files"].get("solve.xplt"),
+        )
     if info["returncode"] or info["linear_solver"] != "pardiso":
         row["reason"] = (
             "timeout" if info.get("timeout") else f"solver={info['linear_solver']}, exit={info['returncode']}"
         )
-        failure = re.search(r"failed to converge at time : (\S+)", log)
-        if failure:
-            row["failed_at"] = float(failure[1])
+        failures = re.findall(r"failed to converge at time : (\S+)", log)
+        if failures:
+            row["failed_at"] = float(failures[-1])
+        if c.test == "P01":
+            import numpy as np
+
+            converged = re.findall(r"^-+\s+converged at time\s*:\s*(\S+)", log, flags=re.MULTILINE)
+            row["steps"] = len(converged)
+            if converged:
+                row["last_time"] = float(converged[-1])
+                row["last_angle_deg"] = float(np.interp(row["last_time"], c.times, c.angles))
+                row["last_phase"] = (
+                    "preload"
+                    if row["last_time"] <= c.times[c.preload]
+                    else "flexion"
+                    if row["last_time"] <= c.times[c.angles.argmax()]
+                    else "extension"
+                )
+                if "solve.xplt" in info["files"]:
+                    from .pip.metrics import interrupted
+
+                    try:
+                        row["last_geometry"] = interrupted(deck, raw / "solve.xplt", list(map(float, converged)))
+                    except (OSError, ValueError, KeyError) as exc:
+                        row["last_geometry_unavailable"] = str(exc)
         diagnostic = re.findall(r"\*\s+ERROR\s+\*\s*\n\s*\*\s*([^*\n]+?)\s*\*", log)
         if diagnostic:
             row["reason"] += ": " + diagnostic[-1]
         return Trial(row, deck)
     if set(info["files"]) != {"console.txt", "solve.log", "solve.xplt"}:
         raise ValueError("一次出力が欠落")
-    row.update(log_stats(log, len(c.times) - 1))
-    fields = xplt.read(raw / "solve.xplt", c.times, deck=deck)
+    times = c.times
+    if c.test == "P01":
+        from .pip.metrics import analyse
+        from .pip.pressure import verify_rules
+
+        verify_rules(deck, log)
+        times, indices = xplt.state_times(raw / "solve.xplt", times)
+        deck.set_steps(times, indices)
+        row["extra_steps"] = len(times) - len(c.times)
+        check_deck = analyse
+    row.update(log_stats(log, len(times) - 1))
+    fields = xplt.read(raw / "solve.xplt", times, deck=deck)
     values, checks, series = check_deck(deck, fields)
-    if len(deck.contact):
+    if len(deck.contact) and c.test != "P01":
         result = contact_iterations(log, row["steps"], deck.contact)
         checks["contact_iterations"] = result
         row["max_contact_iterations"] = result["max_iterations"]
         row["unconverged_contact_steps"] = len({v["step"] for v in result["violations"]})
-    if c.test in {"F07", "F08", "F09"}:
-        checks["final_equilibrium"] = equilibrium_residual(log, c.times)
+    if c.test in {"F07", "F08", "F09", "P01"}:
+        checks["final_equilibrium"] = equilibrium_residual(log, times)
         row["peak_equilibrium_norm_N"] = checks["final_equilibrium"]["max_norm_N"]
     row["metrics"] = values
     if c.dynamic:
@@ -382,7 +523,13 @@ def read_trial(job, c, meta) -> Trial:
                 row[key + "_rtf"] = row["physical_s"] / seconds
     row["violations"] = [k for k, v in checks.items() if not v["ok"]]
     row["status"] = "rejected" if row["violations"] else "completed"
-    return Trial(row, deck, fields, series, checks)
+    trial = Trial(row, deck, fields, series, checks)
+    if c.test == "P01":
+        from .pip import normal
+
+        if normal.enabled(job, c):
+            trial.normal_bounds = normal.inspect_trial(trial)
+    return trial
 
 
 def inspect_one(job, c, meta, *, hdf5=False):

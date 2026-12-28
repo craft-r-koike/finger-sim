@@ -359,7 +359,7 @@ class Deck:
         for name, faces in ((key + "a", first), (key + "b", second)):
             surf = tag(self.mesh, "Surface", name=name)
             for i, face in enumerate(faces, 1):
-                tag(surf, "quad4", face, id=i)
+                tag(surf, "tri3" if len(face) == 3 else "quad4", face, id=i)
         self.surface_pairs.append(key)
         c = tag(self.contact, "contact", type="sliding-elastic", name=key, surface_pair=key)
         for k, v in dict(
@@ -435,6 +435,10 @@ class Deck:
 
 
 def make_deck(case: Case) -> Deck:
+    if case.test == "P01":
+        from .pip.model import make_pip
+
+        return make_pip(case)
     d = Deck(case)
     if case.test in CONTACT_TESTS:
         from .contact import build_experiment

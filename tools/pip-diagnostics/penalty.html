@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>面圧に対する接触剛性と変形の寄与｜PIP 関節</title>
+<style>/*CSS*/</style>
+<body>
+<main>
+<header>
+<div class="tag">M2　/　右示指 PIP　/　掌側の立体解析</div>
+<h1>接触剛性を変えると、面圧はどう変わるか</h1>
+<p>法線方向の接触係数だけを 2 倍にして往復を解き直し、同じ姿勢の面圧 P95 を比べます。接触係数は数値計算の設定です。組織の材料定数は共通です。</p>
+</header>
+<p id="loading" role="status">立体と往復の記録を読み込んでいます…</p>
+<div id="app" hidden>
+<div class="picker">
+<label>面圧を集計する組織と接触相手<select id="group"></select></label>
+<div><span>全往復の P95 曲線差</span><strong id="relative"></strong></div>
+<div><span>両条件で接触</span><strong id="count"></strong></div>
+<div><span>片方だけ接触</span><strong id="unmatched"></strong></div>
+</div>
+<section>
+<div class="row"><h2 id="phase"></h2><div class="actions">
+<button id="play">再生</button><button id="back" aria-label="一つ前の姿勢">◀</button><button id="forward" aria-label="一つ先の姿勢">▶</button><button id="peak">最大差</button><button id="missing">片方だけ接触</button></div></div>
+<div class="split">
+<div>
+<div class="legend"><b>P95</b>　MPa<span>公称</span><span>2 倍</span></div>
+<canvas id="plot" aria-label="屈曲・伸展に伴う面圧 P95 の変化"></canvas>
+<input id="range" type="range" min="0" aria-label="表示する姿勢" step="1">
+<div class="xaxis"><span>0°　屈曲 →</span><span>90°</span><span>伸展 →　0°</span></div>
+</div>
+<div class="delta">
+<div class="row"><b>2 倍 − 公称</b><output id="diff"></output></div>
+<div id="bar"></div>
+<div class="note" id="message"></div>
+<div class="note" id="exceed"></div>
+</div>
+</div>
+</section>
+<section>
+<div class="row"><h2 id="head"></h2><div class="actions"><button id="mode"></button><button id="reset">向きを戻す</button>
+<button id="out" aria-label="縮小">−</button><button id="in" aria-label="拡大">＋</button></div></div>
+<div class="panels">
+<article><div class="row"><h3>公称</h3><strong id="p0"></strong></div><canvas id="m0" tabindex="0" aria-label="公称の変形と接触面圧。方向キーで回転"></canvas><p id="raw0"></p></article>
+<article><div class="row"><h3>2 倍</h3><strong id="p1"></strong></div><canvas id="m1" tabindex="0" aria-label="接触係数を倍にした変形と面圧。方向キーで回転"></canvas><p id="raw1"></p></article>
+</div>
+<div class="row foot"><div class="scale">0<i></i><span id="max"></span></div><p>白枠は P95 の面。ドラッグで両図を回転、面を選ぶと同じ番号を追跡します。</p></div>
+<div class="row selection"><div id="face" aria-live="polite"></div><button id="follow">選択解除</button></div>
+</section>
+<section>
+<h2>係数と変形を分ける</h2>
+<p class="note" id="kn"></p>
+<div class="scroll"><table>
+<thead><tr><th>変更した量</th><th>4 点積分</th><th>8 点積分</th><th>順序を替えた範囲（4 点）</th></tr></thead>
+<tbody id="detail"></tbody>
+</table></div>
+<p class="note" id="check"></p>
+<details><summary>読み方と計算条件</summary>
+<p>P95 は接触中の各面の法線荷重を接触した現在面積で割り、面積の累積が 95% に達する面の圧力を採ります。接触のない姿勢は空欄にします。全往復の差は同じ姿勢の最大絶対差を、両方で接触した姿勢での 2 倍側のピークで割った値です。許容差は 5% と 0.001 MPa の大きい方です。</p>
+<p>表の上段は係数と両面の位置を替える 6 順序の平均、下段は両面を一度に動かす 2 順序の平均です。どちらも合計が各積分次数での P95 差に対応します。一部の組合せで接触しなければ、その分解を表示しません。両端を除く組合せは固定した形状での診断で、独立した平衡解ではありません。8 点は同じ変形での再積分です。</p>
+<p>立体は表示対象の面のうち、少なくとも一度接触した面とその隣を描きます。面番号は 1 から数えます。接触中の面全体を平均圧で塗っています。位置の表示は 10⁻⁶ mm 単位に丸め、圧力には求解時の出力を用いています。2 倍の効果は公称に対する比較です。半分の係数での検査や他の分割での検査も含む P02 全体の合否は別です。</p>
+<code id="source"></code></details>
+</section>
+</div>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

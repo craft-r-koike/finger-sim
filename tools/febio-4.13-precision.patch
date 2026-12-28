@@ -1,0 +1,55 @@
+--- a/FEBioMech/FEBioMechModule.cpp
++++ b/FEBioMech/FEBioMechModule.cpp
+@@ -874,6 +874,7 @@
+ 	REGISTER_FECORE_CLASS(FEPlotCurrentElementCenterOfMass, "current element center of mass");
+ 	REGISTER_FECORE_CLASS(FEPlotCurrentElementLinearMomentum, "current element linear momentum");
+ 	REGISTER_FECORE_CLASS(FEPlotCurrentElementAngularMomentum, "current element angular momentum");
++	REGISTER_FECORE_CLASS(FSPlotPositionCorrection, "fs position correction");
+ 	REGISTER_FECORE_CLASS(FEPlotNodeDisplacement, "displacement");
+ 	REGISTER_FECORE_CLASS(FEPlotNodeIncrementalDisplacement, "incremental displacement");
+ 	REGISTER_FECORE_CLASS(FEPlotNodeRotation, "rotation");
+--- a/FEBioMech/FEBioMechPlot.h
++++ b/FEBioMech/FEBioMechPlot.h
+@@ -45,6 +45,14 @@
+ 	bool Save(FEMesh& m, FEDataStream& a);
+ };
+ 
++// Residual of the reconstructed position, stored separately from the standard displacement.
++class FSPlotPositionCorrection : public FEPlotNodeData
++{
++public:
++    FSPlotPositionCorrection(FEModel* fem) : FEPlotNodeData(fem, PLT_VEC3F, FMT_NODE) { SetUnits(UNIT_LENGTH); }
++    bool Save(FEMesh& m, FEDataStream& a) override;
++};
++
+ //! Nodal rotations
+ class FEPlotNodeRotation : public FEPlotNodeData
+ {
+--- a/FEBioMech/FEBioMechPlot.cpp
++++ b/FEBioMech/FEBioMechPlot.cpp
+@@ -97,6 +97,25 @@
+ 	return true;
+ }
+ 
++bool FSPlotPositionCorrection::Save(FEMesh& m, FEDataStream& a)
++{
++    FEModel* fem = GetFEModel();
++    const int ix = fem->GetDOFIndex("x");
++    const int iy = fem->GetDOFIndex("y");
++    const int iz = fem->GetDOFIndex("z");
++    writeNodalValues<vec3d>(m, a, [=](const FENode& node) {
++        const vec3d d = node.get_vec3d(ix, iy, iz);
++        // Mirror the ordinary PLT_VEC3F displacement before adding the reference point.
++        // Force the same float round-trip even if the compiler vectorises a pair of doubles.
++        volatile const float dx = static_cast<float>(d.x);
++        volatile const float dy = static_cast<float>(d.y);
++        volatile const float dz = static_cast<float>(d.z);
++        const vec3d high(dx, dy, dz);
++        return node.m_rt - (node.m_r0 + high);
++    });
++    return true;
++}
++
+ bool FEPlotNodeRotation::Save(FEMesh& m, FEDataStream& a)
+ {
+ 	FEModel* fem = GetFEModel();

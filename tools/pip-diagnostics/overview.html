@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PIP 関節｜面圧と中央索の付着部</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div><a href="#top" class="brand"><i></i>Finger Sim <b>/</b> PIP</a>
+<nav><a href="#read">観察</a><a href="#compare">面圧</a><a href="#insertion" id="tipLink" hidden>中央索</a><a href="#tests">試行記録</a></nav></div></header>
+<main id="top">
+<section class="intro">
+<div><div class="kicker">M2　/　右示指の有限要素解析</div>
+<h1>面圧と中央索の付着部</h1>
+<p>0° から 90° へ屈曲し、再び 0° へ伸展。位置の変化と力の伝わり方を、計算条件を一つずつ変えて照合します。</p></div>
+<aside><strong>全項目の合格は保留</strong>
+<p>往復を完了して単独検査を通った条件でも、面圧や局所応力の再現性に課題が残ります。</p></aside>
+</section>
+<div class="start" id="start"></div>
+<section id="compare">
+<div class="heading"><div><div class="kicker">01　/　全体の立体・シェル</div><h2>どの角度で面圧が変わるか</h2></div>
+<a id="go" class="button">試験群の詳細を開く ↗</a></div>
+<div id="examples" hidden></div>
+<p class="note" id="traceLink" hidden><a href="#trace">伸展 73° で A3・FDP の表面応力と面圧を比べる ↓</a></p>
+<div class="controls">
+<label>試験群<select id="suite"></select></label>
+<label>比較する条件<select id="pair"></select></label>
+<label>接触対<select id="metric"></select></label>
+</div>
+<div id="pressure">
+<div id="info"></div>
+<div class="chart">
+<div>
+<div id="plotMetric" role="group" aria-label="グラフの縦軸" hidden>
+<button>面圧差</button><button>面圧 P95</button><button>法線荷重</button><button>接触面積</button>
+</div>
+<div class="unit"><strong id="unitName">P95 の差の絶対値　MPa</strong><span id="threshold"><i></i> 許容値</span><span id="legend" hidden><i class="a"></i>A　<i class="b"></i>B</span></div>
+<svg id="graph" role="img" aria-label="角度別の面圧差と許容値"></svg>
+<input type="range" min="0" step="1" id="cursor" aria-label="比較する姿勢">
+<div class="transport"><button id="peak">面圧差が最大の姿勢</button><output id="now" for="cursor"></output></div>
+<div id="observed" hidden></div>
+<p class="note" id="totalNote" hidden>法線荷重と接触面積は主面の合計です。この比は平均面圧で、P95 とは異なります。</p></div>
+<div class="readout" id="value" aria-live="polite"></div></div>
+<div id="decomposition" hidden>
+<div class="partitionHeading"><h3>面圧差の内訳　<span id="partitionHere"></span></h3>
+<button id="pressureDownload">選択した接触対を CSV で保存</button></div>
+<div class="partitionGrid">
+<div><div id="pressureTerms"></div><div id="pressureTotal"></div></div>
+<div class="partitionNote"><p id="pressureShape"></p>
+<p>P95 を、平均面圧（法線荷重 ÷ 接触面積）と P95 ÷ 平均面圧の積に分けました。分布の項には、P95 を担う面の交代も含まれます。</p>
+<details><summary>内訳の計算と読み方</summary>
+<p>各項は B から A を引いた差への寄与です。左は低下、右は上昇。棒の長さはこの姿勢の最大の寄与に合わせています。正の値がそろわない場合は計算しません。</p>
+<p>荷重比と分布の比の自然対数、面積比の自然対数の符号を反転した値に、それぞれ両条件の P95 の対数平均を掛けます。丸める前の 3 項の和は B − A と一致します。判定には元の P95 曲線を使います。</p>
+</details></div></div></div>
+<div id="motion" hidden>
+<div class="partitionHeading"><h3 id="motionTitle"></h3><button id="motionDownload">同じ姿勢の全項目を CSV で保存</button></div>
+<div id="motionRef"><span id="motionPressure"></span><button id="motionP95">面圧差が最大の姿勢</button></div>
+<div class="motionGrid">
+<div>
+<div id="motionMode" role="group" aria-label="力と変形のグラフの縦軸"><button aria-pressed="true">条件 A と B</button><button aria-pressed="false">差と許容値</button></div>
+<div class="unit"><strong id="motionUnit"></strong><span id="motionLimit" hidden><i></i>許容値</span><span id="motionAB"><i class="a"></i>A　<i class="b"></i>B</span></div>
+<svg id="motionGraph" role="img"></svg>
+<input id="motionCursor" type="range" min="0" step="1" aria-label="面圧と共通の姿勢">
+<div class="transport"><button id="motionPeak">この項目の差が最大の姿勢</button><output id="motionHere" for="motionCursor"></output></div>
+<div id="motionValues" aria-live="polite"></div>
+<p id="motionGrade"></p>
+</div>
+<div>
+<div class="motionHead"><b>測定項目を選択</b><span>この姿勢 B−A</span><span>往復の差</span></div>
+<div id="motionItems" role="group" aria-label="グラフで確認する測定項目"></div>
+<p class="note" id="motionMethod"></p>
+</div></div>
+<p class="note">面圧と同じ 2 条件の共通姿勢を使います。右端の色は各項目の許容値との比較です。往復中の最大絶対差を B の最大絶対値で割った割合を表示します。側索の位置は最大絶対差で表示します。許容値は元の P02 の各項目に従います。</p>
+</div>
+</div>
+<div id="sequence" aria-live="polite" hidden></div>
+<div id="refinement" hidden>
+<div class="partitionHeading">
+<h3>厚さと角度刻みの影響　<span id="gridContact"></span></h3>
+<div id="refineAxis" role="group" aria-label="表で比較する条件"><button>厚さを変更</button><button>刻みを変更</button></div>
+</div>
+<p id="refineHere"></p>
+<div id="refineGrid"></div>
+<p class="note">% は往復の面圧 P95 の曲線差、角度は最大差が出た姿勢です。下線の下にはグラフで選択した姿勢の差を示します。角度の補間は行いません。「比較なし」は単独検査を通る組がないか、面圧を比較できる姿勢がない条件です。セルを選ぶと、その組の最大差に移動します。</p>
+</div>
+<div id="empty" hidden>この試験群には、両方の単独検査を通った比較で面圧の値が重なる組がありません。下の試行記録で判定と理由を確認できます。</div>
+<p class="note">各主面要素の面圧を、接触した現在面積で重み付けした 95 パーセンタイルで比較します。欠測をゼロで埋めず、両方で測れた同じ姿勢の最大絶対差を使います。許容値は比較先のピークの 5% と 0.001 MPa の大きい方です。接触開始角は別に判定します。</p>
+</section>
+<section id="trace" hidden>
+<div class="heading"><div><div class="kicker">掌側　/　伸展 73°　/　A3 と深指屈筋腱</div><h2>接触面の圧力と、両組織が負担する応力</h2></div>
+<button id="traceDownload">表示中の比較を保存（CSV）↓</button></div>
+<p class="note">腱鞘と腱が接している点で、面圧と、両側の立体から計算した法線応力を比べます。P95 に当たる面は条件により入れ替わります。面を固定すると、A3 の同じ材料領域を追跡できます。</p>
+<div class="controls">
+<label>変える条件<select id="traceAxis"></select></label>
+<label>比べる位置<select id="traceZone"><option value="rank">条件ごとの P95 面</option><option value="242">A3 の固定面 #242</option><option value="169">A3 の固定面 #169</option></select></label>
+<label>表面の積分<select id="traceOrder"><option value="values">区間 4 点　計算時と同じ</option><option value="reintegrated">区間 8 点　再積分</option></select></label>
+</div>
+<div class="traceBox">
+<div class="traceTop"><div class="traceLegend"><span>面圧</span><span>A3 の応力</span><span>FDP の応力</span></div><span id="traceScale"></span></div>
+<div id="traceRows" role="list"></div>
+<div class="note" id="traceInfo" aria-live="polite"></div>
+</div>
+<p class="note">圧縮を正として、コーシー応力 σ の法線成分 −n·σn と面圧を、同じ接触面積で平均しました。局所の差は離散化による力の伝わり方を調べる指標です。再積分では変位と選んだ面を固定します。合否には当初の P95 と接触開始角の基準を使います。</p>
+</section>
+<section id="insertion" hidden>
+<div class="heading"><div><div class="kicker">背側　/　全体の立体</div><h2>中央索の付着縁で何が変わるか</h2></div>
+<button id="tipDownload">この比較を保存（CSV）↓</button></div>
+<p class="note">停止縁のすぐ近位で、中央索の全幅から極値を求めます。厚さを細かくすると、応力を測る点も表面に近づきます。変形と評価点を別々に入れ替えて、その影響を分けます。</p>
+<div class="controls">
+<label>骨への固定方法<select id="tipFix"></select></label>
+<label>中央索の厚さ分割　A → B<select id="tipPair"></select></label>
+<label>見る量<select id="tipMetric"></select></label>
+</div>
+<div class="chart">
+<div>
+<div class="unit"><strong id="tipUnit"></strong><span><i class="a"></i>A　<i class="b"></i>B</span></div>
+<svg id="tipGraph" role="img" aria-label="中央索の往復の比較"></svg>
+<input type="range" min="0" step="1" id="tipCursor" aria-label="中央索の比較姿勢">
+<div class="transport"><div><button id="tipPeak">差が最大の姿勢</button> <button id="tipTurn">折り返し</button></div><output id="tipNow" for="tipCursor"></output></div>
+</div>
+<div id="tipValue" class="readout" aria-live="polite"></div>
+<div class="tipTable">
+<h3>変形と評価点の組合せ</h3>
+<table><thead><tr><th scope="col">変形と評価点</th><th scope="col">A の評価点</th><th scope="col">B の評価点</th></tr></thead><tbody id="tipExchange"></tbody></table>
+<p class="note">各欄で極値を探し直します。色のついた欄は元の計算、他の 2 欄は評価点だけを交換した値です。差の内訳は入れ替える順序を変えた 2 通りの平均です。</p>
+</div>
+<div class="tipTable">
+<h3>同じ材料点で照合</h3>
+<table><thead><tr><th scope="col">位置</th><th scope="col">上面 / 下面 µm</th><th scope="col">変形 A</th><th scope="col">変形 B</th></tr></thead><tbody id="tipPositions"></tbody></table>
+<p class="note" id="tipMean"></p>
+</div>
+</div>
+<details id="tipSource"><summary>計算条件と解釈上の注意</summary>
+<p>軸応力は現在の線維方向の応力、せん断は線維に垂直な面でのせん断応力の大きさです。距離は変形前の材料列に沿って測りました。同じ極値をとる点が複数あれば 1 点を表示します。荷重を与えた後の屈曲 0° から伸展 0° までを比較します。最大・最小の調査は集中の原因を調べるための追加検査で、P02 の合否を決める面圧や領域平均とは別に扱います。</p>
+<p id="tipIds"></p></details>
+</section>
+<section id="read">
+<div class="heading"><div><div class="kicker">02　/　切り分けの手順</div><h2>原因を追う</h2></div></div>
+<div id="filters"></div><div id="guides"></div>
+</section>
+<section id="tests">
+<div class="heading"><div><div class="kicker">03　/　全体計算</div><h2>試行記録</h2></div></div>
+<p id="count"></p>
+<div class="controls list">
+<label>試験群<select id="list"></select></label>
+<label>単独検査<select id="status"><option value="">すべて</option><option value="completed">通過</option><option value="rejected">棄却</option><option value="failed">未完了</option></select></label>
+<label>絞り込み<input id="search" type="search" placeholder="試行名、ID、組織、理由"></label>
+</div>
+<div id="report"></div>
+<div class="table"><table>
+<thead><tr><th>試行・計算時間</th><th>単独検査</th><th>形式</th><th>貫入 / 上限</th><th>仕事誤差</th><th>最大メモリ</th></tr></thead>
+<tbody id="records"></tbody>
+</table></div>
+<p class="note">貫入は法線上の上界を上限で割った最大値。仕事は累積外力仕事の絶対増分和に対する誤差。時間とメモリは各ソルバの経過時間と最大 RSS です。局所の切り出し・姿勢限定の試験はこの一覧に含めません。</p>
+</section>
+<footer>材料定数、付着位置と荷重には推定を含みます。数値実験であり、個人の診断や治療のための予測には使えません。<a href="#top">上へ ↑</a></footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*JS*/</script>
+</body></html>

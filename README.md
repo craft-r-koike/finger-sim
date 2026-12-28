@@ -556,6 +556,8 @@ finger-sim/
 
 ## FEBio による材料・接触試験
 
+**[M2 の右示指 PIP 関節](docs/fem/pip.md)** では、CT に基づく平均骨形状に腱と靱帯を配置し、0→90→0° の往復で深指・浅指屈筋腱の滑走と A3 腱鞘の伸びを調べます。[実行手順](docs/fem/running.md#pip)で作る単一の HTML から、3D、横断面・縦断面、材料点の両面接触、張力対照、シェルと立体の比較を確認できます。[局所面圧と中央索の付着部の再検証](docs/fem/pip-refinement.md)では、面内の貫入、腱どうしの接触、支持層の圧縮を調べました。分割や接触係数への依存が残るため、M2 は未達です。
+
 厚みと質量のある弾性シェルについて、同一シェルの両面接触、往復滑走、二本の腱から腱鞘への力の伝達を動解析できます。深側の腱だけを引き、浅側の腱にかかる表裏の力と腱鞘の伸びを観察します。接触試験 F07〜F09 は [FEBio 4.13.0 の専用修正版](docs/fem/running.md)と PARDISO を使用します。既存の対話画面は MuJoCo のままです。
 
 ```powershell
@@ -572,7 +574,7 @@ uv run --extra fem fingersim fem study reports/fem/comparison --fields
 
 ## ドキュメント
 
-- [材料力学解析の設計と採用方針](docs/fem/README.md) — M0・M1 の実装範囲と、今後の指モデル・別 PC 利用の設計
+- [材料力学解析の設計と採用方針](docs/fem/README.md) — M0・M1 の試験片、M2 の PIP 関節と別 PC での計算
 - [docs/engine-survey.md](docs/engine-survey.md) — 物理エンジンと周辺技術の調査（何を選び、何を選ばなかったか）
 - [docs/architecture.md](docs/architecture.md) — 全体の構成と接続仕様（スレッドの境界、通信プロトコル）
 - [docs/model.md](docs/model.md) — 物理モデルの仕様と根拠（骨格、部品、指背腱膜のネットワーク、パラメータの出典と信頼度）

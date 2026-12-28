@@ -1,0 +1,55 @@
+--- a/FEBioMech/FESolidSolver2.cpp
++++ b/FEBioMech/FESolidSolver2.cpp
+@@ -59,4 +59,7 @@
+ #include "FEMechModel.h"
+ #include "FERigidBody.h"
++#include "FEElasticMaterialPoint.h"
++#include <cmath>
++#include <cstdio>
+ 
+ //-----------------------------------------------------------------------------
+@@ -1100,4 +1103,44 @@
+ 
+ 		// check for nans
++		// Snapshot only after the original stop condition is true. Never change
++		// a vector, tolerance, iteration count, or the exceptions below.
++		if (ISNAN(normR1) || ISNAN(normu))
++		{
++			FEModel& model = *GetFEModel();
++			FEMesh& mesh = model.GetMesh();
++			fprintf(stderr, "\nFS_STOP %.17g %.17g %.17g %.17g\n", model.GetCurrentTime(), normR1, normu, s);
++			for (int k = 0; k < neq; ++k)
++			{
++				if (std::isfinite(m_R1[k]) && std::isfinite(ui[k])) continue;
++				FENodalDofInfo info = GetDOFInfoFromEquation(k);
++				fprintf(stderr, "FS_DOF %d %d %d %.17g %.17g\n", k, info.m_node, info.m_dof, m_R1[k], ui[k]);
++			}
++			int count = 0;
++			for (int d = 0; d < mesh.Domains(); ++d)
++			{
++				FEDomain& domain = mesh.Domain(d);
++				for (int k = 0; k < domain.Elements(); ++k)
++				{
++					FEElement& el = domain.ElementRef(k);
++					if (el.Nodes() != 8 || el.GaussPoints() != 8) continue;
++					for (int g = 0; g < el.GaussPoints(); ++g)
++					{
++						FEMaterialPoint* pt = el.GetMaterialPoint(g);
++						if (pt == nullptr) continue;
++						const FEElasticMaterialPoint* ep = pt->ExtractData<FEElasticMaterialPoint>();
++						if (ep == nullptr) continue;
++						fprintf(stderr, "FS_GP %d %d %.17g", el.GetID(), g + 1, ep->m_J);
++						for (int i = 0; i < 3; ++i)
++							for (int j = 0; j < 3; ++j) fprintf(stderr, " %.17g", ep->m_F(i, j));
++						for (int i = 0; i < 3; ++i)
++							for (int j = i; j < 3; ++j) fprintf(stderr, " %.17g", ep->m_s(i, j));
++						fputc('\n', stderr);
++						++count;
++					}
++				}
++			}
++			fprintf(stderr, "FS_END %d\n", count);
++			fflush(stderr);
++		}
+ 		if (ISNAN(normR1)) throw NANInResidualDetected();
+ 		if (ISNAN(normu)) throw NANInSolutionDetected();

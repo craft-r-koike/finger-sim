@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>接触の両側で面圧を比べる | PIP 関節</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">PIP 関節　 /　掌側の立体解析　 /　M2</p>
+    <h1>接触の両側で面圧を比べる</h1>
+    <p>同じ法線荷重と接触面積を、接している二つの組織の面ごとに集計しました。白枠は面積で重み付けした面圧の 95 パーセンタイル（P95）を担う面です。</p>
+  </header>
+  <noscript>JavaScript を有効にすると全姿勢を見られます。</noscript>
+  <div id="ready" role="status">計算記録を読み込んでいます…</div>
+  <div id="app" hidden>
+    <section class="control">
+      <label>接触する組織<select id="contact"></select></label>
+      <div><b id="count"></b><small>接触する面の組</small></div>
+      <div><b id="force"></b><small>法線荷重の合計</small></div>
+      <div><b id="area"></b><small>接触面積の合計</small></div>
+      <div><b id="mean"></b><small>接触域の平均圧</small></div>
+    </section>
+    <div class="toolbar">
+      <div class="modes" role="group" aria-label="拡大範囲">
+        <button id="local" aria-pressed="true">接触域</button><button id="full" aria-pressed="false">面全体</button><button id="detail" aria-pressed="false">選択面を拡大</button>
+      </div>
+      <div class="modes"><button id="reset">視点を戻す</button><button id="max">P95 の差が最大の姿勢へ</button></div>
+    </div>
+    <div id="maps"></div>
+    <div class="help">
+      <span class="key"><span class="mark"></span>P95　<span class="mark pick"></span>選択面とその相手</span>
+      <div class="scale"><span>0</span><div id="bar"></div><span id="high"></span></div>
+    </div>
+    <p class="hint">実変形・同一視点。ドラッグで回転し、面を押すと相手を両図で追跡できます。彩色は再積分した面平均の圧力です。奥の面も枠線で示します。</p>
+    <div id="warn" role="status" hidden></div>
+    <section class="strip">
+      <div class="toolbar">
+        <strong id="pose" aria-live="polite"></strong>
+        <div class="modes">
+          <button id="first">開始</button><button id="prev" aria-label="前の姿勢">−1</button><button id="play">再生</button><button id="next" aria-label="次の姿勢">＋1</button><button id="turn">屈曲 90°</button>
+        </div>
+        <span id="delta"></span>
+      </div>
+      <canvas id="chart" aria-label="屈曲から伸展までの両側の P95。押すとその角度に移動します"></canvas>
+      <input type="range" id="frame" min="0" value="0" aria-label="姿勢">
+    </section>
+    <section class="inspection">
+      <div class="toolbar">
+        <div><h2 id="selection"></h2><span id="description"></span></div>
+        <div class="modes"><label>組織<select id="side"></select></label><label>面番号<input id="face" type="number" min="1" step="1"></label><button id="follow">P95 を追う</button></div>
+      </div>
+      <div class="table"><table>
+        <thead><tr><th id="opposite">相手側の面</th><th>面対の面積<br>mm²</th><th>面積の割合<br>%</th><th>法線荷重<br>N</th><th>荷重の割合<br>%</th><th>面対の圧力<br>MPa</th><th>相手側の面平均<br>MPa</th></tr></thead>
+        <tbody id="links"></tbody>
+      </table></div>
+      <p id="spread"></p>
+    </section>
+    <details>
+      <summary>読み方と元データ</summary>
+      <p>両側から接触域を積分し、それぞれの面積と法線荷重の半分を、対応する面の組に割り付けました。面をどちら側でまとめても総荷重と総面積は変わりません。P95 はソルバが出力した各面の荷重をその接触面積で割り、面積の累積が 95% に達する面から求めています。</p>
+      <p>表の圧力は各面のうち接触した部分だけでの平均です。面の色は読みやすさのため接触した面全体を塗っています。非接触面は薄い格子です。輪郭線は両面の接触区画の境界とは一致しません。</p>
+      <p>面対の圧力のうち各面の平均に置き換えることで失われる差を、接触面積で重み付けした二乗平均平方根で示します。接触点の真のピークや面圧の誤差の推定値ではありません。</p>
+      <p id="source"></p><a href="paired-map.csv">全姿勢の集計表を開く（CSV）</a>
+    </details>
+  </div>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

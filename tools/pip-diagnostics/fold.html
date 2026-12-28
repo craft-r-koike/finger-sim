@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央索の付着縁での接触 | PIP</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">右示指　 /　PIP 関節　 /　中央索の局所立体</p>
+<h1>付着縁の折り重なり</h1>
+<p id="note">骨と切断面の運動を保ち、中央索と支持層が接着域の外で重なるか調べます。片側条件を加えた計算では、共有辺での開きと、そこから離れた面同士の接触を同時に解きました。</p></header>
+<p id="loading" role="status">保存した節点位置を復元しています。</p>
+<div id="contents" hidden>
+<div class="rail">
+ <div class="time"><button id="prev" aria-label="一つ前の姿勢">−</button><output id="pose" for="frame"></output><button id="next" aria-label="一つ後の姿勢">＋</button></div>
+ <input id="frame" aria-label="屈伸運動の指定姿勢" type="range" min="0" step="1">
+ <div class="time"><button id="play">再生</button><button id="first">屈曲 0°</button><button id="turn">90°</button><button id="last">伸展 0°</button></div>
+</div>
+<section class="block">
+<div class="row"><h2>共有辺を通る断面</h2><div class="legend"><i class="ta"></i>中央索<i class="su"></i>支持層<i class="in"></i>重なり<i class="pin"></i>共有辺</div></div>
+<div class="slider"><label for="across">幅位置</label><span>尺側</span><input type="range" id="across" min="0.2" max="99.8" step=".1" value="91.1"><span>橈側</span><output id="percent" for="across"></output><button id="inner">中央</button><button id="edge">外縁付近</button><label for="size">表示幅</label><select id="size"><option value="150">150 µm</option><option value="85" selected>85 µm</option><option value="40">40 µm</option><option value="18">18 µm</option></select></div>
+<div class="pair">
+ <article><div class="row"><h3>壁の拘束なし</h3><span class="tag reject">元の解・診断用</span></div><canvas id="raw" role="img" aria-label="拘束を加える前の局所断面"></canvas><div id="scale0" class="legend"></div><div id="vals0" class="values"></div></article>
+ <article><div class="row"><h3>共有辺と壁に片側条件</h3><span class="tag pass">局所検査を通過</span></div><canvas id="fixed" role="img" aria-label="共有辺の開きと面間接触を解いた局所断面"></canvas><div id="scale1" class="legend"></div><div id="vals1" class="values"></div></article>
+</div>
+<p class="hint">中節骨に固定した座標で、各解の共有辺の同じ幅位置を通る Y 一定の断面です。幅は節点間を等分し、長さと高さの縮尺をそろえています。図は要素の各面を中心から四分した三角形の断面です。重なりは全幅の双一次面で調べた最大値の範囲です。体積比 J は変形前を 1 とし、支持層の全要素で最小値の下限を求めました。</p>
+<div id="detail" class="readout"></div>
+</section>
+<section class="block">
+<div class="row"><h2>屈曲から伸展まで</h2>
+<select id="quantity" aria-label="時系列の量">
+<option>支持層の最小体積比の下限</option><option>壁の重なりの下限</option><option>中央索と中節骨の接触荷重</option><option>中央索の付着直前の最大せん断応力</option><option>共有辺まわりのモーメント</option><option>条件追加による最大節点変位</option></select></div>
+<div class="row"><div class="legend" id="labels"></div><output id="selected"></output></div>
+<canvas id="history" role="img" aria-label="往復中の測定値。押すとその姿勢に移動します"></canvas>
+<p class="hint" id="checks"></p>
+</section>
+<section class="block" id="sweep"><div class="row"><h2>接触点の間隔で結果はどう変わるか</h2><span>屈曲 90°</span></div>
+<p>点だけで接触を解くと、活動点が共有辺に近づくほど同じモーメントを生むのに大きな力が必要になります。辺の開きを直接扱う条件では、そこで生じる偶力と、離れた点の力を分けています。</p>
+<div class="scroll"><table>
+<thead><tr><th>条件</th><th>一辺の分割</th><th>点の力の和<br>mN</th><th>モーメント<br>µN·mm</th><th>重なりの範囲<br>nm</th><th>検査</th></tr></thead><tbody id="rows"></tbody>
+</table></div>
+<p class="hint">力の和は各点での圧縮力の大きさの合計です。共有辺での偶力を含まず、個々の力が一意に定まらない場合があります。モーメントは各区画の共有辺まわりで符号付きの和を取り、その絶対値を表示します。表の重なりは支持層の双一次面を中央索の三角面に投影したときの最大値の上下界です。1 nm を超えた例や、他の検査に反した例も残しています。</p>
+</section>
+<footer><span id="conditions"></span><a href="fold-poses.csv" download>指定姿勢の CSV</a></footer>
+</div>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIP 関節 ｜ 中央索と中節骨の接触域</title>
+<style>/* style */</style>
+<main>
+ <header><div><p class="over">PIP 関節　/　中央索の骨付着　/　屈曲 90°</p>
+ <h1>面の細分と接触圧</h1></div><span class="tag">局所立体の原因検証</span></header>
+ <p class="intro">中央索が中節骨に接した小さな領域を、腱の材料座標で拡大しています。色は積分点の圧力、枠は各面の範囲です。横軸は長手方向、縦軸は腱幅に対する位置です。</p>
+ <section class="controls">
+   <div><label for="pair">比較する格子</label><select id="pair"></select></div>
+   <div><p>右図で面積・荷重を集計する区画</p><div class="group">
+    <button id="native" aria-pressed="true">細分後</button><button id="parent" aria-pressed="false">元の区画に戻す</button></div></div>
+   <div><p>色の付け方</p><div class="group"><button id="points" aria-pressed="true">積分点</button><button id="faces" aria-pressed="false">面平均</button></div></div>
+ </section>
+ <div id="cards" class="row"></div>
+ <section class="legend">
+ <div class="scale"><span>0</span><i></i><span id="max"></span></div><span class="box">P95 を担う面</span><span>グレーの線は中節骨と接触する主面の境界</span>
+ <p id="modeNote"></p>
+ </section>
+ <div class="row">
+ <section>
+  <h2>細分による差の内訳 <small>MPa</small></h2>
+  <p>3つの条件を入れ替える順序6通りを平均しています。右図の集計を切り替えても、この内訳は同じです。</p>
+  <div id="terms"></div><div class="total"><b>面圧 P95 の差</b><strong id="total"></strong></div>
+ </section>
+ <section>
+  <h2>同じ変形で集計区画だけを変える</h2>
+  <p>右図の解で、細分前の区画に戻す前後の値を示します。面積と荷重の総和は変わりません。</p>
+  <div class="comparison"><div><p>細分後</p><strong id="fine"></strong></div><span>→</span><div><p>元の区画</p><strong id="coarse"></strong></div></div>
+  <p id="explain"></p><p id="shear"></p>
+ </section>
+ </div>
+ <details><summary>座標・圧力の定義と検証範囲</summary>
+  <p>付着開始辺を長手座標24とします。横軸の単位は元の軸方向要素の長さ1区画分、縦軸の単位は腱幅に対する割合です。幅の位置1は腱の外縁です。面の実寸と縦横比は表示上の比と異なります。</p>
+  <p>各接触面の法線荷重を現在の接触面積で割り、小さい順に面積を足して全体の95%に達した面の値をP95としています。接触点から三角形上の位置と法線貫入を照合しました。自由壁の拘束力はこの面圧には含みません。</p>
+  <p>共通節点の動き、追加節点の補間からのずれ、圧力を集計する区画を分けて再計算しました。細分前の変形のまま子の面で再積分した差も別に残しています。付着端の全体の運動や、往復の合否を示す値ではありません。</p>
+  <p id="sources"></p>
+ </details>
+ <footer><span id="count"></span><button id="download">2条件の積分点をCSV保存</button></footer>
+</main>
+<template id="card">
+ <section>
+  <h2 class="label"></h2>
+  <div class="metrics"><div><p>P95 <small>MPa</small></p><strong class="p95"></strong></div>
+  <div><p>接触面積 <small>mm²</small></p><strong class="area"></strong></div>
+  <div><p>法線荷重 <small>mN</small></p><strong class="load"></strong></div></div>
+  <canvas aria-label="元の長手座標と幅に対する接触点の分布。太枠は面圧の95パーセンタイルを担う主面。"></canvas>
+  <label>接触面を確認<select class="face"></select></label>
+  <p class="readout"></p>
+ </section>
+</template>
+<script type="application/json" id="data">/* data */</script>
+<script>/* script */</script>
+</html>

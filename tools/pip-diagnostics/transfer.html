@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央索の骨付着 | PIP の伝達力</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header>
+<p class="upper">PIP　/　中央索　・　中節骨</p>
+<h1>骨付着部で曲げを支える力</h1>
+<p>中節骨とともに回転する座標で、中央索が受ける力と骨からの支持反力を比べます。近位から遠位へ、幅方向を合計した節点列ごとの値です。面積で割った局所面圧とは異なります。</p>
+</header>
+<div id="loading" role="status">付着面の計算結果を読み込んでいます。</div>
+<div id="contents" hidden>
+<section class="selectors">
+<label class="a">試行 A<select id="left"></select></label>
+<label class="b">試行 B<select id="right"></select></label>
+<div id="changes"></div>
+</section>
+<section class="rail">
+<div class="when">
+<button id="prev" aria-label="前の姿勢">−</button><output id="pose"></output><button id="next" aria-label="次の姿勢">＋</button>
+</div>
+<input type="range" id="frame" aria-label="往復の指定姿勢" min="0" step="1">
+<div class="when"><button id="first">屈曲 0°</button><button id="turn">90°</button><button id="last">伸展 0°</button></div>
+</section>
+<section class="sheet">
+<div class="sectionheading">
+<h2>付着面に沿った分布</h2>
+<div class="controls">
+<select id="side" aria-label="面"><option value="tendon">腱側</option><option value="bone">骨側</option></select>
+<select id="component" aria-label="成分"><option value="2">背掌方向の力 Fz</option><option value="0">長手方向の力 Fx</option><option value="1">橈尺方向の力 Fy</option><option value="4">曲げモーメント My</option></select>
+</div>
+</div>
+<div class="columns" id="plots"></div>
+<p id="hint" class="note"></p>
+</section>
+<section class="sheet">
+<div class="sectionheading">
+<h2>往復での変化</h2>
+<select id="metric" aria-label="比較する指標"></select></div>
+<div class="key" id="readout"></div>
+<canvas id="cycle" role="img" aria-label="屈曲と伸展に伴う試行 A・B の変化。下の指定姿勢を選択できます。"></canvas>
+<div class="axis"><span>屈曲 0°</span><span>90°</span><span>伸展 0°</span></div>
+<div class="detail" id="diff"></div>
+</section>
+<div class="columns reports">
+<section class="sheet">
+<h2>合力とモーメント</h2>
+<table id="forces"></table>
+<p class="note">My = Σ (z − z₀) Fx − Σ (x − x₀) Fz。基準点は付着範囲の近位縁中央にある骨表面です。z 成分は列ごとに正負を分けます。</p>
+</section>
+<section class="sheet">
+<h2>中央索と支持層の変形</h2>
+<table id="local"></table>
+<p class="note">停止縁のすぐ近位にある同じ材料域で、全積分点の極値を表示します。支持層の仕事は骨に対する相対変位で計算し、追加時刻も含みます。直接固定に支持層はありません。</p>
+</section>
+</div>
+<section class="sheet" id="exchange" hidden>
+<p class="upper">切り出した局所立体　/　同じ指定姿勢</p>
+<div class="sectionheading">
+<h2>切断面の運動と支持条件を交換</h2>
+<div class="controls">
+<select id="group" aria-label="局所立体の分割と切り出し長さ"></select>
+<select id="measure" aria-label="局所立体の応答"></select>
+</div>
+</div>
+<p class="note">この欄の条件は上の試行 A・B と独立に選びます。両行は切断面の全節点に与えた運動、両列は局所での固定方法を表します。支持層は弾性率 6 MPa の 2 層です。</p>
+<table id="matrix"></table>
+<div class="detail" id="terms"></div>
+<p class="note">全変化は左上から右下への差です。一つずつ条件を替え、変更順を入れ替えた 2 通りの寄与を平均しています。相互作用は両行での支持による差の違いです。</p>
+<details><summary>この 4 試行の条件と位置づけ</summary><div id="combos"></div></details>
+</section>
+<section class="sheet" id="regional" hidden>
+<div class="sectionheading"><h2>変形はどこに集中するか</h2>
+<select id="response" aria-label="長手方向の分布"><option value="min_J">最小体積比 J</option><option value="max_shear_MPa">せん断応力の最大値</option><option value="energy_N_mm">蓄積エネルギー</option></select></div>
+<div class="selectors">
+<label class="a">局所解 1<select id="sample1"></select></label>
+<label class="b">局所解 2<select id="sample2"></select></label>
+</div>
+<div class="columns">
+<figure><figcaption><b>中央索</b><span id="jT"></span></figcaption><canvas id="tendonTrace" aria-label="付着縁と中央索の材料位置" role="img"></canvas></figure>
+<figure><figcaption><b>支持層</b><span id="jS"></span></figcaption><canvas id="supportTrace" aria-label="支持層の材料位置" role="img"></canvas></figure>
+</div>
+<p class="note">緑の実線が局所解 1、茶の破線が局所解 2 です。横軸は付着縁からの材料座標です。中央索は付着範囲と同じ列数だけ近位側にも表示します。各列で全幅・全厚を集計し、エネルギーだけは全幅・全厚の和です。列数が違う場合は集計幅も違います。</p>
+<table id="regionalData"></table>
+<p id="volumeNote" class="note" hidden>体積比 J は変形後の微小体積を基準配置での大きさで割った値です。「要素全域」は全六面体の表面と内部を調べた最小値の上界です。下界との差は 10⁻⁸ 以下です。支持層の全域最小点の格子座標は近位側と幅の一端を 0 とし、分割ごとに 1 ずつ増えます。複数ある場合はそのうちの一点です。</p>
+<p class="note">最小 J の深さは骨側を 0、腱側を 1 とします。応力は長手の材料軸に垂直な面に作用する成分です。支持層に線維はありません。弾性率を場所ごとに変える試験では、基準体積での平均を一定に保ちました。</p>
+<details><summary>計算条件と一次出力の識別子</summary><div id="regionalInfo"></div></details>
+</section>
+<section class="sheet">
+<h2>検算と適用範囲</h2>
+<p>厚さ、付着条件と材料定数は計算上の仮定です。支持部での力とモーメントの釣り合いは、面圧や極値の収束とは別に検査しています。値は個人の計測値ではありません。</p>
+<table id="audit"></table>
+<details><summary>符号、集計方法、試行 ID と一次出力の SHA-256</summary>
+<p>+x は遠位、+y は橈側、+z は背側です。腱側は中央索の要素内力から共有節点の接触外力を引いた値で、付着面が中央索を支持する向きを正とします。骨側は骨からの支持反力です。両面の合力とモーメントを同じ向きで比較します。直接固定では両者は同一面での独立した計算です。</p>
+<p>「近位 1/4」などは近位縁の重みを 1 とし、指定した材料区間の終端でゼロにする線形の仮想変位に対応する力です。列の総和と異なり、分割を変えても同じ重みを使います。上の分布の各棒は 1 節点列の負担です。列数が異なる場合はそのまま高さを比較できません。</p>
+<div id="sources"></div>
+</details>
+</section>
+</div>
+</main>
+<script id="encoded" type="application/octet-stream">__TRANSFER__</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

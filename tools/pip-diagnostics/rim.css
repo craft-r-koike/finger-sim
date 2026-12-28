@@ -1,0 +1,172 @@
+.choices {
+  display: grid;
+  grid-template-columns: 0.76fr 1.4fr 1.35fr 1.45fr;
+  gap: 14px;
+}
+.slices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 17px;
+}
+.slices svg {
+  height: 260px;
+}
+.slices p {
+  margin: 3px 0;
+}
+.slices .bar {
+  gap: 4px;
+}
+@media (max-width: 850px) {
+  .slices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.key,
+.bar,
+#levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#levels {
+  justify-content: center;
+  margin-top: 5px;
+}
+#levels strong {
+  font-size: 13px;
+  margin-right: 4px;
+}
+#levels button {
+  border-radius: 7px;
+  min-width: 52px;
+}
+button[aria-pressed="true"] {
+  background: #143b46;
+  color: white;
+  border-color: #143b46;
+}
+.key {
+  margin-top: 14px;
+}
+.bar {
+  justify-content: space-between;
+}
+.pill {
+  font-size: 13px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+}
+.green {
+  color: #00776d;
+}
+.purple {
+  color: #67539c;
+}
+#note {
+  margin-left: auto;
+}
+svg {
+  width: 100%;
+  height: 221px;
+  display: block;
+  text-rendering: geometricPrecision;
+}
+#plot {
+  cursor: pointer;
+}
+#force {
+  height: 195px;
+}
+svg text {
+  fill: #4a636d;
+  font-size: 12px;
+}
+.card h2,
+.card strong {
+  color: var(--tone);
+}
+.card strong {
+  font-size: 24px;
+}
+.card dl {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 10px 0;
+}
+.card dd {
+  font-weight: 600;
+  font-size: 16px;
+}
+.card .hint {
+  overflow-wrap: anywhere;
+}
+#table {
+  overflow: auto;
+  max-height: 450px;
+  margin-top: 10px;
+}
+#table thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+}
+#table thead th:first-child {
+  z-index: 3;
+}
+#table td {
+  padding: 8px 10px;
+}
+tr.active td {
+  font-weight: 700;
+}
+#caption {
+  margin-top: 6px;
+}
+@media (max-width: 850px) {
+  .choices {
+    grid-template-columns: 1fr 1.35fr;
+  }
+  .card dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #note {
+    margin-left: 0;
+  }
+  .card dd {
+    font-size: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .key {
+    gap: 6px;
+  }
+  .choices select {
+    font-size: 12px;
+    padding: 7px 4px;
+  }
+  #levels {
+    gap: 5px;
+  }
+  #levels button {
+    min-width: 34px;
+    padding: 4px 9px;
+  }
+  #levels strong {
+    width: 100%;
+    text-align: center;
+  }
+  .card dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pill {
+    font-size: 12px;
+  }
+}

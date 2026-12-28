@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>面圧と分割の方向｜PIP 関節</title>
+<style>/*style*/</style>
+</head>
+<body>
+<header><div><b>Finger Sim <em>/</em> PIP</b><span>掌側　深指屈筋腱と A3</span></div></header>
+<main>
+<div class="intro">
+<div><div class="tag">材料面での比較　/　単独増分</div>
+<h1>どの方向の細分が面圧を変えるか</h1></div>
+<p>各姿勢の直前まで同じ運動を与え、その姿勢で改めて力を釣り合わせます。縦軸は A3 側での面積重み付き面圧 P95。往復全体の合否は判定しません。</p>
+</div>
+<div class="bar">
+<div class="controls">
+<label>姿勢<select id="pose"></select></label>
+<label>法線係数<select id="scale"></select></label>
+<label>比較する倍率<select id="level">
+<option value="1,8">1 → 8 倍</option><option value="1,2">1 → 2 倍</option>
+<option value="2,4">2 → 4 倍</option><option value="4,8">4 → 8 倍</option>
+</select></label>
+</div>
+<div id="caption"></div>
+</div>
+<section class="main">
+<div class="plot panel">
+<div class="row"><h2>細分倍率と P95</h2><span>MPa</span></div>
+<div id="graph"></div>
+<div class="legend" id="legend" role="group" aria-label="注目する方向"></div>
+</div>
+<div class="panel" aria-live="polite">
+<div class="row"><h2 id="target"></h2><span id="span"></span></div>
+<div id="big"></div>
+<div id="measure"></div>
+<p id="note"></p>
+</div>
+</section>
+<section>
+<div class="row"><h2>面圧差の内訳</h2><span>MPa</span></div>
+<p class="help">棒は右が増加、左が減少です。全接触域の荷重と面積、同じ面で圧力が平均に対して偏る効果、P95 を担う面の交代に分けます。</p>
+<div class="panel" id="terms"></div>
+</section>
+<section id="joint" hidden>
+<div class="row"><h2>複数の方向を同時に細分した場合</h2>
+<label id="scopeLabel">法線係数<select id="scope"><option value="keep">上の倍率に固定</option><option value="both">係数も 1 → 2 倍</option></select></label></div>
+<p class="help" id="jointText"></p>
+<div class="panel" id="paths"></div>
+</section>
+<section id="history" hidden>
+<div class="row"><h2>往復を初めから解いた場合との差</h2><span>MPa</span></div>
+<p class="help">同じ分割と法線係数での比較。差は往復側の値から今回の単独増分の値を引いたものです。</p>
+<div class="panel" id="loops"></div>
+</section>
+<details><summary>計算条件と測定値を確認する</summary>
+<p id="ref"></p>
+<p>基準は各組織 2 層。FDP の幅と長手、FDP と A3 の厚さを独立に細分し、親の材料軸を保ちます。A3 の面内区画と番号は共通です。P95 は接触面積を重みにした面ごとの平均圧の 95 パーセンタイルです。表面応力との差は、全接触域で投影した法線荷重と材料の法線力の差の絶対値を積分し、投影先の面積で割った値です。</p>
+<div class="downloads"><!--exports--></div>
+</details>
+</main>
+<script type="application/json" id="data">/*data*/</script>
+<script>/*logic*/</script>
+</body></html>

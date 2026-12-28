@@ -1,10 +1,64 @@
 # 試験記録の読み方
 
-[検証結果と採用範囲](../contact.md) · [再計算手順](../running.md) · [判定条件](../verification.md)
+[PIP の検証](../pip.md) · [試験片の検証結果と採用範囲](../contact.md) · [再計算手順](../running.md) · [判定条件](../verification.md)
 
-ここにある数値は合成試験片の計算結果である。測定機器や生体から取得した信号は含まない。N、mm、s、MPa を用い、表中の伸び率は無次元で記録する。% 表示には 100 を掛ける。質量の列は単位を列名に含む。
+右示指 PIP の指定角度試験と合成試験片の数値解析結果を収録した。測定機器や生体から取得した信号は含まない。N、mm、s、MPa を用い、表中の伸び率は無次元で記録する。% 表示には 100 を掛ける。質量の列は単位を列名に含む。
 
-## 目的ごとの記録
+## M2　右示指 PIP
+
+[再検証の記録と集計範囲](../m2-checkpoint.md)を参照。以下の 3 ディレクトリは初回の表と分けて扱う。
+
+- [refinement](refinement/manifest.json) は 28 系列の試行名、重複を除いた試行、比較、面圧、運動、条件別の集計を含む。ハッシュは CSV のバイト列に対する SHA-256。
+- [pressure-path](pressure-path/summary.csv) は伸展 73° での係数試験。各点、接触対、区間、細分段階、傾きの 5 表を再検算した。
+- [attachment](attachment/comparison.csv) は中央索付着層の共通積分での比較と、別の自由壁試験の [体積の上下限](attachment/extent.csv) を収める。
+
+| ファイル | 内容 |
+|---|---|
+| [pip-trials.csv](pip-trials.csv) | 1 条件 1 行。試験名、入力 SHA-256、求解条件、合否、最大値、時間・メモリ、停止時の最終収束状態 |
+| [pip-bone-clearance.csv](pip-bone-clearance.csv) | 指定した一軸回転での骨面間の最短距離、最近点の座標と三角形、隣接する角度の中間までの距離の下限 |
+| [pip-attachments.csv](pip-attachments.csv) | FEBio 入力に直接指定した支持点の独立検算。各停止縁の位置・幅、初期隙間、各組織の拘束点数と指定変位の最大差 |
+| [pip-angles.csv](pip-angles.csv) | 必須保存角度での軸力、トルク、側索位置、接触、滑走、A3 の伸び・ひずみなど。屈曲と伸展を分け、折返しを一度だけ収録 |
+| [pip-traces.csv](pip-traces.csv) | 基準試験、荷重対照と符号付き滑走の全指定角度。`*_slip_mm` は累積距離、`*_slip_x_mm` は基節骨長軸への投影の累積。いずれも荷重保持後の 0° を起点とする |
+| [pip-contacts.csv](pip-contacts.csv) | 接触組別の開始区間、最大荷重、面積・面圧、法線貫入と作用反作用の残差 |
+| [pip-responses.csv](pip-responses.csv) | 単独合格した掌側の条件のうち、荷重・材料等を一つ変えた組の応答差。符号は `second − first` |
+| [pip-excursion.csv](pip-excursion.csv) | 掌側近位端での荷重加重平均移動と角度の関係。示指の標本実験での一次近似の傾きと、文献の三次近似から求めた 15〜60° での移動量との比較 |
+| [pip-a3-layers.csv](pip-a3-layers.csv) | 単独合格した掌側の全指定角度での A3 周方向の応力・伸び率。層内の各要素を初期体積で加重平均 |
+| [pip-constitutive.csv](pip-constitutive.csv) | 単独合格した全立体の各組織で、変位から再計算した Cauchy 応力 6 成分と要素ひずみエネルギーの最大差、該当角度・要素番号 |
+| [pip-strain-window.csv](pip-strain-window.csv) | 掌側 2 層立体の領域平均ひずみの補足検算。面内 3 分割 × 3 腱束 × 181 姿勢。P02 の元の値と、境界をまたぐ要素の一部だけを積分した値 |
+| [pip-contact-regions.csv](pip-contact-regions.csv) | 共通の材料区画で法線荷重と接触面積を検算。面内と厚さの各 2 組 × 3 接触組 × 181 姿勢。全体の総和と区画別の差の絶対値の和 |
+| [pip-slip-check.csv](pip-slip-check.csv) | 接触積分から得た滑走と、接触荷重・変位から再構成した滑走。左右の FDS と A3 に対する FDP の移動 |
+| [pip-differences.csv](pip-differences.csv) | 数値条件を一つ変えたときの最大差、許容差、該当角度、接触状態の違い、観測量別と組全体の判定 |
+| [pip-p95-faces.csv](pip-p95-faces.csv) | 掌側の立体 4 層と 8 層で面圧 P95 の差が最大の姿勢。三つの軟部接触それぞれについて、どちらかで接触する全主面を対応付けた |
+
+`pip-trials.csv` の `process_s` はソルバプロセスの経過秒、`worker_s` はワーカー内の準備・回収も含む秒。どちらにも PC 間の転送や再検査は含まない。`solve_s`、`linear_s`、`io_s` は正常終了ログの求解、線形ソルバ、入出力の時間。`process_rtf` は物理秒数 / プロセスの経過秒。`peak_equations` は線形方程式数の最大値、`raw_bytes` は一次出力の合計バイト数。`retries` はログに記録された時間刻みの再試行回数。入力、登録情報、XPLT、ソルバ、修正パッチの各 SHA-256 を別々に残している。
+
+各 CSV の `name` または `first`・`second` を `pip-trials.csv` の `name` に対応させる。欠測や対象外は空欄、接触のない時点の面圧などは `nan` になる場合がある。`completed` は試行単独の検査を通過、`rejected` は完走したが基準外、`failed` は未完了。`last_minimum_layer_row_column` は最後の収束姿勢で体積比が最小の要素を、対応する組織内の層・行・列の順で示す（0 始まり）。次の反復で異常を起こした要素は特定していない。
+
+途中終了した試行の `first_excess_pair` は、読み取れた収束姿勢のうち幾何検査の貫入許容値を最初に超えた組。`first_excess_previous_deg` と `first_excess_angle_deg` は直前と超過時の角度。`first_excess_mm` と `first_excess_limit_mm` は超過時の貫入と許容値。`last_*` は最後の収束点なので、組織も角度も異なることがある。超過が記録されていなくても、収束に失敗した増分の形状は分からない。
+
+`pip-bone-clearance.csv` の `vertex_gap_mm` は両方向の頂点から相手面までの符号付き距離の最小値。`triangle_gap_mm` は辺どうしも含む三角形間距離。`lower_bound_mm` は中節骨が最寄りの保存角度から動く距離の上限 `rotation_bound_mm` を引いた値。`p1_triangle` と `p2_triangle` は同梱の骨データの面の添字（0 始まり）。座標はその角度での基節骨固定系。
+
+`pip-attachments.csv` は求解前の入力に対する[独立検査](../running.md#pip)で作成した。`attached` は `target` に記載した支持が有効かどうか。`P2` は中節骨、`distal_grip` は試験用把持部、`volar_plate` は掌側板を近似した支持。`driven_points` はシェル表裏を別に数え、立体は内層も含む。`states` は指定した曲線の点数で、未完了時も終点まで指定してある。`max_motion_error_mm` は実際の入力変位と回転角から計算した変位の最大差。`edge_chords_mm` は登録した近位縁の 7 点を結ぶ折れ線長。`gap_min_mm`、`gap_max_mm` は停止縁の骨側節点の初期隙間。`min_director_mm` は停止縁で表裏を結ぶベクトルの長さの最小値。
+
+`inputs_accepted` が偽の照合は診断用。`diagnostic_only` は三段階の細分や立体の層数のうち、最終比較に用いない組。`ok` は個別の数値差、`pair_pass` は両入力の採否を含む組全体の判定。全曲線の差は再集計後の `p02.json` で `pairs[].points` と `pairs[].curves[量名].errors` を同じ添字で参照する。`points` は [枝番号, 角度] で、枝番号は 0 が屈曲、1 が伸展。`trials.csv` の `a3_extension_mm_peak_phase` は 1 が屈曲、2 が伸展。
+
+`pip-p95-faces.csv` の `face_id` は `model.feb` の接触名に `a` を付けた Surface 内の 1 始まりの番号。`x0_mm, y0_mm, z0_mm` は無荷重時の四隅の平均座標。`mean_MPa` はその面の法線荷重を接触面積で割った値、`peak_MPa` はその面の積分点における最大値。`cumulative_area_fraction` は面平均圧力の高い順に接触面積を足した比率で、5% を初めて超えた行に `p95_face=True` を付けた。接触面積が 0 なら面圧は空欄。
+
+`*_excursion_mm` は荷重保持後の 0° から測った近位端の変位で、近位方向が正。`pip-excursion.csv` は FDS の 2 束の平均と合計荷重を使用。傾きの差は計算値を[Franko らの表 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3124620/)の示指の平均で割って 1 を引いた値。15〜60° での差は計算値から同論文の表 2 の近似曲線の積分値を引いた値。荷重条件が異なるので P02 の採否には使用しない。
+
+`pip-traces.csv` の `*_travel_p16_mm`、`*_travel_p8_mm`、`*_travel_p0_mm` は無荷重時に軸から近位 16、8、0 mm の位置にあった材料点の移動量。荷重保持後の 0° を原点とし、近位方向を正にとる。`fdp_minus_fds_p*_mm` は FDP から FDS 二束の平均を引いた値。接触点の移動を追う `*_slip_x_mm` では遠位を正にとる。
+
+`pip-angles.csv` と `pip-traces.csv` で `*_friction_N_mm` は接触相手別の摩擦散逸、`friction_loss_N_mm` はその合計。外力仕事とともに無荷重時からの累積値で、一往復分を求めるには最初の荷重保持後 0° を引く。`energy_residual_N_mm` は外力仕事から運動・ひずみエネルギーの変化と摩擦散逸を引いた値。`inertial_work_defect_N_mm` は慣性の仕事と運動エネルギー変化の差で、前者の残差に含まれるため再度引かない。
+
+`pip-a3-layers.csv` の `layer_from_outside` は掌側が 1、FDP に面する層が最大。シェルでは空欄。各行の `reference_volume_fraction` を重みにして同じ条件・枝・角度で合計すると、全厚平均に戻る。`circumferential_strain` は要素中央の材料線の伸び率で、`pip-angles.csv` の `a3_strain` は中央面の周長の変化率。曲げを含むので両者は一般に一致しない。
+
+`pip-constitutive.csv` の `gauss_points` は要素数 × 8 点 × 保存姿勢数。`relative_*` は組織内の最大絶対差を同じ組織内のソルバ出力の絶対値の最大で割った比率。最大差と最大値の位置は異なり得る。`*_element_id` は `model.feb` にある要素番号。`max_total_energy_difference_N_mm` は各姿勢で組織全体のエネルギーを合計してから差をとり、その絶対値が最大となった値。要素ごとの絶対差を足した値とは区別する。
+
+`pip-strain-window.csv` の `center_volume_mm3` は厚さ中央で中心が評価域内にある要素の体積和、`cut_volume_mm3` は無荷重時の x 座標が −3〜3 mm の部分の体積和（幅・厚さとも 16 点積分）。`center_strain` は元の P02 の領域平均。境界をまたぐ要素について体積の重みだけを変えた列が `cut_strain_*`、さらに要素内の材料線の伸び率も積分した列が `integrated_strain_*`。末尾の数値は幅・厚さ各方向の積分点数。いずれのひずみも無荷重時に対する無次元量で、正は伸び、負は縮み。
+
+`pip-contact-regions.csv` の `first_*` と `second_*` は比較する各試行での面全体の和。`sum_abs_diff_*` は対応する区画ごとの差の絶対値の和。単位は法線荷重が N、接触面積が mm²。`max_corner_shift_mm` は無荷重時に対応する主面上の区画の角の位置の最大差。A3 は上面を比較する。FDS は上面の分割を基準に区画を対応させ、接触する下面で比較する。
+
+## M0・M1　試験片の記録
 
 | ファイル | 内容 |
 |---|---|

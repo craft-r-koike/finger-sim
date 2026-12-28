@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央索の付着縁と支持層 | PIP</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<main>
+<header>
+<p class="upper">PIP　 /　右示指　 /　全体立体モデル</p>
+<h1>中央索の変形はどこに集中するか</h1>
+<p>中節骨に固定した座標で、同じ姿勢の中央索と支持層を比べます。付着位置と荷重を保ち、支持層の弾性率分布と厚さ方向の分割を変えました。支持層の材料分布は感度試験の仮定です。</p>
+</header>
+<div id="loading" role="status">指定姿勢の計算結果を復元しています。</div>
+<div id="contents" hidden>
+<div class="controls split">
+<div class="pick a">
+<label>条件 A<select id="material0"></select></label><label>中央索・支持層<select id="grid0"></select></label>
+</div>
+<div class="pick b">
+<label>条件 B<select id="material1"></select></label><label>中央索・支持層<select id="grid1"></select></label>
+</div>
+</div>
+<div id="comparison"></div>
+<section class="rail">
+<div class="when"><button id="prev" aria-label="前の姿勢">−</button><output id="pose" for="frame"></output><button id="next" aria-label="次の姿勢">＋</button></div>
+<input id="frame" aria-label="屈伸運動の指定姿勢" type="range" min="0" step="1">
+<div class="when"><button id="play">再生</button><button id="first">屈曲 0°</button><button id="turn">90°</button><button id="last">伸展 0°</button></div>
+</section>
+<section class="part">
+<div class="row"><h2>骨側への荷重伝達</h2><div class="legend"><i class="tendon"></i>中央索<i class="support"></i>支持層<i class="base"></i>支持底面<i class="ref"></i>基準形状</div></div>
+<div class="align">
+<label for="slice">幅方向の節点列</label><span>尺側</span><input id="slice" type="range" min="0" max="12" step="1" value="6"><span>橈側</span><output for="slice" id="plane"></output>
+<button id="worst0">A の最小 J</button><button id="worst1">B の最小 J</button>
+<label><input type="checkbox" id="zoom"> 付着縁を拡大</label>
+</div>
+<div class="split">
+<article class="a">
+<h3 id="name0"></h3>
+<canvas id="section0" aria-label="条件Aの付着縁の厚さと断面形状"></canvas>
+<div class="numbers" id="values0"></div>
+</article>
+<article class="b">
+<h3 id="name1"></h3>
+<canvas id="section1" aria-label="条件Bの付着縁の厚さと断面形状"></canvas>
+<div class="numbers" id="values1"></div>
+</article>
+</div>
+<p class="note">実寸比を保った長手・背掌方向への投影です。左が近位、上が背側です。基準配置で同じ幅座標の節点を結んでいるため、変形時の切断平面とは異なります。菱形は支持層全域で最小 J の上界を与える材料点で、最寄りの列を選ぶと表示します。</p>
+</section>
+<section class="part">
+<div class="row"><h2 id="mapHeading">付着面の分布</h2><label>色で示す量<select id="map"></select></label></div>
+<div class="legend gradient"><span id="lo"></span><span id="spectrum"></span><span id="hi"></span></div>
+<div class="split">
+<article class="a"><div class="row"><h3>条件 A</h3><button id="rank0" hidden>P95 の面を選択</button></div><canvas id="map0" aria-label="条件Aの材料区画ごとの分布"></canvas><p class="point" id="cell0"></p></article>
+<article class="b"><div class="row"><h3>条件 B</h3><button id="rank1" hidden>P95 の面を選択</button></div><canvas id="map1" aria-label="条件Bの材料区画ごとの分布"></canvas><p class="point" id="cell1"></p></article>
+</div>
+<p class="note" id="aboutMap"></p>
+</section>
+<section class="part">
+<div class="row"><h2>屈曲から伸展まで</h2><label>表示量<select id="metric"></select></label></div>
+<div id="live" class="legend"></div>
+<canvas id="curve" aria-label="指定角度ごとの比較曲線"></canvas>
+<p class="note" id="aboutMetric"></p>
+</section>
+<section class="part" id="explanation" hidden>
+<h2>屈曲 90° で材料と切断面の動きを交換</h2>
+<p class="note">各条件の切断面の動きをもう一方の局所立体にも与えました。材料を先に変える順と動きを先に変える順を平均して、全体での差を分けています。各数値は B − A。差がほぼゼロでも、寄与同士が相殺している場合があります。</p>
+<div class="scroll"><table><thead><tr><th>量</th><th>全体の差</th><th>材料分布</th><th>切断面の動き</th><th>再現誤差の差</th></tr></thead><tbody id="cross"></tbody></table></div>
+</section>
+<details class="part" open>
+<summary>モデルの仮定と照合</summary>
+<div class="split" id="quality"></div>
+<p>支持層の基準体積で平均した弾性率は 6 MPa。均一、近位から遠位に向けた線形変化、近位 1/4 だけを軟らかくする滑らかな変化を比較しました。厚さ方向には一定、骨側から腱側へ 1.5→0.5 倍、その逆を組み合わせ、全体で規格化しました。骨面の形状は CT、組織の位置は登録した試験座標です。材料分布の変更は数値収束の判定には使いません。</p>
+<p>J は基準配置に対する局所の体積比です。内部と隅を含む最小値は、各 HEX8 要素の行列式の上下界を調べて評価しました。数値は下界を表示し、上界との差は 10⁻⁸ 以内です。界面の面力差は、中央索と支持層の応力から接合面で別々に求めた面力ベクトルの差です。接触圧や破壊の指標とは異なります。</p>
+<p>屈曲・伸展の指定姿勢のみを表示します。追加された計算時刻は全体の検査に含めています。節点移動は表示用に 0.00002 mm 刻み、支持層の分布は 0.0001 刻みに丸めています。中節骨との接触面積、法線荷重、履歴と判定には元の精度を使います。単独検査を通過した計算だけを表示しており、P02 全項目の合格を意味しません。</p>
+</details>
+</div>
+</main>
+<script type="application/json" id="payload">__DATA__</script>
+<script>/*JS*/</script>
+</body>
+</html>

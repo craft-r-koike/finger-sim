@@ -1,0 +1,9 @@
+--- a/FEBioXML/FEModelBuilder.cpp
++++ b/FEBioXML/FEModelBuilder.cpp
+@@ -65,5 +65,5 @@
+ 	m_ntri10 = FE_TRI10G7;
+ 
+-	m_nquad4 = FE_QUAD4G4;
++	m_nquad4 = FE_QUAD4G16;
+ 	m_nquad8 = FE_QUAD8G9;
+ 	m_nquad9 = FE_QUAD9G9;
