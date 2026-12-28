@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 468" width="1200" height="468" role="img" aria-labelledby="title desc">
+<title id="title">支持組織の変更と伸展終盤の角度</title><desc id="desc">PIP は 435 ms、DIP は 600 ms に同一の腱荷重で比較。淡緑は −12 から −8 度の範囲。</desc>
+<rect width="1200" height="468" rx="17" fill="#f5f8f9"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif">
+<text x="34" y="41" fill="#18364a" font-weight="650" font-size="25" text-anchor="start">支持組織の変更と伸展終盤の角度</text>
+<text x="1166" y="40" fill="#435e6e" font-weight="500" font-size="18" text-anchor="end">総指伸筋 2.85 N を保持　　　屈曲 ＋　過伸展 −</text>
+<text x="34" y="91" fill="#18364a" font-weight="650" font-size="21" text-anchor="start">PIP　掌側板と側副靱帯</text>
+<text x="566" y="91" fill="#435e6e" font-weight="500" font-size="16" text-anchor="end">435 ms で比較</text>
+<rect x="88" y="226.66666666666669" width="478" height="19.73333333333332" fill="#ccece0"/>
+<line x1="88" y1="137.86666666666667" x2="566.0" y2="137.86666666666667" stroke="#cbd9e0" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="76" y="143.86666666666667" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">10°</text>
+<line x1="88" y1="187.2" x2="566.0" y2="187.2" stroke="#9bafba" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="76" y="193.2" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">0°</text>
+<line x1="88" y1="236.53333333333333" x2="566.0" y2="236.53333333333333" stroke="#cbd9e0" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="76" y="242.53333333333333" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">−10°</text>
+<line x1="88" y1="285.8666666666667" x2="566.0" y2="285.8666666666667" stroke="#cbd9e0" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="76" y="291.8666666666667" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">−20°</text>
+<line x1="88" y1="335.2" x2="566.0" y2="335.2" stroke="#cbd9e0" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="76" y="341.2" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">−30°</text>
+<text x="88.0" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">390</text>
+<text x="207.5" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">405</text>
+<text x="327.0" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">420</text>
+<text x="446.5" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">435</text>
+<text x="566.0" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">450</text>
+<line x1="446.5" y1="123" x2="446.5" y2="350" stroke="#81929a" stroke-width="1.3" stroke-dasharray="4 4"/>
+<polyline points="88.00,159.28 111.90,167.45 135.80,175.89 159.70,184.56 183.60,193.46 207.50,202.57 231.40,211.87 255.30,221.36 279.20,231.02 303.10,240.85 327.00,250.82 332.97,253.28 350.90,260.84 374.80,271.03 398.70,281.33 422.60,291.73 446.50,302.19 470.40,312.69 494.30,323.22 518.20,333.75 530.15,339.01" fill="none" stroke="#99602e" stroke-linejoin="round" stroke-width="3.4" stroke-dasharray="8 5"/>
+<circle cx="446.5" cy="302.1870736525622" r="5.8" fill="#99602e" stroke="#fff" stroke-width="2"/>
+<line x1="38" y1="409" x2="74" y2="409" stroke="#99602e" stroke-width="4" stroke-dasharray="8 5"/>
+<text x="85" y="415" fill="#99602e" font-weight="650" font-size="17" text-anchor="start">旧支持条件  −23.31°</text>
+<polyline points="88.00,178.24 111.90,186.93 135.80,195.42 159.70,203.13 183.60,209.74 207.50,215.19 231.40,219.60 255.30,223.13 279.20,225.95 303.10,228.20 327.00,230.02 350.90,231.48 374.80,232.68 398.70,233.65 422.60,234.46 446.50,235.12 470.40,235.68 494.30,236.15 518.20,236.54 542.10,236.88 566.00,237.16" fill="none" stroke="#006c6b" stroke-linejoin="round" stroke-width="3.4" stroke-dasharray="none"/>
+<circle cx="446.5" cy="235.12200849910286" r="5.8" fill="#006c6b" stroke="#fff" stroke-width="2"/>
+<line x1="306" y1="409" x2="342" y2="409" stroke="#006c6b" stroke-width="4" stroke-dasharray="none"/>
+<text x="353" y="415" fill="#006c6b" font-weight="650" font-size="17" text-anchor="start">PIP 改訂後  −9.71°</text>
+<text x="624" y="91" fill="#18364a" font-weight="650" font-size="21" text-anchor="start">DIP　掌側板</text>
+<text x="1156" y="91" fill="#435e6e" font-weight="500" font-size="16" text-anchor="end">600 ms で比較</text>
+<rect x="678" y="258.5882352941177" width="478" height="26.11764705882348" fill="#ccece0"/>
+<line x1="678" y1="141.05882352941177" x2="1156.0" y2="141.05882352941177" stroke="#cbd9e0" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="666" y="147.05882352941177" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">10°</text>
+<line x1="678" y1="206.35294117647058" x2="1156.0" y2="206.35294117647058" stroke="#9bafba" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="666" y="212.35294117647058" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">0°</text>
+<line x1="678" y1="271.6470588235294" x2="1156.0" y2="271.6470588235294" stroke="#cbd9e0" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="666" y="277.6470588235294" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">−10°</text>
+<line x1="678" y1="336.94117647058823" x2="1156.0" y2="336.94117647058823" stroke="#cbd9e0" stroke-width="1.3" stroke-dasharray="none"/>
+<text x="666" y="342.94117647058823" fill="#435e6e" font-weight="400" font-size="16" text-anchor="end">−20°</text>
+<text x="678.0" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">390</text>
+<text x="780.4285714285714" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">435</text>
+<text x="882.8571428571429" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">480</text>
+<text x="985.2857142857142" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">525</text>
+<text x="1087.7142857142858" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">570</text>
+<text x="1156.0" y="376" fill="#435e6e" font-weight="400" font-size="16" text-anchor="middle">600</text>
+<line x1="1156.0" y1="123" x2="1156.0" y2="350" stroke="#81929a" stroke-width="1.3" stroke-dasharray="4 4"/>
+<polyline points="678.00,156.39 684.83,165.80 691.66,175.23 698.49,184.60 705.31,193.79 712.14,202.67 718.97,211.14 725.80,219.14 732.63,226.62 739.46,233.58 746.29,240.02 753.11,245.96 759.94,251.42 766.77,256.45 773.60,261.07 780.43,265.31 787.26,269.22 794.09,272.81 800.91,276.12 807.74,279.18 814.57,282.00 821.40,284.60 828.23,287.02 835.06,289.25 841.89,291.33 848.71,293.25 855.54,295.04 862.37,296.71 869.20,298.27 876.03,299.72 882.86,301.07 889.69,302.34 896.51,303.52 903.34,304.63 910.17,305.67 917.00,306.65 923.83,307.56 930.66,308.42 937.49,309.23 944.31,309.99 951.14,310.71 957.97,311.38 964.80,312.02 971.63,312.62 978.46,313.18 985.29,313.72 992.11,314.22 998.94,314.69 1005.77,315.14 1012.60,315.57 1019.43,315.97 1026.26,316.35 1033.09,316.71 1039.91,317.05 1046.74,317.37 1053.57,317.67 1060.40,317.96 1067.23,318.23 1074.06,318.49 1080.89,318.74 1087.71,318.97 1094.54,319.19 1101.37,319.40 1108.20,319.60 1115.03,319.79 1121.86,319.96 1128.69,320.13 1135.51,320.30 1142.34,320.45 1149.17,320.59 1156.00,320.73" fill="none" stroke="#99602e" stroke-linejoin="round" stroke-width="3.4" stroke-dasharray="8 5"/>
+<circle cx="1156.0" cy="320.73096060290874" r="5.8" fill="#99602e" stroke="#fff" stroke-width="2"/>
+<line x1="628" y1="409" x2="664" y2="409" stroke="#99602e" stroke-width="4" stroke-dasharray="8 5"/>
+<text x="675" y="415" fill="#99602e" font-weight="650" font-size="17" text-anchor="start">PIP のみ改訂  −17.52°</text>
+<polyline points="678.00,157.03 684.83,166.38 691.66,175.75 698.49,185.06 705.31,194.18 712.14,203.01 718.97,211.40 725.80,219.20 732.63,226.31 739.46,232.68 746.29,238.30 753.11,243.22 759.94,247.48 766.77,251.15 773.60,254.31 780.43,257.00 787.26,259.31 794.09,261.27 800.91,262.94 807.74,264.36 814.57,265.57 821.40,266.60 828.23,267.48 835.06,268.22 841.89,268.85 848.71,269.39 855.54,269.85 862.37,270.23 869.20,270.56 876.03,270.84 882.86,271.08 889.69,271.28 896.51,271.45 903.34,271.60 910.17,271.72 917.00,271.82 923.83,271.91 930.66,271.99 937.49,272.05 944.31,272.11 951.14,272.15 957.97,272.19 964.80,272.23 971.63,272.25 978.46,272.28 985.29,272.30 992.11,272.32 998.94,272.33 1005.77,272.34 1012.60,272.35 1019.43,272.36 1026.26,272.37 1033.09,272.38 1039.91,272.38 1046.74,272.39 1053.57,272.39 1060.40,272.39 1067.23,272.40 1074.06,272.40 1080.89,272.40 1087.71,272.40 1094.54,272.40 1101.37,272.41 1108.20,272.41 1115.03,272.41 1121.86,272.41 1128.69,272.41 1135.51,272.41 1142.34,272.41 1149.17,272.41 1156.00,272.41" fill="none" stroke="#006c6b" stroke-linejoin="round" stroke-width="3.4" stroke-dasharray="none"/>
+<circle cx="1156.0" cy="272.4107862982466" r="5.8" fill="#006c6b" stroke="#fff" stroke-width="2"/>
+<line x1="896" y1="409" x2="932" y2="409" stroke="#006c6b" stroke-width="4" stroke-dasharray="none"/>
+<text x="943" y="415" fill="#006c6b" font-weight="650" font-size="17" text-anchor="start">両関節を改訂  −10.12°</text>
+<text x="34" y="451" fill="#435e6e" font-weight="400" font-size="16" text-anchor="start">薄緑は評価範囲（−12° 〜 −8°）。左の旧条件は骨干渉の前まで表示。横軸は時間（ms）。</text>
+</g></svg>

@@ -1,33 +1,46 @@
 """自由屈伸を全保存状態で検査する。閾値は求解後の評価でのみ使用する。"""
 
-from dataclasses import replace
+import csv
+from dataclasses import asdict
 from itertools import combinations
 
 import numpy as np
 
-from .. import jobs
+from .. import jobs, worker
 from ..contact_metrics import jacobian_minimum
 from ..solid import Solid
 from .drive import measured_angles, measured_dip, section_tension
 from .geometry import bones
-from .mechanics import bone_displacement, history
+from .mechanics import bone_displacement, history, tissue_inertia
 from .metrics import contact, overlap_limit
-from .restraints import attachment_response
+from .restraints import COLLATERALS, PASSIVE, attachment_response
 from .surfaces import closest_triangles, signed, surface
 from .wide import WideCase
 
 
 def excursion(angles, times):
-    """最大屈曲後に伸展したことを一関節ずつ時刻付きで確かめる。"""
+    """最大屈曲後の最小角と終了角を判定する。目標を通過しただけでは合格にしない。"""
+    target, tolerance = -10.0, 2.0
     i = int(np.argmax(angles))
     j = i + int(np.argmin(angles[i:]))
+    flexed = np.flatnonzero(angles >= 80)
+    extended = np.flatnonzero(angles[i:] <= target)
+    near = np.flatnonzero(np.abs(angles[i:] - target) <= tolerance)
+    # 保存時刻のまま終盤の変動幅も示す。ここから荷重時刻を決めない。
+    tail = int(np.searchsorted(times, times[-1] - 0.030 - 1e-10))
     return dict(
-        ok=bool(i < j and angles[i] >= 80 and angles[j] <= -10),
+        ok=bool(i < j and angles[i] >= 80 and target - tolerance <= angles[j] <= angles[-1] <= target + tolerance),
+        first_80_s=float(times[flexed[0]]) if len(flexed) else None,
+        first_in_band_s=float(times[i + near[0]]) if len(near) else None,
+        first_minus10_s=float(times[i + extended[0]]) if len(extended) else None,
         flexion_deg=float(angles[i]),
         flexion_s=float(times[i]),
         extension_deg=float(angles[j]),
         extension_s=float(times[j]),
         final_deg=float(angles[-1]),
+        final_s=float(times[-1]),
+        tail_start_s=float(times[tail]),
+        tail_range_deg=float(np.ptp(angles[tail:])),
     )
 
 
@@ -130,6 +143,54 @@ def inspect_surfaces(d, displacements, positions, series, checks):
         )
 
 
+def extensor_balance(d, fields, pos, series, checks, metrics):
+    """共通腱と分岐の共有節点を切り出し、長軸方向の運動方程式を検算する。"""
+    load = series["edc_input_N"]
+    grip = list(d.pieces).index("carriage") + 1
+    measured = -fields["rigid force", grip][:, 0, 0].astype(float)
+    series["edc_grip_N"] = measured
+    error = float(np.max(abs(measured - load)))
+    checks["edc_input"] = dict(ok=error < 1e-5, max_error_N=error)
+
+    # 共通腱の全節点に働いた接触力を重複なく加算。案内は y,z だけを支持する。
+    ids = d.sheets["edc"].nodes - 1
+    contact_x = fields["fs front contact", 0][:, ids.ravel(), 0].sum(1, dtype=float)
+    inertia = tissue_inertia(pos["edc"], d.times)[..., 0].sum((1, 2, 3))
+    total = np.zeros(len(load))
+    for name in ("central", "band_radial", "band_ulnar"):
+        # 近位端の全層に働く弾性力。正が引張り。緩んだ区間の圧縮もそのまま残す。
+        force, _, _, error = attachment_response(d, fields, name, proximal=True)
+        checks[name + "_junction_energy"] = dict(ok=error < 1e-5, max_error_N_mm=error)
+        series[name + "_junction_N"] = force[:, 0]
+        series[name + "_junction_dx_mm"] = (pos[name][:, :, :, 0, 0] - pos[name][0, :, :, 0, 0]).mean((1, 2))
+        total += force[:, 0]
+        # 共有面の節点には各索の第 1 列からも整合質量の寄与がある。
+        inertia += tissue_inertia(pos[name][:, :, :, :2], d.times)[:, :, :, 0, 0].sum((1, 2))
+    series["edc_contact_x_N"] = contact_x
+    series["edc_inertia_x_N"] = inertia
+    series["edc_balance_N"] = residual = total + contact_x - inertia - load
+    peak = float(abs(residual).max())
+    checks["edc_balance"] = dict(ok=peak < 1e-4, max_error_N=peak, limit_N=1e-4)
+    series["lateral_junction_N"] = series["band_radial_junction_N"] + series["band_ulnar_junction_N"]
+    # 同一入力での再分配を N で測る。力の比を制御にも合否にも使わない。
+    plateau = load == load.max()
+    for name in ("central", "band_radial", "band_ulnar", "lateral"):
+        values = series[name + "_junction_N"]
+        metrics[name + "_plateau_range_N"] = float(np.ptp(values[plateau]))
+    if load.max() > 0 and plateau.sum() >= 2:
+        # 合計力の変動と検算誤差を超えて中央索・側索間で荷重が移ったか。
+        noise = float(np.ptp(total[plateau])) + 2 * peak
+        change = min(metrics["central_plateau_range_N"], metrics["lateral_plateau_range_N"])
+        checks["redistribution"] = dict(
+            ok=change > noise,
+            edc_N=float(load.max()),
+            change_N=change,
+            total_variation_bound_N=noise,
+            start_s=float(d.times[plateau][0]),
+            end_s=float(d.times[plateau][-1]),
+        )
+
+
 def analyse(d, fields):
     u = fields["displacement", 0]
     a = d.angles = measured_angles(d.pieces["p2"][0], u[:, d.bone_ids["p2"] - 1])
@@ -142,6 +203,13 @@ def analyse(d, fields):
         dip_axis=dict(ok=bool(gap.max() < 2e-5), max_error_mm=float(gap.max())),
         initial=dict(ok=bool(max(abs(a[0]), abs(b[0])) < 1e-5 and not d.applied[0].any())),
     )
+    if d.case.variant == "unloaded":
+        # 静止対照は可動域試験に含めない。
+        for key, angles in (("pip", a), ("dip", b)):
+            maximum = float(abs(angles).max())
+            checks[key] = dict(ok=maximum < 1e-5, max_abs_deg=maximum)
+        maximum = float(abs(u).max())
+        checks["unloaded"] = dict(ok=maximum < 1e-6 and not d.applied.any(), max_displacement_mm=maximum)
     # 共に伸展した区間を測定。連動の比較に角度の目標軌道を用いない。
     falling = (np.diff(a) < 0) & (np.diff(b) < 0)
     metrics = dict(
@@ -153,7 +221,7 @@ def analyse(d, fields):
         soft_elements=sum(int(np.prod(np.array(s.nodes.shape) - 1)) for s in d.sheets.values()),
     )
     series = dict(pip_deg=a, dip_deg=b, dip_axis_error_mm=gap)
-    for key, values in zip(("fdp", "fds_each", "central", "lateral_total"), d.applied.T, strict=True):
+    for key, values in zip(("fdp", "fds_each", "edc"), d.applied.T, strict=True):
         series[key + "_input_N"] = values
     reference = np.vstack([p[0] for p in d.pieces.values()])
     error = 0.0
@@ -178,7 +246,7 @@ def analyse(d, fields):
             stress = fields["stress", domain].reshape(len(a), *(n - 1 for n in grid.shape[1:4]), 6)
             station = d.dip_axis[0] if name == "terminal" else -8.0
             series[name + "_tension_N"] = section_tension(grid, stress, station)
-        if name not in ("triangle", "a3", "a4"):
+        if name not in ("triangle", "a3", "a4", "edc"):
             distal = name.startswith("dip_") or name in ("terminal", "fdp")
             force, moment, stretch, error = attachment_response(
                 d, fields, name, centers=d.dip_centers if distal else None
@@ -188,23 +256,91 @@ def analyse(d, fields):
             if not name.startswith(("band_", "retinaculum_", "orl_")):
                 series[name + "_moment_N_mm"] = moment
             checks[name + "_energy"] = dict(ok=error < 1e-5, max_error_N_mm=error)
+    # P2 付着端で PIP 軸に関して求めた弾性モーメント。屈曲方向を正に統一。
+    series["pip_collaterals_moment_N_mm"] = sum(series[k + "_moment_N_mm"] for k in COLLATERALS)
+    series["pip_support_moment_N_mm"] = sum(series[k + "_moment_N_mm"] for k in PASSIVE)
+    series["dip_collaterals_moment_N_mm"] = sum(series["dip_" + k + "_moment_N_mm"] for k in COLLATERALS)
+    series["dip_support_moment_N_mm"] = series["dip_plate_moment_N_mm"] + series["dip_collaterals_moment_N_mm"]
+    # 端面のモーメントと別に、組織全体の弾性エネルギーを FEBio 出力から積算。
+    for name in (*PASSIVE, "dip_plate"):
+        domain = list(d.pieces).index(name) + 1
+        series[name + "_energy_N_mm"] = fields["element strain energy", domain][:, :, 0].sum(1, dtype=float)
     series["minimum_volume_ratio"] = minimum
     checks["jacobian"] = dict(ok=bool(minimum.min() > 0), minimum_ratio=float(minimum.min()))
     contact(d, fields, series, checks, metrics, pos)
+    extensor_balance(d, fields, pos, series, checks, metrics)
     inspect_surfaces(d, u, pos, series, checks)
     return metrics, checks, series
 
 
+def write_motion(path, trial):
+    """入力・分岐力・運動の同じ保存行を取り出す。全接触面の履歴は results/series.csv に残る。"""
+    keys = (
+        "pip_deg",
+        "dip_deg",
+        "fdp_input_N",
+        "fds_each_input_N",
+        "edc_input_N",
+        "edc_grip_N",
+        "central_junction_N",
+        "band_radial_junction_N",
+        "band_ulnar_junction_N",
+        "lateral_junction_N",
+        "edc_contact_x_N",
+        "edc_inertia_x_N",
+        "edc_balance_N",
+        "central_junction_dx_mm",
+        "band_radial_junction_dx_mm",
+        "band_ulnar_junction_dx_mm",
+        "central_tension_N",
+        "band_radial_tension_N",
+        "band_ulnar_tension_N",
+        "terminal_tension_N",
+        "fdp_tension_N",
+        *(k + "_max_end_stretch" for k in PASSIVE),
+        *(k + "_energy_N_mm" for k in PASSIVE),
+        *(k + "_moment_N_mm" for k in PASSIVE),
+        "pip_collaterals_moment_N_mm",
+        "pip_support_moment_N_mm",
+        "dip_plate_max_end_stretch",
+        "dip_plate_energy_N_mm",
+        "dip_plate_moment_N_mm",
+        "dip_collaterals_moment_N_mm",
+        "dip_support_moment_N_mm",
+        "central_moment_N_mm",
+        "terminal_moment_N_mm",
+        "fdp_a3_slip_mm",
+        "fdp_a4_slip_mm",
+        "terminal_p2_slip_mm",
+        "p1_p2_clearance_mm",
+        "p2_p3_clearance_mm",
+        "dip_axis_error_mm",
+        "minimum_volume_ratio",
+    )
+    with path.open("w", encoding="utf8", newline="") as fp:
+        writer = csv.writer(fp, lineterminator="\n")
+        writer.writerow(("time_s", *keys))
+        writer.writerows(zip(trial.deck.times, *(trial.series[k] for k in keys), strict=True))
+
+
 def run(args):
     root = args.directory
-    if args.collect_only and (args.loading or args.lateral is not None or args.central is not None):
-        raise ValueError("再検査の荷重履歴は保存した試行から復元します")
+    options = {
+        "variant": args.loading,
+        "extensor": args.extensor,
+        "hood_e": args.hood_e,
+        "pip_profile": args.pip_profile,
+        "dip_plate": args.dip_plate,
+        "steps": args.steps,
+        "duration": args.duration,
+    }
+    selected = {k: v for k, v in options.items() if v is not None}
+    if args.collect_only and selected:
+        raise ValueError("再検査の形状、材料、荷重、時間刻みは保存した試行から復元します")
     if not args.collect_only:
-        case = WideCase(variant=args.loading) if args.loading else WideCase()
-        if args.lateral is not None:
-            case = replace(case, lateral=args.lateral)
-        if args.central is not None:
-            case = replace(case, central=args.central)
+        if args.extensor is not None and args.loading == "unloaded":
+            raise ValueError("無荷重対照では総指伸筋の荷重は指定できません")
+        case = WideCase(**selected)
         jobs.prepare(root, [case])
         if args.prepare_only:
             print(root / "batch.json")
@@ -217,12 +353,15 @@ def run(args):
     trial = jobs.read_trial(job, case, meta)
     out = root / "analysis"
     out.mkdir(exist_ok=True)
-    jobs.save(out / "summary.json", trial.row)
+    summary = {**trial.row, "case": asdict(case), "checks": trial.checks}
     if trial.fields is not None:
         jobs.export(job, trial.deck, trial.fields, trial.series, trial.checks, args.fields)
+        write_motion(out / "motion.csv", trial)
+        summary["motion_csv_sha256"] = worker.digest(out / "motion.csv")
         print(trial.checks["pip"], trial.checks["dip"])
         from .wide_view import write_html
 
         write_html(out / "motion.html", trial)
+    jobs.save(out / "summary.json", summary)
     print(out / "summary.json", trial.row["status"])
     return trial.row["status"] == "completed"

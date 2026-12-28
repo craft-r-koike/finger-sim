@@ -3,3 +3,7 @@ tools/*.patch text eol=lf
 tools/*.sha256 text eol=lf
 docs/fem/measurements/ip-rom/motion.csv text eol=lf
 docs/fem/measurements/ip-rom/motion.html -diff text eol=lf
+docs/fem/measurements/ip-edc/*.csv text eol=lf
+docs/fem/measurements/ip-edc/motion.html -diff text eol=lf
+docs/fem/measurements/ip-palmar/*.csv text eol=lf
+docs/fem/measurements/ip-palmar/motion.html -diff text eol=lf

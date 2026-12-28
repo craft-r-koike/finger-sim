@@ -28,9 +28,12 @@ def packet(trial):
         inverse = np.full(len(ids), -1, int)
         inverse[used] = np.arange(len(used))
         marks = []
-        if name.startswith(("fd", "central", "terminal", "band_", "orl_", "retinaculum")):
+        support = name.startswith(("volar_plate", "collateral_", "dip_plate", "dip_collateral_"))
+        if support or name.startswith(("fd", "edc", "central", "terminal", "band_", "orl_", "retinaculum")):
             grid = inverse.reshape(s.nodes.shape)
             spacing = max(1, round(2.8 / np.mean(np.linalg.norm(np.diff(s.reference[1], axis=1), axis=-1))))
+            if support:
+                spacing = 2
             for i in range(1, grid.shape[-1] - 1, spacing):
                 loop = np.r_[grid[0, :, i], grid[1:, -1, i], grid[-1, -2::-1, i], grid[-2:0:-1, 0, i]]
                 marks.extend(np.column_stack((loop, np.roll(loop, 1))).ravel().tolist())
@@ -38,8 +41,16 @@ def packet(trial):
     keys = (
         "fdp_input_N",
         "fds_each_input_N",
-        "central_input_N",
-        "lateral_total_input_N",
+        "edc_input_N",
+        "central_junction_N",
+        "central_junction_dx_mm",
+        "band_radial_junction_N",
+        "band_ulnar_junction_N",
+        "volar_plate_moment_N_mm",
+        "pip_collaterals_moment_N_mm",
+        "pip_support_moment_N_mm",
+        "dip_plate_moment_N_mm",
+        "dip_collaterals_moment_N_mm",
         "fdp_a3_slip_mm",
         "fdp_a4_slip_mm",
         "terminal_p2_slip_mm",
@@ -52,6 +63,7 @@ def packet(trial):
         pivot=d.dip_centers.tolist(),
         meshes=mesh,
         status=trial.row["status"],
+        unloaded=d.case.variant == "unloaded",
         channels={k: numbers(trial.series[k]) for k in keys},
     )
 

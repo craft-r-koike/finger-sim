@@ -560,10 +560,10 @@ finger-sim/
 
 ## FEBio による材料・接触試験
 
-**[PIP・DIP の広域屈伸](docs/fem/ip-rom.md)** では、20 領域の軟組織を厚さ方向 2 層の立体要素で解きました。近位の腱荷重で PIP は 84.59° から −27.38°、DIP は 88.68° から −23.83° まで動きました。各関節の最大屈曲と最大伸展は別々の時刻に生じています。[動画](docs/fem/measurements/ip-rom/solid-rom.mp4)・[オフライン 3D ビューア](docs/fem/measurements/ip-rom/motion.html)・[時系列 CSV](docs/fem/measurements/ip-rom/motion.csv)
+**[総指伸筋の単一入力による PIP・DIP の広域屈伸](docs/fem/ip-rom.md)** では、掌側板と側副靱帯の付着・物性を見直し、21 領域の立体軟組織で PIP 81.10° → −10.22°、DIP 89.12° → −10.12° の運動を求めました。中央索と左右の側索の張力は、共通腱を引く力から求まります。[動画](docs/fem/measurements/ip-palmar/ip-palmar.mp4)・[3D ビューア](docs/fem/measurements/ip-palmar/motion.html)・[時系列 CSV](docs/fem/measurements/ip-palmar/motion.csv)
 
 ```powershell
-uv run --frozen --extra fem fingersim fem ip-rom reports/fem/ip-rom --solver wsl-contact --threads 4
+uv run --frozen --extra fem fingersim fem ip-rom reports/fem/ip-palmar --solver wsl-contact --threads 4
 ```
 
 **[PIP の伸展が DIP にどう伝わるか](docs/fem/ip-restraints.md)** を調べるには、次の対照試験を使います。二関節モデルには DIP の掌側板・左右の側副靱帯と、左右の側索に合流する斜支靱帯を追加しました。切替後は深指屈筋腱と伸筋の荷重を一定に保ち、中節骨に停止する浅指屈筋腱だけを緩めます。斜支靱帯の有無と、浅指屈筋腱を緩めずに保つ場合を含む 4 条件を `analysis/drive.html` で比較できます。

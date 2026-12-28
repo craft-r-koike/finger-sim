@@ -107,6 +107,9 @@ def batches(root):
             if options.get("test") == "IP-ROM":
                 from .pip.wide import WideCase
 
+                # 近位指節間関節の支持組織を見直す前の単一 EDC 荷重バッチ。
+                options.setdefault("pip_profile", "original")
+                options.setdefault("dip_plate", "original")
                 case = WideCase(**options)
             elif options.get("test") == "PIP-free":
                 from .pip.drive import DriveCase

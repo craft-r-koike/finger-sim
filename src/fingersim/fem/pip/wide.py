@@ -12,41 +12,53 @@ from ..model import tag
 from .distal import add_dip
 from .drive import DriveDeck
 from .geometry import bones, dip_origin
-from .model import PipCase, PipDeck, face, sew
+from .model import PipCase, PipDeck, carriage, face, sew
 
 SIDES = ((1, "radial"), (-1, "ulnar"))
 
 
 @dataclass(frozen=True)
 class WideCase:
-    steps: int = 150
-    duration: float = 0.45
+    steps: int = 200
+    duration: float = 0.60
     flexor: float = 1.2
     fds: float = 0.125
-    central: float = 2.63
-    lateral: float = 1.37
+    extensor: float = 2.85
+    hood_e: float = 1.5
     damping: float = 1.31
     dip_damping: float = 0.49
+    pip_profile: str = "palmar"
+    dip_plate: str = "palmar"
     test: str = "IP-ROM"
-    variant: str = "release"
+    variant: str = "hold"
     dynamic = contact = requires_patch = dip = True
     level = preload = 0
     layers = 2
     slip_x = reverse = paired_contact = False
 
     def __post_init__(self):
-        if self.variant not in ("release", "taper", "hold"):
-            raise ValueError("終盤の荷重は release、taper または hold です")
+        if self.pip_profile not in ("original", "geometry", "palmar"):
+            raise ValueError("PIP 支持組織は original、geometry または palmar です")
+        if self.dip_plate not in ("original", "palmar"):
+            raise ValueError("DIP 掌側板は original または palmar です")
+        if self.variant not in ("release", "hold", "unloaded"):
+            raise ValueError("荷重は release、hold または unloaded です")
+        if type(self.extensor) not in (int, float) or not math.isfinite(self.extensor) or self.extensor < 0:
+            raise ValueError("総指伸筋の荷重は非負の有限値を指定してください")
         if self.test != "IP-ROM" or type(self.steps) is not int or not 10 <= self.steps <= 2000:
             raise ValueError("IP-ROM の解析条件が不正です")
-        for name in ("duration", "flexor", "fds", "central", "lateral", "damping", "dip_damping"):
+        for name in ("duration", "flexor", "fds", "hood_e", "damping", "dip_damping"):
             value = getattr(self, name)
             if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
                 raise ValueError(f"{name} には有限の正値を指定してください")
 
     @property
     def key(self):
-        data = json.dumps(asdict(self), sort_keys=True).encode()
+        params = asdict(self)
+        # 以前の単一 EDC 入力の試行 ID を維持する。
+        if self.pip_profile == self.dip_plate == "original":
+            del params["pip_profile"], params["dip_plate"]
+        data = json.dumps(params, sort_keys=True).encode()
         return "IP-ROM-" + hashlib.sha256(data).hexdigest()[:12]
 
     @cached_property
@@ -55,7 +67,7 @@ class WideCase:
 
     @cached_property
     def loads(self):
-        """近位の4荷重 [N]。FDS は片側、側索は両側の合計。"""
+        """近位の3荷重 [N]。FDS は片側、EDC は共通腱全体。"""
 
         def smooth(t):
             u = np.clip(t, 0.0, 1.0)
@@ -65,21 +77,14 @@ class WideCase:
         up = smooth(t / 0.059)
         down = smooth((t - 0.133) / 0.062)
         f = up * (1 - down)
-        # 時間だけを参照する開ループ入力。中央索の増荷に続いて左右の側索を引く。
-        if self.variant in ("release", "hold"):
-            central = 1 - 0.72 * smooth((t - 0.309) / 0.088)
-            lateral = smooth((t - 0.265) / 0.094)
-        else:
-            central = 1 - 0.78 * smooth((t - 0.315) / 0.092)
-            lateral = smooth((t - 0.275) / 0.095) * (1 - 0.65 * smooth((t - 0.389) / 0.057))
-        # 保持対照と同じ立ち上げを使い、終盤のみ両伸筋の荷重を緩める。
+        if self.variant == "unloaded":
+            return np.zeros((len(t), 3))
         relax = 1 - smooth((t - 0.421) / 0.025) if self.variant == "release" else 1
         return np.column_stack(
             (
                 self.flexor * f + (0.08 - 0.05 * down) * up,
                 self.fds * f + (0.04 - 0.029 * down) * up,
-                up * (0.04 + self.central * down * central * relax),
-                up * (0.10 + self.lateral * down * (0.045 + 0.955 * lateral) * relax),
+                self.extensor * up * (0.05 + 0.95 * down * relax),
             )
         )
 
@@ -90,6 +95,38 @@ class WideCase:
 
 def xyz(*args):
     return np.stack(np.broadcast_arrays(*args), axis=-1)
+
+
+def common_extensor(d, ulnar, central, radial):
+    """背側を覆う連続した立体。三つの遠位縁は各索の全厚と節点を共有する。"""
+    a = np.linspace(0, np.pi / 2, 9)[1:-1]
+    y = 1.45 + 6.9 * np.sin(a)
+    z = 3.9 + 2.6 * np.cos(a)
+    mid = xyz(-20, y, z)
+    half = 0.30 * xyz(0, np.sin(a), np.cos(a))
+    edges = []
+    for i, sign in ((0, -1), (-1, 1)):
+        bridge = mid + sign * half
+        edges.append(
+            np.concatenate(
+                (
+                    ulnar.reference[i, :, 0],
+                    bridge[::-1] * [1, -1, 1],
+                    central.reference[i, :, 0],
+                    bridge,
+                    radial.reference[i, :, 0],
+                )
+            )
+        )
+    t = np.linspace(1, 0, 13)[None, :, None]
+    offset = t * np.array([-12.0, 0, 1.25])
+    back, top = (edge[:, None] + offset for edge in edges)
+    edc = d.sheet("edc", top, 0.60, e=d.drive.hood_e, back=back)
+    start = 0
+    for part in (ulnar, central, radial):
+        stop = start + part.nodes.shape[1]
+        d.ties.append((edc.nodes[:, start:stop, -1], part.nodes[:, :, 0]))
+        start = stop + len(a)
 
 
 def dorsal(d):
@@ -145,7 +182,13 @@ def dorsal(d):
     top = (1 - t) * edge[:, None] + t * end[:, None]
     tt = d.sheet("terminal", top, 0.60, back=top - [0, 0, 0.60])
     d.ties.append((tt.nodes[:, :, 0], seam))
+    common_extensor(d, u, d.sheets["central"], r)
     sew(d)
+    # 分岐面の横・背掌方向は従来の案内を維持。各節点の x は独立に解く。
+    for part in (u, d.sheets["central"], r):
+        d.fix(part.nodes[:, :, 0], "yz")
+    # 荷重は近位の把持部だけに作用し、各分岐までの間に 12 列の変形体がある。
+    carriage(d, [d.sheets["edc"]], x=-33)
     for name, s in d.sheets.items():
         if name.startswith("orl_"):
             # 近位縁の厚み方向の列で力を受け、長軸の向きが変わるのを許す。
@@ -200,20 +243,47 @@ def supports(d, distal):
     t, w = np.meshgrid(np.linspace(0, 1, 7), np.linspace(-1, 1, 13))
     corner = w**12 if distal else w**24
     x = (1 - t) * ((2.35 - 2.55 * corner) if distal else (2.92 - 3.02 * corner)) + t * (4.38 if distal else 4.12)
-    z = -depth + (depth - (0.78 if distal else 0.47)) * corner * (1 - t)
+    # 基節骨頭の両側で掌側板の近位翼を掌側へ移す。中央の自由縁と P2 側は維持。
+    revised = not distal and d.drive.pip_profile != "original"
+    new_material = revised and d.drive.pip_profile == "palmar"
+    wing, plate_e, plate_ksi = (0.78 if distal else 0.47), 0.55, 45.0
+    if revised:
+        wing = 3.25
+        if new_material:
+            plate_e, plate_ksi = 1.7, 300.0
+    elif distal and d.drive.dip_plate == "palmar":
+        # DIP は P2 上の近位翼と線維・基質の物性だけを変更。側副靱帯は維持。
+        wing, plate_e, plate_ksi = 2.85, 0.39, 40.0
+    z = -depth + (depth - wing) * corner * (1 - t)
     top = xyz(x, span * w, z) + base
     h = 0.30 if distal else 0.4
-    plate = d.sheet(prefix + "plate" if distal else "volar_plate", top, h, back=top - [0, 0, h], e=0.55, ksi=45.0)
+    plate = d.sheet(
+        "dip_plate" if distal else "volar_plate",
+        top,
+        h,
+        back=top - [0, 0, h],
+        e=plate_e,
+        ksi=plate_ksi,
+    )
     d.anchors.setdefault(start, []).append(plate.nodes[:, [0, -1], 0].ravel())
     d.anchors.setdefault(end, []).append(plate.nodes[:, :, -1].ravel())
     for side, label in SIDES:
-        t, w = np.meshgrid(np.linspace(0, 1, 8), np.linspace(-0.58, 0.58, 5))
-        y = side * (span + 0.16)
-        inside = base + xyz(-0.18 + 5.65 * t, y, 0.10 - 1.28 * t - side * w)
-        strip = d.sheet(
-            prefix + "collateral_" + label, inside + [0, side * 0.36, 0], 0.36, e=0.5, ksi=35.0, back=inside
-        )
-        d.anchors[start].append(strip.nodes[:, 2, 0].ravel())
+        if revised:
+            # 掌側を通る側副靱帯の線維群を各側 1 本の帯で近似。厚み方向は左右軸。
+            # 幅の中心列だけを P1 に結合し、近位端は深屈曲で向きを変えられる。
+            x0, h0, x1, h1 = 0.65, 1.85, 5.15, 2.0
+            arch, width, thick = -0.1, 0.68, 0.4
+            t, w = np.meshgrid(np.linspace(0, 1, 9), np.linspace(-width / 2, width / 2, 3))
+            z = -h0 + (h0 - h1) * t + arch * np.sin(np.pi * t) - side * w
+            center = 1
+            e, ksi = (1.5, 130.0) if new_material else (0.5, 35.0)
+            inside = xyz(x0 + (x1 - x0) * t, side * (span + 0.16), z)
+        else:
+            t, w = np.meshgrid(np.linspace(0, 1, 8), np.linspace(-0.58, 0.58, 5))
+            inside = base + xyz(-0.18 + 5.65 * t, side * (span + 0.16), 0.10 - 1.28 * t - side * w)
+            center, thick, e, ksi = 2, 0.36, 0.5, 35.0
+        strip = d.sheet(prefix + "collateral_" + label, inside + [0, side * thick, 0], thick, e=e, ksi=ksi, back=inside)
+        d.anchors[start].append(strip.nodes[:, center, 0].ravel())
         d.anchors[end].append(strip.nodes[:, :, -1].ravel())
 
 
@@ -238,12 +308,10 @@ class WideDeck(DriveDeck):
         supports(self, True)
         for b in bones(distal=True):
             self.bone(b)
-        for col, names in enumerate(
-            (("fdp",), ("fds_radial", "fds_ulnar"), ("central",), ("band_radial", "band_ulnar"))
-        ):
+        for col, names in enumerate((("fdp",), ("fds_radial", "fds_ulnar"))):
             self.ramp = self.curve(self.times, drive.loads[:, col])
             for name in names:
-                PipDeck.pull(self, self.sheets[name], 0.5 if col == 3 else 1.0)
+                PipDeck.pull(self, self.sheets[name], 1.0)
         add_dip(self)
 
         for a, b in (("fdp", "p2"), ("fdp", "p3"), ("terminal", "p3")):
@@ -272,6 +340,7 @@ class WideDeck(DriveDeck):
             self.pair(a + "_" + b, face(self.sheets[a], bottom), second, penalty_scale=scale)
             self.pairs[a + "_" + b] = (a, b)
 
+        pair("edc", "p1")
         for a in ("central", "band_radial", "band_ulnar", "triangle", "terminal"):
             for b in ("p2",) if a in ("triangle", "terminal") else ("p1", "p2"):
                 pair(a, b)

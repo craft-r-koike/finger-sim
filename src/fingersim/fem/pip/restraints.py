@@ -74,17 +74,17 @@ def distal_response(deck, fields, name, *, centers=None):
     return attachment_response(deck, fields, name, centers=centers)[1:]
 
 
-def attachment_response(deck, fields, name, *, centers=None):
-    """遠位端の弾性力を、変位と材料則から仮想仕事で復元する。
+def attachment_response(deck, fields, name, *, centers=None, proximal=False):
+    """指定端（既定は遠位端）の弾性力を、変位と材料則から仮想仕事で復元する。
 
     付着端に直接作用する接触力と質量項は含めない。+y は屈曲側。
     """
     sheet = deck.sheets[name]
     block = deck.mesh.find(f"Elements[@name='{name}']")
     conn = np.array([element.text.split(",") for element in block], dtype=int) - 1
-    distal = np.isin(conn, sheet.nodes[:, :, -1] - 1)
-    selected = np.flatnonzero(distal.any(1))
-    ids, fixed = conn[selected], distal[selected]
+    edge = np.isin(conn, sheet.nodes[:, :, 0 if proximal else -1] - 1)
+    selected = np.flatnonzero(edge.any(1))
+    ids, fixed = conn[selected], edge[selected]
     ref = np.concatenate([part[0] for part in deck.pieces.values()])[ids]
     grad, volume = constitutive.gradients(ref)
     start, end, params = constitutive.material(deck.mat.find(f"material[@name='{name}']"))

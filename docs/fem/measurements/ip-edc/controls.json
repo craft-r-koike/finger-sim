@@ -1,0 +1,666 @@
+{
+  "solver": "FEBio 4.13.0 / PARDISO",
+  "binary_sha256": "a4e2e57ed18be7a6fa0abbb623d30c4a1eb0e9d9ebc8348c21efb48d215abba2",
+  "matched_mandatory_states": 151,
+  "stiffer_only_xml_change": "edc matrix E 1.5 -> 4.0 MPa",
+  "max_abs_differences": {
+    "central_junction_N": {
+      "time_s": 0.225,
+      "reference": 2.7154995421623527,
+      "stiffer": 2.7062063666018137,
+      "stiffer_minus_reference": -0.009293175560538991
+    },
+    "band_radial_junction_N": {
+      "time_s": 0.225,
+      "reference": 0.11097624509125475,
+      "stiffer": 0.11640334546030548,
+      "stiffer_minus_reference": 0.005427100369050725
+    },
+    "band_ulnar_junction_N": {
+      "time_s": 0.42,
+      "reference": 0.4509784075058062,
+      "stiffer": 0.44677258395235714,
+      "stiffer_minus_reference": -0.004205823553449062
+    },
+    "lateral_junction_N": {
+      "time_s": 0.225,
+      "reference": 0.18454049641616188,
+      "stiffer": 0.19383937692870704,
+      "stiffer_minus_reference": 0.009298880512545155
+    },
+    "pip_deg": {
+      "time_s": 0.432,
+      "reference": -22.67441764764948,
+      "stiffer": -23.2987627994866,
+      "stiffer_minus_reference": -0.6243451518371188
+    },
+    "dip_deg": {
+      "time_s": 0.34500000000000003,
+      "reference": 29.201994280002,
+      "stiffer": 28.896963023687054,
+      "stiffer_minus_reference": -0.30503125631494754
+    }
+  },
+  "conditions": {
+    "reference": {
+      "id": "IP-ROM-16e368efbaa2",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 2.9,
+        "hood_e": 1.5,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "release"
+      },
+      "threads": 3,
+      "input_sha256": "83eb27de816d1fc9673dd21b746240bc9659b0761db2088a1a65000b36c39ba3",
+      "xplt_sha256": "f44e8257b7e8458f8101d3cfdcf8e8c2fa6e203e4a19320cb28af6266d9e8fb1",
+      "motion_csv_sha256": "1d1def7be17edaac1b36bd419813c12a2b31e3bc3585492b9d648ebc2c3c7a2d",
+      "status": "completed",
+      "violations": [],
+      "steps": 161,
+      "retries": 14,
+      "peak_equilibrium_norm_N": 6.854510194025537e-07,
+      "max_applied_edc_N": 2.9,
+      "states": 162,
+      "volume_checks": 767556,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": true,
+          "first_80_s": 0.156,
+          "first_minus10_s": 0.4124999940395355,
+          "flexion_deg": 82.32667290455943,
+          "flexion_s": 0.168,
+          "extension_deg": -24.918549141921392,
+          "extension_s": 0.447,
+          "final_deg": -24.914287582365784
+        },
+        "dip": {
+          "ok": true,
+          "first_80_s": 0.135,
+          "first_minus10_s": 0.435,
+          "flexion_deg": 89.49000458116562,
+          "flexion_s": 0.165,
+          "extension_deg": -12.214447853388467,
+          "extension_s": 0.45,
+          "final_deg": -12.214447853388467
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 1.452149991365559e-07
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 2.638298904678038e-05,
+          "limit_N": 0.0001
+        },
+        "redistribution": {
+          "ok": true,
+          "edc_N": 2.9,
+          "change_N": 1.0942806639013039,
+          "total_variation_bound_N": 0.0015876842459010554,
+          "start_s": 0.195,
+          "end_s": 0.42
+        },
+        "p1_p2_clearance": {
+          "ok": true,
+          "min_mm": 0.019663493549608987
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.34879057089330134
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.47630703284922943
+        }
+      }
+    },
+    "stiffer": {
+      "id": "IP-ROM-c81859f594e4",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 2.9,
+        "hood_e": 4.0,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "release"
+      },
+      "threads": 3,
+      "input_sha256": "b77f95ff41e4bc967095bf9e3a6529e13494f5b1eaa4965cbb6d76ef7ce162b5",
+      "xplt_sha256": "e1db66cb219a291defb8a570874affa00b261303077cc5608cf7bee143121857",
+      "motion_csv_sha256": "7c00470ae2737dc1f00ae9f70efbb58a8fc59b750d320371ae1a5b3d49255a75",
+      "status": "completed",
+      "violations": [],
+      "steps": 160,
+      "retries": 13,
+      "peak_equilibrium_norm_N": 5.544461200152816e-07,
+      "max_applied_edc_N": 2.9,
+      "states": 161,
+      "volume_checks": 762818,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": true,
+          "first_80_s": 0.156,
+          "first_minus10_s": 0.4124999940395355,
+          "flexion_deg": 82.25930506915607,
+          "flexion_s": 0.168,
+          "extension_deg": -25.532289667472913,
+          "extension_s": 0.447,
+          "final_deg": -25.525137974844736
+        },
+        "dip": {
+          "ok": true,
+          "first_80_s": 0.135,
+          "first_minus10_s": 0.432,
+          "flexion_deg": 89.34714955380973,
+          "flexion_s": 0.165,
+          "extension_deg": -12.491703478743258,
+          "extension_s": 0.45,
+          "final_deg": -12.491703478743258
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 1.6920942522147264e-07
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 1.285194855693561e-05,
+          "limit_N": 0.0001
+        },
+        "redistribution": {
+          "ok": true,
+          "edc_N": 2.9,
+          "change_N": 1.0893627116845885,
+          "total_variation_bound_N": 0.0005238150635484828,
+          "start_s": 0.195,
+          "end_s": 0.42
+        },
+        "p1_p2_clearance": {
+          "ok": true,
+          "min_mm": 0.01693280930151164
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.3488775033892867
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.4795608952090535
+        }
+      }
+    },
+    "no-edc": {
+      "id": "IP-ROM-a118c5af80ec",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 0.0,
+        "hood_e": 1.5,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "release"
+      },
+      "threads": 3,
+      "input_sha256": "500600ad7417700b86a37d6e8fefc36362d86ffcc70e73b4f770b2d9314dcefb",
+      "xplt_sha256": "4c8576a5b82fef7533072c9aba9115dcae8b51d4acd996fbde5eb26a5283ebb1",
+      "motion_csv_sha256": "d32b3188033d1e51b4564608298dcbb71950cadbc4466a80167d7c6939beb6f9",
+      "status": "rejected",
+      "violations": [
+        "pip",
+        "dip"
+      ],
+      "steps": 153,
+      "retries": 4,
+      "peak_equilibrium_norm_N": 4.2539322984739663e-07,
+      "max_applied_edc_N": 0.0,
+      "states": 154,
+      "volume_checks": 729652,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": false,
+          "first_80_s": 0.15,
+          "first_minus10_s": null,
+          "flexion_deg": 89.9544780463434,
+          "flexion_s": 0.189,
+          "extension_deg": 84.609771621999,
+          "extension_s": 0.45,
+          "final_deg": 84.609771621999
+        },
+        "dip": {
+          "ok": false,
+          "first_80_s": 0.132,
+          "first_minus10_s": null,
+          "flexion_deg": 91.17387087236006,
+          "flexion_s": 0.168,
+          "extension_deg": 62.77928541308863,
+          "extension_s": 0.45,
+          "final_deg": 62.77928541308863
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 8.650022365053189e-10
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 4.189353725745341e-06,
+          "limit_N": 0.0001
+        },
+        "p1_p2_clearance": {
+          "ok": true,
+          "min_mm": 0.1644912547495652
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.3488826708563956
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.5126226408217883
+        }
+      }
+    },
+    "unloaded": {
+      "id": "IP-ROM-baffce7a8882",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 2.9,
+        "hood_e": 1.5,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "unloaded"
+      },
+      "threads": 3,
+      "input_sha256": "08102a550a15d48cffe186d336a4afb4c46dfb1600d81b3a6b833217f494913e",
+      "xplt_sha256": "b7ab824b66e8eb8bf5d45657fb0660c6f0d88b385161e7f6b9c8181fa61a5657",
+      "motion_csv_sha256": "ecaf1b9d16d57bf202d54b641249576d05d9c40f91711d34c48577bb13ba2f8c",
+      "status": "completed",
+      "violations": [],
+      "steps": 150,
+      "retries": 0,
+      "peak_equilibrium_norm_N": 8.275113292275822e-13,
+      "max_applied_edc_N": 0.0,
+      "states": 151,
+      "volume_checks": 715438,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": true,
+          "max_abs_deg": 1.2061767254041525e-14
+        },
+        "dip": {
+          "ok": true,
+          "max_abs_deg": 2.022008050214237e-14
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 1.5270646075773997e-13
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 8.209708856017266e-14,
+          "limit_N": 0.0001
+        },
+        "p1_p2_clearance": {
+          "ok": true,
+          "min_mm": 0.1644912547495651
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.4430544169343763
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.9999999999999633
+        },
+        "unloaded": {
+          "ok": true,
+          "max_displacement_mm": 8.171632451649605e-14
+        }
+      }
+    },
+    "low-load": {
+      "id": "IP-ROM-d29203bd53de",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 2.75,
+        "hood_e": 1.5,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "release"
+      },
+      "threads": 4,
+      "input_sha256": "ae48ce9fc259ffc1a6c413cfba213f4eaf38fa08e4f21789b2f28672d551a491",
+      "xplt_sha256": "24c4e2da87b9e343f7b817ee28eea56757fa5892439f8e694b5ca72f0e00a7ac",
+      "motion_csv_sha256": "fe3e640bd69f3837bec0d717b921449007a84694a81d0e081bd744f451eb35bc",
+      "status": "rejected",
+      "violations": [
+        "dip"
+      ],
+      "steps": 157,
+      "retries": 7,
+      "peak_equilibrium_norm_N": 5.79436622936452e-07,
+      "max_applied_edc_N": 2.75,
+      "states": 158,
+      "volume_checks": 748604,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": true,
+          "first_80_s": 0.156,
+          "first_minus10_s": 0.426,
+          "flexion_deg": 82.57968710732987,
+          "flexion_s": 0.168,
+          "extension_deg": -15.706261193182304,
+          "extension_s": 0.45,
+          "final_deg": -15.706261193182304
+        },
+        "dip": {
+          "ok": false,
+          "first_80_s": 0.135,
+          "first_minus10_s": null,
+          "flexion_deg": 89.4983621640105,
+          "flexion_s": 0.165,
+          "extension_deg": -6.660403764769544,
+          "extension_s": 0.45,
+          "final_deg": -6.660403764769544
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 1.0087832480465408e-07
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 1.960210566176457e-05,
+          "limit_N": 0.0001
+        },
+        "redistribution": {
+          "ok": true,
+          "edc_N": 2.75,
+          "change_N": 1.0470807641207576,
+          "total_variation_bound_N": 0.001207968108353441,
+          "start_s": 0.195,
+          "end_s": 0.42
+        },
+        "p1_p2_clearance": {
+          "ok": true,
+          "min_mm": 0.10160961343626256
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.3487709951863224
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.47774280993714086
+        }
+      }
+    },
+    "high-load": {
+      "id": "IP-ROM-5235ef57027b",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 3.0,
+        "hood_e": 1.5,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "release"
+      },
+      "threads": 4,
+      "input_sha256": "14c1b779d5261924d7fe7467fe444a10837c9773cc86ddcf1610d16415bfa1e4",
+      "xplt_sha256": "4925f1866221c97db0bdca1aa9b831fca223517262cdbb9902c4571e50894710",
+      "motion_csv_sha256": "08017d692eac1e08e1883d7553f973af274f1b10f356307104c02702064c8c8e",
+      "status": "rejected",
+      "violations": [
+        "p1_p2_clearance"
+      ],
+      "steps": 160,
+      "retries": 12,
+      "peak_equilibrium_norm_N": 8.832584559459366e-07,
+      "max_applied_edc_N": 3.0,
+      "states": 161,
+      "volume_checks": 762818,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": true,
+          "first_80_s": 0.156,
+          "first_minus10_s": 0.405,
+          "flexion_deg": 82.07080888649872,
+          "flexion_s": 0.165,
+          "extension_deg": -31.383170785784248,
+          "extension_s": 0.447,
+          "final_deg": -31.36063151794712
+        },
+        "dip": {
+          "ok": true,
+          "first_80_s": 0.135,
+          "first_minus10_s": 0.423,
+          "flexion_deg": 89.33852087607468,
+          "flexion_s": 0.165,
+          "extension_deg": -15.845129417424772,
+          "extension_s": 0.45,
+          "final_deg": -15.845129417424772
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 1.0089233386523233e-06
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 1.6899615560284076e-05,
+          "limit_N": 0.0001
+        },
+        "redistribution": {
+          "ok": true,
+          "edc_N": 3.0,
+          "change_N": 1.1275806773680401,
+          "total_variation_bound_N": 0.0012664860840110315,
+          "start_s": 0.195,
+          "end_s": 0.42
+        },
+        "p1_p2_clearance": {
+          "ok": false,
+          "min_mm": 0.0
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.3128102228435656
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.4755933644956474
+        }
+      }
+    },
+    "soft-low-load": {
+      "id": "IP-ROM-208b08e044e2",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 2.5,
+        "hood_e": 0.65,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "release"
+      },
+      "threads": 4,
+      "input_sha256": "284aef1d31051b653fdbb27d7d1697cb76b7fc31e0df86d07ede3ed8c7270054",
+      "xplt_sha256": "7e66ea39d2fe003fb306e3ba1bac0a34c6df82863b3a491e5737bc44e7445a5f",
+      "motion_csv_sha256": "2460799c1a13bf5c67d238540b23ef82c9b3ce4c994ad8f1fb93e68cc89cbbdd",
+      "status": "rejected",
+      "violations": [
+        "pip",
+        "dip"
+      ],
+      "steps": 156,
+      "retries": 6,
+      "peak_equilibrium_norm_N": 4.542990204699984e-07,
+      "max_applied_edc_N": 2.5,
+      "states": 157,
+      "volume_checks": 743866,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": false,
+          "first_80_s": 0.153,
+          "first_minus10_s": null,
+          "flexion_deg": 83.09016577347947,
+          "flexion_s": 0.168,
+          "extension_deg": -1.34780211316967,
+          "extension_s": 0.45,
+          "final_deg": -1.34780211316967
+        },
+        "dip": {
+          "ok": false,
+          "first_80_s": 0.135,
+          "first_minus10_s": null,
+          "flexion_deg": 89.64797965133019,
+          "flexion_s": 0.165,
+          "extension_deg": 3.1842498830631034,
+          "extension_s": 0.45,
+          "final_deg": 3.1842498830631034
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 1.253686296998069e-07
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 1.6718139536298082e-05,
+          "limit_N": 0.0001
+        },
+        "redistribution": {
+          "ok": true,
+          "edc_N": 2.5,
+          "change_N": 0.9599769259616804,
+          "total_variation_bound_N": 0.0003964374711578067,
+          "start_s": 0.195,
+          "end_s": 0.42
+        },
+        "p1_p2_clearance": {
+          "ok": true,
+          "min_mm": 0.1629049344210065
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.34880432572767933
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.4784845019911273
+        }
+      }
+    },
+    "stiff-high-load": {
+      "id": "IP-ROM-0ca1d7ce2adf",
+      "case": {
+        "steps": 150,
+        "duration": 0.45,
+        "flexor": 1.2,
+        "fds": 0.125,
+        "extensor": 3.0,
+        "hood_e": 4.0,
+        "damping": 1.31,
+        "dip_damping": 0.49,
+        "test": "IP-ROM",
+        "variant": "release"
+      },
+      "threads": 4,
+      "input_sha256": "3f374013afb224ab7718879adcae180f7f5e6beb3fd1b96bbde61b11e32a7010",
+      "xplt_sha256": "e83813102d40e3ee28d337298ab2551950a65b84aa92f1e981a2c8215cea908a",
+      "motion_csv_sha256": "86823b3d4f1a47c1482796e8ada7248a888fd04d256e07cbda47b82df072a037",
+      "status": "rejected",
+      "violations": [
+        "p1_p2_clearance"
+      ],
+      "steps": 158,
+      "retries": 9,
+      "peak_equilibrium_norm_N": 9.11251941013022e-07,
+      "max_applied_edc_N": 3.0,
+      "states": 159,
+      "volume_checks": 753342,
+      "positive": true,
+      "checks": {
+        "pip": {
+          "ok": true,
+          "first_80_s": 0.156,
+          "first_minus10_s": 0.405,
+          "flexion_deg": 82.08146041973545,
+          "flexion_s": 0.165,
+          "extension_deg": -31.92344312820478,
+          "extension_s": 0.447,
+          "final_deg": -31.89779485744146
+        },
+        "dip": {
+          "ok": true,
+          "first_80_s": 0.135,
+          "first_minus10_s": 0.423,
+          "flexion_deg": 89.29608163463446,
+          "flexion_s": 0.165,
+          "extension_deg": -16.058721404779604,
+          "extension_s": 0.45,
+          "final_deg": -16.058721404779604
+        },
+        "edc_input": {
+          "ok": true,
+          "max_error_N": 3.8623513720636993e-07
+        },
+        "edc_balance": {
+          "ok": true,
+          "max_error_N": 1.6126410161465543e-05,
+          "limit_N": 0.0001
+        },
+        "redistribution": {
+          "ok": true,
+          "edc_N": 3.0,
+          "change_N": 1.1221630017431266,
+          "total_variation_bound_N": 0.0003905058314872534,
+          "start_s": 0.195,
+          "end_s": 0.42
+        },
+        "p1_p2_clearance": {
+          "ok": false,
+          "min_mm": 0.0
+        },
+        "p2_p3_clearance": {
+          "ok": true,
+          "min_mm": 0.3101763944917767
+        },
+        "jacobian": {
+          "ok": true,
+          "minimum_ratio": 0.4786524462674081
+        }
+      }
+    }
+  }
+}

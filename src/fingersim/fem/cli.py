@@ -579,9 +579,21 @@ def add_parser(sub):
     drive.add_argument("--out", type=Path, help="集計用の新規ディレクトリ（既定は入力下の analysis）")
     rom = actions.add_parser("ip-rom", help="PIP・DIP の広域自由運動。全軟組織を厚さ方向 2 層の HEX8 で解く")
     rom.add_argument("directory", type=Path, help="入力と計算結果を置く新しいディレクトリ")
-    rom.add_argument("--loading", choices=("release", "taper", "hold"), help="伸展後半に両伸筋を緩めるか、側索を緩めるか、維持するか")
-    rom.add_argument("--lateral", type=float, help="基礎荷重に加える左右側索の合計荷重 [N]")
-    rom.add_argument("--central", type=float, help="基礎荷重に加える中央索の荷重 [N]")
+    rom.add_argument(
+        "--loading",
+        choices=("release", "hold", "unloaded"),
+        help="総指伸筋を終盤に緩めるか、保持するか、全腱無荷重で検査するか",
+    )
+    rom.add_argument("--extensor", type=float, help="総指伸筋の共通腱を引く最大荷重 [N]（0 は伸筋無荷重）")
+    rom.add_argument("--hood-e", type=float, help="感度比較用の共通腱の基質ヤング率 [MPa]")
+    rom.add_argument(
+        "--pip-profile",
+        choices=("palmar", "geometry", "original"),
+        help="PIP 支持組織の条件。掌側へ移した付着と新材料、形状変更のみ、または旧条件",
+    )
+    rom.add_argument("--dip-plate", choices=("palmar", "original"), help="DIP 掌側板の新旧比較")
+    rom.add_argument("--steps", type=int, help="時間刻みの感度検査用の基本増分数")
+    rom.add_argument("--duration", type=float, help="動解析の終了時刻 [s]。荷重の立ち上がり時刻は共通")
     mode = rom.add_mutually_exclusive_group()
     mode.add_argument("--prepare-only", action="store_true", help="入力だけを作成")
     mode.add_argument("--collect-only", action="store_true", help="保存済みの一次出力を再検査・再生")

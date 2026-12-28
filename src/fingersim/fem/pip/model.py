@@ -963,14 +963,15 @@ def sew(d):
         d.mesh_part(s.name, s.reference[-len(a) :][new], a, elems, faces, "hex8" if s.solid else "q4eas", s.h)
 
 
-def carriage(d, parts):
+def carriage(d, parts, *, x=None):
     """近位の共通把持部は x 並進のみ自由。荷重を 1 回だけ与える。"""
     mid = len(d.mat) + 1
     name = "carriage"
     mat = tag(d.mat, "material", type="rigid body", id=mid, name=name)
     tag(mat, "density", 1e-12)
     tag(mat, "override_com", 1)
-    x = -21 - d.case.extension
+    if x is None:
+        x = -21 - d.case.extension
     tag(mat, "center_of_mass", f"{x},0,5")
     idx = np.arange(d.n + 1, d.n + 4)
     d.mesh_part(name, np.array([[x, -1, 5], [x, 1, 5], [x, 0, 6]]), idx, idx[None], idx[None], "tri3", 0.05)

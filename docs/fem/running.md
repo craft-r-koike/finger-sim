@@ -1,6 +1,6 @@
 # FEBio 材料・接触試験の実行手順
 
-**[広域屈伸と全組織の再生](ip-rom.md)** には `uv run --frozen --extra fem fingersim fem ip-rom reports/fem/ip-rom --solver wsl-contact --threads 4` を使う。今後の関節運動は[共通方針](../../AGENTS.md)に従って腱駆動から求める。P01・P02 の指定角度試験の手順は従来の数値検証の再現用である。
+**[総指伸筋の単一入力による広域屈伸と全組織の再生](ip-rom.md)** には `uv run --frozen --extra fem fingersim fem ip-rom reports/fem/ip-palmar --solver wsl-contact --threads 4` を使う。総指伸筋の最大荷重は `--extensor`、共通腱の基質ヤング率は `--hood-e`。中央索と側索の荷重は求解後に測る。PIP の支持組織は `--pip-profile`、DIP の掌側板は `--dip-plate` で新旧の条件を比較する。今後の関節運動は[共通方針](../../AGENTS.md)に従って腱駆動から求める。P01・P02 の指定角度試験の手順は従来の数値検証の再現用である。
 
 [斜支靱帯と DIP の支持組織](ip-restraints.md) を含む二関節モデルでは、`--orl-test` で浅指屈筋腱を緩めた効果を比較する。`--dip-supports` は DIP の支持と斜支靱帯、従来の `--supports` は PIP の支持を選ぶ。
 
