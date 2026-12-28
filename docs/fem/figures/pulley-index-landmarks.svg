@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="485" viewBox="0 0 1140 485" role="img" aria-labelledby="t d"><title id="t">写真で読んだ示指の縁と長軸位置の感度</title><desc id="d">写真上のA2長140ピクセル。2通りの寸法仮定と、指先基準の研究の相対比較。</desc>
+<rect width="1140" height="485" fill="#fff"/><g font-family="Noto Sans JP,Yu Gothic,Meiryo,sans-serif" fill="#172C43" stroke-linejoin="round" stroke-linecap="round">
+<text x="17" y="36" font-size="25px" text-anchor="start" font-weight="740" fill="#172C43">示指写真の位置関係</text>
+<text x="1120" y="35" font-size="21px" text-anchor="end" font-weight="500" fill="#415D71">図2a　　左が近位、右が遠位</text>
+<path d="M19 55L1120 55" fill="none" stroke="#D5E1E5" stroke-width="2"/>
+<path d="M128.15 140L1082.15 140" fill="none" stroke="#DCE6E7" stroke-width="16"/>
+<rect x="205.0" y="116" width="371.0" height="48" rx="4" fill="#056B65"/>
+<text x="390.5" y="148" font-size="21px" text-anchor="middle" font-weight="650" fill="#ffffff">A2</text>
+<rect x="803.9" y="116" width="60.950000000000045" height="48" rx="4" fill="#295787"/>
+<text x="834.375" y="148" font-size="21px" text-anchor="middle" font-weight="650" fill="#ffffff">A3</text>
+<rect x="1023.85" y="116" width="63.599999999999795" height="48" rx="4" fill="#056B65"/>
+<text x="1055.6499999999999" y="148" font-size="21px" text-anchor="middle" font-weight="650" fill="#ffffff">A4</text>
+<path d="M1087.4499999999998 114L1087.4499999999998 166" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 5"/>
+<path d="M617.5999999999999 176L661.5999999999999 104" fill="none" stroke="#AF441D" stroke-width="6"/>
+<text x="689.5999999999999" y="103" font-size="21px" text-anchor="middle" font-weight="690" fill="#AF441D">C1</text>
+<path d="M205.0 107L205.0 173" fill="none" stroke="#172C43" stroke-width="1.5"/>
+<text x="205.0" y="95" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">511</text>
+<path d="M576.0 107L576.0 173" fill="none" stroke="#172C43" stroke-width="1.5"/>
+<text x="576.0" y="95" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">371</text>
+<path d="M803.9 107L803.9 173" fill="none" stroke="#172C43" stroke-width="1.5"/>
+<text x="803.9" y="95" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">285</text>
+<path d="M864.85 107L864.85 173" fill="none" stroke="#172C43" stroke-width="1.5"/>
+<text x="864.85" y="95" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">262</text>
+<path d="M1023.85 107L1023.85 173" fill="none" stroke="#172C43" stroke-width="1.5"/>
+<text x="1023.85" y="95" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">202</text>
+<text x="17" y="98" font-size="20px" text-anchor="start" font-weight="480" fill="#415D71">行番号</text>
+<text x="17" y="151" font-size="20px" text-anchor="start" font-weight="480" fill="#415D71">掌側投影</text>
+<text x="390.5" y="202" font-size="20px" text-anchor="middle" font-weight="610" fill="#056B65">140 px</text>
+<text x="834.375" y="202" font-size="20px" text-anchor="middle" font-weight="580" fill="#295787">基準は A3 中央</text>
+<text x="1120" y="201" font-size="19px" text-anchor="end" font-weight="500" fill="#415D71">近位縁のみ</text>
+<path d="M19 223L1121 223" fill="none" stroke="#D5E1E5" stroke-width="2"/>
+<text x="17" y="259" font-size="24px" text-anchor="start" font-weight="700" fill="#172C43">縮尺を変えたときの縁の位置</text>
+<text x="1118" y="258" font-size="20px" text-anchor="end" font-weight="500" fill="#415D71">各測定の A3 中央を 0 とした計算例（mm）</text>
+<text x="297.0" y="300" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">−30</text>
+<path d="M297.0 309L297.0 464" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="433.0" y="300" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">−20</text>
+<path d="M433.0 309L433.0 464" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="569.0" y="300" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">−10</text>
+<path d="M569.0 309L569.0 464" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="705.0" y="300" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">0</text>
+<path d="M705.0 309L705.0 464" fill="none" stroke="#415D71" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="841.0" y="300" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">10</text>
+<path d="M841.0 309L841.0 464" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="977.0" y="300" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">20</text>
+<path d="M977.0 309L977.0 464" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="15" y="347" font-size="18px" text-anchor="start" font-weight="560" fill="#415D71">A2 を 15.5 mm と仮定</text>
+<path d="M347.456 340L558.2560000000001 340" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="347.456" cy="340" r="5" fill="#056B65"/>
+<circle cx="558.2560000000001" cy="340" r="5" fill="#056B65"/>
+<text x="571.2560000000001" y="347" font-size="19px" text-anchor="start" font-weight="600" fill="#056B65">-10.8</text>
+<text x="452.856" y="330" font-size="17px" text-anchor="middle" font-weight="690" fill="#056B65">A2</text>
+<circle cx="812.712" cy="340" r="6" fill="#295787"/>
+<text x="800.712" y="347" font-size="19px" text-anchor="end" font-weight="600" fill="#295787">+7.9</text>
+<text x="826.712" y="346" font-size="19px" text-anchor="start" font-weight="480" fill="#295787">A4 近位縁</text>
+<text x="15" y="403" font-size="18px" text-anchor="start" font-weight="560" fill="#415D71">A2 を 19.75 mm と仮定</text>
+<path d="M249.40000000000003 396L518.0 396" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="249.40000000000003" cy="396" r="5" fill="#056B65"/>
+<circle cx="518.0" cy="396" r="5" fill="#056B65"/>
+<text x="531.0" y="403" font-size="19px" text-anchor="start" font-weight="600" fill="#056B65">-13.8</text>
+<text x="383.7" y="386" font-size="17px" text-anchor="middle" font-weight="690" fill="#056B65">A2</text>
+<circle cx="842.2239999999999" cy="396" r="6" fill="#295787"/>
+<text x="830.2239999999999" y="403" font-size="19px" text-anchor="end" font-weight="600" fill="#295787">+10.1</text>
+<text x="856.2239999999999" y="402" font-size="19px" text-anchor="start" font-weight="480" fill="#295787">A4 近位縁</text>
+<text x="15" y="459" font-size="18px" text-anchor="start" font-weight="560" fill="#415D71">Dinç ら・指先基準</text>
+<path d="M315.428 452L567.3 452" fill="none" stroke="#056B65" stroke-width="9" stroke-dasharray="5 7"/>
+<circle cx="315.428" cy="452" r="5" fill="#056B65"/>
+<circle cx="567.3" cy="452" r="5" fill="#056B65"/>
+<text x="580.3" y="459" font-size="19px" text-anchor="start" font-weight="600" fill="#056B65">-10.1*</text>
+<text x="441.36400000000003" y="442" font-size="17px" text-anchor="middle" font-weight="690" fill="#056B65">A2</text>
+<path d="M819.036 452L935.1800000000001 452" fill="none" stroke="#295787" stroke-width="9"/>
+<circle cx="819.036" cy="452" r="6" fill="#295787"/>
+<text x="807.036" y="459" font-size="19px" text-anchor="end" font-weight="600" fill="#295787">+8.4</text>
+<text x="947.1800000000001" y="458" font-size="19px" text-anchor="start" font-weight="480" fill="#295787">A4</text>
+</g></svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 545" width="1200" height="545" role="img" aria-labelledby="title desc">
+<title id="title">輪状部の横断模式図と腱鞘の変形</title>
+<desc id="desc">上が掌側。FDS は近位で FDP の掌側にあり、二束に分かれて FDP の両脇から骨側へ回る。FDS 停止より遠位には FDP が残る。</desc>
+<defs>
+  <linearGradient id="bone" x2="0" y2="1"><stop stop-color="#E0D3BB"/><stop offset=".43" stop-color="#F9F5EC"/><stop offset=".68" stop-color="#F4EDE0"/><stop offset="1" stop-color="#E0D3BB"/></linearGradient>
+  <linearGradient id="ring" x2="0" y2="1"><stop stop-color="#63AAA7"/><stop offset=".29" stop-color="#A3D7CF"/><stop offset=".55" stop-color="#D3EEE8"/><stop offset=".77" stop-color="#9BCFCB"/><stop offset="1" stop-color="#59A0A2"/></linearGradient>
+  <linearGradient id="joint" x2="0" y2="1"><stop stop-color="#7DA5BF"/><stop offset=".48" stop-color="#DEECF3"/><stop offset="1" stop-color="#7DA5BF"/></linearGradient>
+  <linearGradient id="hand" x2="0" y2="1"><stop stop-color="#E4EEF2"/><stop offset=".5" stop-color="#FAFCFD"/><stop offset="1" stop-color="#E4EEF2"/></linearGradient>
+</defs>
+<rect width="1200" height="545" fill="#FFFFFF"/>
+<g font-family="Noto Sans JP, Yu Gothic, Hiragino Sans, Meiryo, sans-serif" fill="#162E45" stroke-linejoin="round" stroke-linecap="round">
+<text x="22" y="35" font-size="26" text-anchor="start" fill="#162E45" font-weight="720">横断面で見る屈筋腱の位置</text>
+<text x="1178" y="34" font-size="20" text-anchor="end" fill="#475E70" font-weight="500">上が掌側、下が骨側　　輪状部の両端を丸で示す</text>
+<path d="M22 55 L1178 55" fill="none" stroke="#D1DFE5" stroke-width="2" opacity="1"/>
+<g transform="translate(205 208) scale(1)">
+<text x="0" y="-112" font-size="23" text-anchor="middle" fill="#162E45" font-weight="700">A1 近傍</text>
+<path d="M-109 40 Q-115 16 -85 20 Q-12 45 84 20 Q118 15 109 49 C108 111 -99 113 -109 40 Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M-92 15 Q-69 0 -54 11 Q0 31 63 11 Q91 1 94 11 L94 30 Q82 28 66 34 Q0 51 -69 33 Q-90 29 -92 32 Z" fill="#C6E0BC" stroke="#527952" stroke-width="2" opacity="1"/>
+<path d="M-85 19 C-98 -121 98 -121 85 19" fill="none" stroke="#153B63" stroke-width="14" opacity="1"/>
+<path d="M-85 19 C-98 -121 98 -121 85 19" fill="none" stroke="#B8D3E5" stroke-width="8" opacity="1"/>
+<ellipse cx="-85" cy="19" rx="7.2" ry="7.2" fill="#fff" stroke="#153B63" stroke-width="4"/>
+<ellipse cx="85" cy="19" rx="7.2" ry="7.2" fill="#fff" stroke="#153B63" stroke-width="4"/>
+<ellipse cx="0" cy="-52" rx="56" ry="19" fill="#E4D6F0" stroke="#8260A9" stroke-width="2.2"/>
+<text x="0" y="-44" font-size="19" text-anchor="middle" fill="#8260A9" font-weight="700">FDS</text>
+<ellipse cx="0" cy="-9" rx="48" ry="19" fill="#CDDEF5" stroke="#24599B" stroke-width="2.2"/>
+<text x="0" y="-2" font-size="19" text-anchor="middle" fill="#24599B" font-weight="700">FDP</text>
+<text x="0" y="66" font-size="18" text-anchor="middle" fill="#162E45" font-weight="590">MCP 掌側板付近</text>
+<text x="0" y="126" font-size="22" text-anchor="middle" fill="#475E70" font-weight="600">FDS が掌側</text>
+</g>
+<g transform="translate(600 208) scale(1)">
+<text x="0" y="-112" font-size="23" text-anchor="middle" fill="#162E45" font-weight="700">A3 近傍</text>
+<path d="M-109 40 Q-115 16 -85 20 Q-12 45 84 20 Q118 15 109 49 C108 111 -99 113 -109 40 Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M-92 15 Q-69 0 -54 11 Q0 31 63 11 Q91 1 94 11 L94 30 Q82 28 66 34 Q0 51 -69 33 Q-90 29 -92 32 Z" fill="#C6E0BC" stroke="#527952" stroke-width="2" opacity="1"/>
+<path d="M-85 19 C-98 -121 98 -121 85 19" fill="none" stroke="#153B63" stroke-width="14" opacity="1"/>
+<path d="M-85 19 C-98 -121 98 -121 85 19" fill="none" stroke="#B8D3E5" stroke-width="8" opacity="1"/>
+<ellipse cx="-85" cy="19" rx="7.2" ry="7.2" fill="#fff" stroke="#153B63" stroke-width="4"/>
+<ellipse cx="85" cy="19" rx="7.2" ry="7.2" fill="#fff" stroke="#153B63" stroke-width="4"/>
+<ellipse cx="0" cy="-43" rx="55" ry="25" fill="#CDDEF5" stroke="#24599B" stroke-width="2.2"/>
+<text x="0" y="-35" font-size="19" text-anchor="middle" fill="#24599B" font-weight="700">FDP</text>
+<ellipse cx="-37" cy="-3" rx="31" ry="14" fill="#E4D6F0" stroke="#8260A9" stroke-width="2.2"/>
+<text x="-37" y="3" font-size="16" text-anchor="middle" fill="#8260A9" font-weight="700">FDS</text>
+<ellipse cx="37" cy="-3" rx="31" ry="14" fill="#E4D6F0" stroke="#8260A9" stroke-width="2.2"/>
+<text x="37" y="3" font-size="16" text-anchor="middle" fill="#8260A9" font-weight="700">FDS</text>
+<text x="0" y="66" font-size="18" text-anchor="middle" fill="#162E45" font-weight="590">PIP 掌側板付近</text>
+<text x="0" y="126" font-size="22" text-anchor="middle" fill="#475E70" font-weight="600">FDP が掌側</text>
+</g>
+<g transform="translate(995 208) scale(1)">
+<text x="0" y="-112" font-size="23" text-anchor="middle" fill="#162E45" font-weight="700">A4 遠位側の例</text>
+<path d="M-109 40 Q-115 16 -85 20 Q-12 45 84 20 Q118 15 109 49 C108 111 -99 113 -109 40 Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M-91 34 L-85 20 Q-67 14 -60 30 M60 30 Q73 15 85 20 L91 34" fill="#E6DAC3" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M-85 23 C-98 -121 98 -121 85 23" fill="none" stroke="#106B73" stroke-width="14" opacity="1"/>
+<path d="M-85 23 C-98 -121 98 -121 85 23" fill="none" stroke="#A0D6CB" stroke-width="8" opacity="1"/>
+<ellipse cx="-85" cy="23" rx="7.2" ry="7.2" fill="#fff" stroke="#106B73" stroke-width="4"/>
+<ellipse cx="85" cy="23" rx="7.2" ry="7.2" fill="#fff" stroke="#106B73" stroke-width="4"/>
+<ellipse cx="0" cy="-26" rx="54" ry="35" fill="#CDDEF5" stroke="#24599B" stroke-width="2.2"/>
+<text x="0" y="-19" font-size="20" text-anchor="middle" fill="#24599B" font-weight="700">FDP</text>
+<text x="0" y="66" font-size="18" text-anchor="middle" fill="#162E45" font-weight="590">P2 の両側の骨稜</text>
+<text x="0" y="126" font-size="22" text-anchor="middle" fill="#475E70" font-weight="600">FDS 停止域を越えた断面</text>
+</g>
+<path d="M22 365 L1178 365" fill="none" stroke="#D1DFE5" stroke-width="2" opacity="1"/>
+<text x="25" y="411" font-size="23" text-anchor="start" fill="#162E45" font-weight="680">屈曲に伴う接近</text>
+<text x="25" y="450" font-size="21" text-anchor="start" fill="#475E70" font-weight="480">薄い部位がたわみ、</text>
+<text x="25" y="483" font-size="21" text-anchor="start" fill="#475E70" font-weight="480">厚い部位が接近する。</text>
+<g transform="translate(490 457) scale(1)">
+<path d="M-187 4H187" fill="none" stroke="#94AABE" stroke-width="10" opacity="1"/>
+<path d="M-111 -16 Q0 -20 111 -16" fill="none" stroke="#81A3AB" stroke-width="5" opacity="1"/>
+<rect x="-195" y="-25" width="90" height="18" rx="4" fill="#B4DBD3" stroke="#106B73" stroke-width="2"/>
+<rect x="105" y="-25" width="90" height="18" rx="4" fill="#B4DBD3" stroke="#106B73" stroke-width="2"/>
+<text x="0" y="60" font-size="21" text-anchor="middle" fill="#475E70" font-weight="550">伸展位</text>
+</g>
+<g transform="translate(965 457) scale(1)">
+<path d="M-187 4H187" fill="none" stroke="#94AABE" stroke-width="10" opacity="1"/>
+<path d="M-56 -16 C-10 -16 -34 -69 0 -69 S15 -16 56 -16" fill="none" stroke="#81A3AB" stroke-width="5" opacity="1"/>
+<rect x="-131" y="-25" width="90" height="18" rx="4" fill="#B4DBD3" stroke="#106B73" stroke-width="2"/>
+<rect x="41" y="-25" width="90" height="18" rx="4" fill="#B4DBD3" stroke="#106B73" stroke-width="2"/>
+<text x="0" y="60" font-size="21" text-anchor="middle" fill="#475E70" font-weight="550">屈曲位の局所模式</text>
+</g>
+<path d="M696 444H752 M742 435L752 444L742 453" fill="none" stroke="#162E45" stroke-width="2.5" opacity="1"/>
+</g>
+</svg>

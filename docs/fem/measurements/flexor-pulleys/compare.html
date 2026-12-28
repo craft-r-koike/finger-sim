@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>解剖写真と測線の照合 ｜ 屈筋腱鞘</title>
+<style>
+:root{--ink:#162f46;--mute:#466276;--green:#056960;--orange:#a8471e;--rule:#cedee1;--pale:#eef5f5}
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:var(--ink);font:15px/1.7 "Noto Sans JP","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:28px 34px}header,footer{color:var(--mute);font-size:13px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--rule)}header b{letter-spacing:.085em;color:var(--green)}
+h1{font-size:clamp(23px,3.2vw,30px);margin:18px 0 4px}h2{font-size:18px;margin:0}p{margin:6px 0 12px}a{color:var(--green);text-decoration:underline;text-underline-offset:.2em}button,select{border:1px solid #b9cdd1;padding:10px 14px;background:white;font:inherit;font-weight:570;color:var(--ink);border-radius:6px;max-width:100%;cursor:pointer}button:hover,select:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--green);color:white}
+select{min-width:240px;flex:1}button:focus-visible,select:focus-visible{outline:3px solid #4578b2}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#choose{margin:22px 0 18px}#choice{max-width:475px}#body{background:white;border:1px solid var(--rule);padding:21px 25px;border-radius:9px}
+#meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#meta strong{font-size:26px;color:var(--orange)}#meta .kind{display:inline-block;background:var(--pale);padding:4px 10px;color:var(--green);font-weight:650}
+#guide{padding:11px 14px;background:#f2f7f8;border-left:3px solid var(--green);font-size:14px}
+#bars{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+#bars>div{min-width:0}
+#paper,#trace{display:block;width:100%;height:auto}
+#raw,#sample{position:relative;margin-top:8px;outline:1px solid var(--rule);background:#fbfdfd}
+#raw{display:grid;align-items:center;justify-items:center}
+#load{border-color:var(--green);color:var(--green)}
+#prompt{max-width:330px;text-align:center;padding:22px}
+#prompt p{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+#angles{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#angles button{padding:5px 12px;font-size:14px}
+#figure,#source{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#source a{font-size:13px}#source,#figure{min-height:32px} @media(min-width:761px) and (max-width:930px){#source,#figure{height:57px}}
+.small{font-size:13px;color:var(--mute)}
+#labels{font-size:13px;margin:8px 0;gap:14px}
+.key{font-weight:650}
+#scan{display:flex;flex-wrap:wrap;gap:5px 25px;margin-top:12px;border-top:1px solid var(--rule);padding-top:12px;font-family:Consolas,"Noto Sans JP",sans-serif;font-size:14px}
+#angles button:before{content:attr(data-x);color:inherit}
+footer{margin-top:20px}#read{font-size:14px;color:var(--mute)}
+#prompt button{font-size:14px}
+@media(max-width:760px){main{padding:15px 10px}#body{padding:15px}#bars{grid-template-columns:1fr}#choose select{min-width:100%;width:100%}#meta{gap:6px 14px}#raw{min-height:150px}#raw:has(img[hidden]){aspect-ratio:auto!important}#meta strong{font-size:22px}#angles button{padding:9px 12px}#bars>div:first-child{order:2}#prompt{padding:4px}}
+</style></head>
+<body><main>
+<header><b>FINGER SIM　 /　解剖画像の計測記録</b><span>右示指の検討資料　　2026.12.28</span></header>
+<h1>屈筋腱鞘の原図と測線を見比べる</h1>
+<p id="read">長軸を 0°、横走を 90° とした写真上の角度。選択した測線の両端は、解剖学的な付着点とは限りません。</p>
+<div class="row" id="choose">
+<label for="choice">測線を選択</label><select id="choice"></select>
+<button id="mode" type="button" aria-pressed="false">同じ図の全測線</button>
+<button id="places" type="button" aria-pressed="false">示指の縁を表示</button>
+<button id="hide" type="button" hidden>原図を閉じる</button></div>
+<div id="body">
+<div id="meta" aria-live="polite"><h2 id="name"></h2><strong id="angle"></strong><span class="kind" id="what"></span><span class="small" id="bound"></span></div>
+<div id="guide"></div>
+<div id="angles" aria-label="同じ原図の測線"></div>
+<div class="row" id="labels"><span class="key" style="color:var(--green)">━ 指の局所長軸</span><span class="key" style="color:var(--orange)">━ 選択した測線</span><span>紫は他の測線、赤茶の点線は延長線</span><span>格子は 50 px 間隔</span></div>
+<div id="bars">
+ <div><div id="source"><b id="ref"></b><span><a id="pmc" target="_blank" rel="noopener">論文の図説明</a>　<a id="orig" target="_blank" rel="noopener">原寸 JPEG</a></span></div>
+ <div id="raw"><div id="prompt"><p id="tip">解剖写真を含みます。原図を表示するときだけ NCBI の公開資料に接続します。</p><button type="button" id="load">原図を隣に表示</button></div><img id="paper" hidden alt="選択した論文の原図"></div>
+ </div>
+ <div><div id="figure"><b>原図と同一の画素座標</b><span class="small" id="size"></span></div><div id="sample"><svg id="trace" role="img" aria-label="測定位置を示す図"></svg></div></div>
+</div>
+<div id="scan"><span id="a"></span><span id="b"></span><span id="pointer"></span></div>
+</div>
+<footer>
+<p>原図と測線は別々に表示します。原図または格子を指すと、格子側に同じ位置を示します。右向きが X 正、下向きが Y 正です。誤差幅は4点がそれぞれ半径3 px の範囲で移動した場合の幾何学上の上限であり、信頼区間ではありません。</p>
+<p>原著　Julio De Las Heras ら（2024）<a href="https://doi.org/10.1111/joa.14031" target="_blank" rel="noopener">What is new in flexor tendon pulleys and the gaps between them in triphalangeal fingers of the hand?</a> Journal of Anatomy, 245. © 2024 The Authors. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>。原図は PMC11161822.1 の公開画像を無加工で参照します。計測値は今回の独自の読み取りです。</p>
+</footer>
+</main>
+<script>
+'use strict'
+// Offline copies of angles.csv and index-axis.csv, in their original row order.
+const db={
+  rows: [
+    {"id": "I1", "band": "C1", "figure": "2a", "specimen": "示指・左右明記なし", "feature": "明るい帯の見える片腕", "kind": "部分", "travel": "画像左へ", "img": "JOA-245-12-g004.jpg", "width": 709, "height": 648, "axis_x1": 86, "axis_y1": 622, "axis_x2": 80, "axis_y2": 18, "line_x1": 91, "line_y1": 350, "line_x2": 31, "line_y2": 313, "length_px": 70.49, "deg": 57.77, "min3_deg": 52.32, "max3_deg": 63.22, "min5_deg": 48.67, "max5_deg": 66.87, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0002/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g004.jpg"},
+    {"id": "L1", "band": "C1", "figure": "5a", "specimen": "左手・指種不明", "feature": "白い斜走帯の中央部", "kind": "部分", "travel": "橈→尺", "img": "JOA-245-12-g011.jpg", "width": 709, "height": 353, "axis_x1": 136, "axis_y1": 264, "axis_x2": 121, "axis_y2": 42, "line_x1": 87, "line_y1": 134, "line_x2": 134, "line_y2": 102, "length_px": 56.86, "deg": 59.62, "min3_deg": 52.01, "max3_deg": 67.22, "min5_deg": 46.91, "max5_deg": 72.32, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0005/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g011.jpg"},
+    {"id": "R1", "band": "C1", "figure": "8b", "specimen": "右小指", "feature": "染色帯の中央部", "kind": "部分", "travel": "橈→尺", "img": "JOA-245-12-g001.jpg", "width": 661, "height": 856, "axis_x1": 484, "axis_y1": 503, "axis_x2": 377, "axis_y2": 247, "line_x1": 458, "line_y1": 419, "line_x2": 374, "line_y2": 371, "length_px": 96.75, "deg": 37.57, "min3_deg": 32.78, "max3_deg": 42.37, "min5_deg": 29.57, "max5_deg": 45.57, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0008/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g001.jpg"},
+    {"id": "M1", "band": "C1", "figure": "11a", "specimen": "左中指", "feature": "染色帯の中央部", "kind": "部分", "travel": "橈→尺", "img": "JOA-245-12-g010.jpg", "width": 661, "height": 961, "axis_x1": 175, "axis_y1": 642, "axis_x2": 126, "axis_y2": 448, "line_x1": 130, "line_y1": 582, "line_x2": 186, "line_y2": 549, "length_px": 65.0, "deg": 73.66, "min3_deg": 66.65, "max3_deg": 80.68, "min5_deg": 61.95, "max5_deg": 85.38, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0011/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g010.jpg"},
+    {"id": "X1", "band": "C1", "figure": "10c", "specimen": "右環指", "feature": "交差部の左下から右上", "kind": "短区間", "travel": "尺→橈", "img": "JOA-245-12-g012.jpg", "width": 709, "height": 384, "axis_x1": 296, "axis_y1": 277, "axis_x2": 309, "axis_y2": 190, "line_x1": 289, "line_y1": 247, "line_x2": 319, "line_y2": 219, "length_px": 41.04, "deg": 38.48, "min3_deg": 26.16, "max3_deg": 50.79, "min5_deg": 17.84, "max5_deg": 59.11, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0010/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g012.jpg"},
+    {"id": "X2", "band": "C1", "figure": "10c", "specimen": "右環指", "feature": "交差部の右下から左上", "kind": "短区間", "travel": "橈→尺", "img": "JOA-245-12-g012.jpg", "width": 709, "height": 384, "axis_x1": 296, "axis_y1": 277, "axis_x2": 309, "axis_y2": 190, "line_x1": 311, "line_y1": 249, "line_x2": 288, "line_y2": 221, "length_px": 36.24, "deg": 47.9, "min3_deg": 34.46, "max3_deg": 61.34, "min5_deg": 25.35, "max5_deg": 70.45, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0010/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g012.jpg"},
+    {"id": "L2", "band": "C2", "figure": "8a", "specimen": "左手・指種不明", "feature": "染色帯の中央部", "kind": "部分", "travel": "尺→橈", "img": "JOA-245-12-g001.jpg", "width": 661, "height": 856, "axis_x1": 103, "axis_y1": 410, "axis_x2": 122, "axis_y2": 239, "line_x1": 145, "line_y1": 330, "line_x2": 82, "line_y2": 309, "length_px": 66.41, "deg": 77.91, "min3_deg": 70.72, "max3_deg": 85.09, "min5_deg": 65.91, "max5_deg": 89.9, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0008/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g001.jpg"},
+    {"id": "M3a", "band": "C3", "figure": "11a", "specimen": "左中指", "feature": "染色域の合流部から画面右上", "kind": "不採用", "travel": "保留", "img": "JOA-245-12-g010.jpg", "width": 661, "height": 961, "axis_x1": 116, "axis_y1": 292, "axis_x2": 76, "axis_y2": 110, "line_x1": 91, "line_y1": 190, "line_x2": 125, "line_y2": 169, "length_px": 39.96, "deg": 70.69, "min3_deg": 60.21, "max3_deg": 81.17, "min5_deg": 53.13, "max5_deg": 88.26, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0011/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g010.jpg"},
+    {"id": "M3b", "band": "C3", "figure": "11a", "specimen": "左中指", "feature": "同じ染色域の画面左上から右上", "kind": "不採用", "travel": "保留", "img": "JOA-245-12-g010.jpg", "width": 661, "height": 961, "axis_x1": 116, "axis_y1": 292, "axis_x2": 76, "axis_y2": 110, "line_x1": 55, "line_y1": 179, "line_x2": 125, "line_y2": 169, "length_px": 70.71, "deg": 85.73, "min3_deg": 79.02, "max3_deg": 90, "min5_deg": 74.53, "max5_deg": 90, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0011/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g010.jpg"},
+    {"id": "E1", "band": "A1", "figure": "2c", "specimen": "指種・左右未指定", "feature": "最も近位の輪の近位縁中央", "kind": "縁", "travel": "判定外", "img": "JOA-245-12-g004.jpg", "width": 709, "height": 648, "axis_x1": 423, "axis_y1": 440, "axis_x2": 421, "axis_y2": 196, "line_x1": 375, "line_y1": 407, "line_x2": 467, "line_y2": 404, "length_px": 92.05, "deg": 88.6, "min3_deg": 83.46, "max3_deg": 90, "min5_deg": 80.02, "max5_deg": 90, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0002/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g004.jpg"},
+    {"id": "E2", "band": "A2", "figure": "2a", "specimen": "示指・左右明記なし", "feature": "遠位縁の中央付近", "kind": "縁", "travel": "判定外", "img": "JOA-245-12-g004.jpg", "width": 709, "height": 648, "axis_x1": 86, "axis_y1": 622, "axis_x2": 80, "axis_y2": 18, "line_x1": 50, "line_y1": 374, "line_x2": 108, "line_y2": 370, "length_px": 58.14, "deg": 86.62, "min3_deg": 80.13, "max3_deg": 90, "min5_deg": 75.77, "max5_deg": 90, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0002/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g004.jpg"},
+    {"id": "E3", "band": "A3", "figure": "2a", "specimen": "示指・左右明記なし", "feature": "遠位縁の中央付近", "kind": "縁", "travel": "判定外", "img": "JOA-245-12-g004.jpg", "width": 709, "height": 648, "axis_x1": 86, "axis_y1": 622, "axis_x2": 80, "axis_y2": 18, "line_x1": 50, "line_y1": 264, "line_x2": 105, "line_y2": 261, "length_px": 55.08, "deg": 87.45, "min3_deg": 80.62, "max3_deg": 90, "min5_deg": 76.04, "max5_deg": 90, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0002/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g004.jpg"},
+    {"id": "E4", "band": "A4", "figure": "2a", "specimen": "示指・左右明記なし", "feature": "近位縁の中央付近", "kind": "縁", "travel": "判定外", "img": "JOA-245-12-g004.jpg", "width": 709, "height": 648, "axis_x1": 86, "axis_y1": 622, "axis_x2": 80, "axis_y2": 18, "line_x1": 52, "line_y1": 208, "line_x2": 106, "line_y2": 204, "length_px": 54.15, "deg": 86.33, "min3_deg": 79.4, "max3_deg": 90, "min5_deg": 74.74, "max5_deg": 90, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0002/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g004.jpg"},
+    {"id": "E5", "band": "A5", "figure": "11a", "specimen": "左中指", "feature": "染色帯中央の横断線", "kind": "帯", "travel": "判定外", "img": "JOA-245-12-g010.jpg", "width": 661, "height": 961, "axis_x1": 116, "axis_y1": 292, "axis_x2": 76, "axis_y2": 110, "line_x1": 68, "line_y1": 124, "line_x2": 130, "line_y2": 113, "length_px": 62.97, "deg": 87.67, "min3_deg": 80.35, "max3_deg": 90, "min5_deg": 75.45, "max5_deg": 90, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0011/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g010.jpg"},
+    {"id": "D1a", "band": "C1", "figure": "1", "specimen": "原著の掌側模式画", "feature": "左下から右上", "kind": "模式図", "travel": "判定外", "img": "JOA-245-12-g002.jpg", "width": 661, "height": 1215, "axis_x1": 184, "axis_y1": 695, "axis_x2": 181, "axis_y2": 231, "line_x1": 157, "line_y1": 654, "line_x2": 209, "line_y2": 558, "length_px": 109.18, "deg": 28.81, "min3_deg": 24.92, "max3_deg": 32.7, "min5_deg": 22.32, "max5_deg": 35.3, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0001/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g002.jpg"},
+    {"id": "D1b", "band": "C1", "figure": "1", "specimen": "原著の掌側模式画", "feature": "右下から左上", "kind": "模式図", "travel": "判定外", "img": "JOA-245-12-g002.jpg", "width": 661, "height": 1215, "axis_x1": 184, "axis_y1": 695, "axis_x2": 181, "axis_y2": 231, "line_x1": 215, "line_y1": 656, "line_x2": 158, "line_y2": 562, "length_px": 109.93, "deg": 30.86, "min3_deg": 26.99, "max3_deg": 34.73, "min5_deg": 24.41, "max5_deg": 37.32, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0001/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g002.jpg"},
+    {"id": "D2a", "band": "C2", "figure": "1", "specimen": "原著の掌側模式画", "feature": "左下から右上", "kind": "模式図", "travel": "判定外", "img": "JOA-245-12-g002.jpg", "width": 661, "height": 1215, "axis_x1": 184, "axis_y1": 695, "axis_x2": 181, "axis_y2": 231, "line_x1": 156, "line_y1": 473, "line_x2": 207, "line_y2": 418, "length_px": 75.01, "deg": 43.21, "min3_deg": 37.88, "max3_deg": 48.54, "min5_deg": 34.31, "max5_deg": 52.11, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0001/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g002.jpg"},
+    {"id": "D2b", "band": "C2", "figure": "1", "specimen": "原著の掌側模式画", "feature": "右下から左上", "kind": "模式図", "travel": "判定外", "img": "JOA-245-12-g002.jpg", "width": 661, "height": 1215, "axis_x1": 184, "axis_y1": 695, "axis_x2": 181, "axis_y2": 231, "line_x1": 211, "line_y1": 470, "line_x2": 156, "line_y2": 420, "length_px": 74.33, "deg": 47.36, "min3_deg": 41.98, "max3_deg": 52.73, "min5_deg": 38.39, "max5_deg": 56.32, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0001/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g002.jpg"},
+    {"id": "D3a", "band": "C3", "figure": "1", "specimen": "原著の掌側模式画", "feature": "左下から右上", "kind": "模式図", "travel": "判定外", "img": "JOA-245-12-g002.jpg", "width": 661, "height": 1215, "axis_x1": 184, "axis_y1": 695, "axis_x2": 181, "axis_y2": 231, "line_x1": 157, "line_y1": 309, "line_x2": 195, "line_y2": 264, "length_px": 58.9, "deg": 40.55, "min3_deg": 33.96, "max3_deg": 47.14, "min5_deg": 29.54, "max5_deg": 51.56, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0001/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g002.jpg"},
+    {"id": "D3b", "band": "C3", "figure": "1", "specimen": "原著の掌側模式画", "feature": "右下から左上", "kind": "模式図", "travel": "判定外", "img": "JOA-245-12-g002.jpg", "width": 661, "height": 1215, "axis_x1": 184, "axis_y1": 695, "axis_x2": 181, "axis_y2": 231, "line_x1": 197, "line_y1": 300, "line_x2": 167, "line_y2": 265, "length_px": 46.1, "deg": 40.23, "min3_deg": 32.01, "max3_deg": 48.45, "min5_deg": 26.47, "max5_deg": 53.99, "figure_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161822/figure/joa14031-fig-0001/", "original_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11161822.1/JOA-245-12-g002.jpg"}
+  ],
+  pos: [
+    {"feature": "A2_P", "row_px": 511, "axis_col_px": 84.9, "s_over_A2": -1.69643, "low_4px": -1.79924, "high_4px": -1.60473, "example_15p5_mm": -26.295, "example_19p75_mm": -33.504, "photo": "JOA-245-12-g004.jpg", "figure": "2a"},
+    {"feature": "A2_D", "row_px": 371, "axis_col_px": 83.51, "s_over_A2": -0.69643, "low_4px": -0.79924, "high_4px": -0.60473, "example_15p5_mm": -10.795, "example_19p75_mm": -13.754, "photo": "JOA-245-12-g004.jpg", "figure": "2a"},
+    {"feature": "C1_mid", "row_px": 347, "axis_col_px": 83.27, "s_over_A2": -0.525, "low_4px": -0.61742, "high_4px": -0.44257, "example_15p5_mm": -8.138, "example_19p75_mm": -10.369, "photo": "JOA-245-12-g004.jpg", "figure": "2a"},
+    {"feature": "A3_P", "row_px": 285, "axis_col_px": 82.65, "s_over_A2": -0.08214, "low_4px": -0.11742, "high_4px": -0.05068, "example_15p5_mm": -1.273, "example_19p75_mm": -1.622, "photo": "JOA-245-12-g004.jpg", "figure": "2a"},
+    {"feature": "A3_mid", "row_px": 273.5, "axis_col_px": 82.54, "s_over_A2": 0.0, "low_4px": 0.0, "high_4px": 0.0, "example_15p5_mm": 0.0, "example_19p75_mm": 0.0, "photo": "JOA-245-12-g004.jpg", "figure": "2a"},
+    {"feature": "A3_D", "row_px": 262, "axis_col_px": 82.42, "s_over_A2": 0.08214, "low_4px": 0.05068, "high_4px": 0.11742, "example_15p5_mm": 1.273, "example_19p75_mm": 1.622, "photo": "JOA-245-12-g004.jpg", "figure": "2a"},
+    {"feature": "A4_P", "row_px": 202, "axis_col_px": 81.83, "s_over_A2": 0.51071, "low_4px": 0.42905, "high_4px": 0.60227, "example_15p5_mm": 7.916, "example_19p75_mm": 10.087, "photo": "JOA-245-12-g004.jpg", "figure": "2a"}
+  ]
+}
+const $=i=>document.getElementById(i)
+const rows=db.rows,byId=Object.fromEntries(rows.map(r=>[r.id,r]))
+let online=false,all=false,places=false,active=null
+for(const [title,range] of [['十字部の写真',rows.slice(0,9)],['輪状部の縁・帯',rows.slice(9,14)],['原著の模式画',rows.slice(14)]]){
+ const g=document.createElement('optgroup');g.label=title
+ for(const r of range){const o=new Option(r.id+'　'+r.band+'　図'+r.figure+'　'+r.specimen,r.id);g.append(o)}
+ $('choice').append(g)
+}
+const fmt=n=>n.toFixed(1)+'°'
+const axis=r=>[r.axis_x1,r.axis_y1,r.axis_x2,r.axis_y2]
+const band=r=>[r.line_x1,r.line_y1,r.line_x2,r.line_y2]
+const label=v=>'('+v[0]+', '+v[1]+') → ('+v[2]+', '+v[3]+')'
+function shape(tag,a,txt=''){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const [k,v] of Object.entries(a))el.setAttribute(k,v)
+ if(txt)el.textContent=txt
+ $('trace').appendChild(el);return el
+}
+function stroke(quad,col,sw,dash=''){
+ const [x1,y1,x2,y2]=quad
+ shape('line',{x1,y1,x2,y2,stroke:col,'stroke-width':sw,'stroke-linecap':'round','stroke-dasharray':dash})
+}
+function ends(q,color){
+ for(let i=0;i<=2;i+=2)shape('circle',{cx:q[i],cy:q[i+1],r:4.8,fill:color,stroke:'#fff','stroke-width':1.4})
+}
+function photo(){
+ const a=active
+ $('hide').hidden=!online
+ $('paper').hidden=true;$('prompt').hidden=false
+ $('tip').textContent='解剖写真を含みます。原図の表示中は、切り替えに応じて NCBI の公開資料に接続します。'
+ $('load').hidden=false
+ if(!online){$('paper').removeAttribute('src');return}
+ $('load').hidden=true;$('tip').textContent='原図を読み込んでいます。'
+ $('paper').onload=()=>{
+  if($('paper').naturalWidth!==a.width||$('paper').naturalHeight!==a.height){$('tip').textContent='原画像の寸法が変更されています。原寸を確認してください。';return}
+  $('paper').hidden=false;$('prompt').hidden=true
+ }
+ $('paper').onerror=()=>{$('tip').textContent='原図を取得できません。上の「論文の図説明」を開いてご確認ください。';$('load').hidden=false}
+ $('paper').src=a.original_url
+}
+function change(id){
+ const old=active;active=byId[id]; const r=active
+ $('choice').value=id
+ $('name').textContent=r.band+'　図'+r.figure+'　'+r.specimen
+ $('angle').textContent=fmt(r.deg)
+ $('what').textContent=r.kind==='不採用'?'角度採用を保留':r.kind==='模式図'?'絵の角度':r.kind==='縁'?'縁の角度':r.kind==='帯'?'帯の角度':'見える部分の投影角'
+ $('bound').textContent='端点移動 3 px　'+fmt(r.min3_deg)+' 〜 '+fmt(r.max3_deg)
+ const note=r.id==='I1'?'赤い正中線が縦の基準。原図では手の左右を確認できないため、向きは画面上でのみ記載。':r.id==='L2'?'左手の指。図の左が橈側。青い帯の中心を追跡した場合も 76.7〜78.8°。':r.id.startsWith('M3')?'同じ染色部を別の線で読むと約15°変わる。単一の線維を同定できない。':r.id.startsWith('X')?'右環指の同じ交差部。二つの測線の鋭角は約86°。':r.id.startsWith('D')?'解剖写真ではないため、投影角の計測群から除外。':r.id.startsWith('E')?'組織の縁または帯の中央を使った。コラーゲン線維そのものの向きは未確認。':'局所の見える区間を結んだ。両端が骨に付く位置は不明。'
+ $('guide').textContent=r.feature+'　／　'+r.travel+'　　'+note
+ $('ref').textContent='De Las Heras ら　図'+r.figure.replace(/[a-z]/g,'')
+ $('orig').href=r.original_url;$('pmc').href=r.figure_page
+ $('size').textContent=r.width+' × '+r.height+' px'
+ $('a').textContent='指軸　'+label(axis(r));$('b').textContent='測線　'+label(band(r));$('pointer').textContent=''
+ $('angles').replaceChildren()
+ const other=rows.filter(row=>row.img===r.img)
+ if(other.length>1)for(const q of other){
+  const b=document.createElement('button');b.textContent=q.id+'　'+q.band
+  b.setAttribute('aria-pressed',String(q.id===id));b.onclick=()=>change(q.id);$('angles').append(b)
+ }
+ const v=$('trace');v.setAttribute('viewBox','0 0 '+r.width+' '+r.height);v.replaceChildren()
+ $('raw').style.aspectRatio=r.width+'/'+r.height
+ for(let x=0;x<r.width;x+=50){stroke([x,0,x,r.height],'#dfe8ec',1);if(x%100===0&&r.width-x>35)shape('text',{x:x+4,y:20,'font-size':15,fill:'#557185'},String(x))}
+ for(let y=50;y<r.height;y+=50){stroke([0,y,r.width,y],'#dfe8ec',1);if(y%100===0)shape('text',{x:r.width-7,y:y-4,'font-size':15,fill:'#557185','text-anchor':'end'},String(y))}
+ const a=axis(r),b=band(r)
+ $('places').hidden=r.img!==byId.I1.img
+ if(places&&r.img===byId.I1.img){
+   const names=['A2 近位','A2 遠位','C1 通過','A3 近位','','A3 遠位','A4 近位']
+   for(const [i,pt] of db.pos.entries()){
+    if(!names[i])continue
+    const y=pt.row_px,yy=y+({1:15,2:-10,3:10,5:-5}[i]||0)
+    stroke([pt.axis_col_px,y,168,y],'#627893',1.6,'5 5')
+    stroke([168,y,198,yy],'#627893',1.6)
+    shape('circle',{cx:pt.axis_col_px,cy:y,r:4,fill:'#162f46'})
+    shape('text',{x:207,y:yy+6,fill:'#294966','font-size':17,'font-weight':600,stroke:'#fff','stroke-width':4,'paint-order':'stroke'},names[i]+'  '+y)
+   }
+  }
+ if(all)for(const o of other)if(o.id!==id){
+  stroke(axis(o),'#98b6ae',2,'5 5');stroke(band(o),'#796799',4);ends(band(o),'#796799')
+ }
+ stroke(a,'#056960',3);ends(a,'#056960')
+ const L=Math.hypot(b[2]-b[0],b[3]-b[1]),rho=46/L,dx=rho*(b[2]-b[0]),dy=rho*(b[3]-b[1])
+ stroke([b[0]-dx,b[1]-dy,b[2]+dx,b[3]+dy],'#b4471b',2,'6 7');stroke(b,'#b4471b',4);ends(b,'#b4471b')
+ const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,tx=(places&&r.img===byId.I1.img&&cx<165)?388:cx<r.width/2?Math.min(cx+120,r.width-95):cx-130
+ shape('text',{x:tx,y:Math.max(36,cy-15),'font-size':21,'font-weight':700,fill:'#8d3515',stroke:'#fff','stroke-width':5,'paint-order':'stroke'},r.id+'  '+fmt(r.deg))
+ shape('circle',{id:'match',cx:-40,cy:-40,r:9,stroke:'#172e45',fill:'none','stroke-width':2.5})
+ if(!old||old.img!==r.img)photo()
+}
+for (const el of [$('paper'),$('trace')])el.addEventListener('pointermove',e=>{
+ const b=el.getBoundingClientRect(),x=(e.clientX-b.x)/b.width*active.width,y=(e.clientY-b.y)/b.height*active.height
+ $('match').setAttribute('cx',x);$('match').setAttribute('cy',y)
+ $('pointer').textContent='X '+Math.round(x)+'　Y '+Math.round(y)
+})
+$('choice').onchange=e=>change(e.target.value)
+$('mode').onclick=()=>{all=!all;$('mode').setAttribute('aria-pressed',String(all));change(active.id)}
+$('places').onclick=()=>{places=!places;$('places').setAttribute('aria-pressed',String(places));change(active.id)}
+$('load').onclick=()=>{online=true;photo()}
+$('hide').onclick=()=>{online=false;photo()}
+change('I1')
+</script></body></html>

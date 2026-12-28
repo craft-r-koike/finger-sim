@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title desc">
+<title id="title">現在の PIP・DIP 自由運動モデルの位置と断面</title>
+<desc id="desc">関節軸を基準とした既存組織の長手位置。PIP で切った中央断面の A3 の支持点は、掌側板の縁と離れている。</desc>
+<defs>
+  <linearGradient id="bone" x2="0" y2="1"><stop stop-color="#E0D3BB"/><stop offset=".43" stop-color="#F9F5EC"/><stop offset=".68" stop-color="#F4EDE0"/><stop offset="1" stop-color="#E0D3BB"/></linearGradient>
+  <linearGradient id="ring" x2="0" y2="1"><stop stop-color="#63AAA7"/><stop offset=".29" stop-color="#A3D7CF"/><stop offset=".55" stop-color="#D3EEE8"/><stop offset=".77" stop-color="#9BCFCB"/><stop offset="1" stop-color="#59A0A2"/></linearGradient>
+  <linearGradient id="joint" x2="0" y2="1"><stop stop-color="#7DA5BF"/><stop offset=".48" stop-color="#DEECF3"/><stop offset="1" stop-color="#7DA5BF"/></linearGradient>
+  <linearGradient id="hand" x2="0" y2="1"><stop stop-color="#E4EEF2"/><stop offset=".5" stop-color="#FAFCFD"/><stop offset="1" stop-color="#E4EEF2"/></linearGradient>
+</defs>
+<rect width="1200" height="660" fill="#FFFFFF"/>
+<g font-family="Noto Sans JP, Yu Gothic, Hiragino Sans, Meiryo, sans-serif" fill="#162E45" stroke-linejoin="round" stroke-linecap="round">
+<text x="20" y="35" font-size="26" text-anchor="start" fill="#162E45" font-weight="700">現在のモデルが含む範囲</text>
+<text x="1176" y="35" font-size="20" text-anchor="end" fill="#475E70" font-weight="480">右示指・無荷重　　PIP 軸を 0 mm として遠位を正とする</text>
+<path d="M20 56 L1180 56" fill="none" stroke="#D1DFE5" stroke-width="2" opacity="1"/>
+<path d="M624.0 99 L624.0 310" fill="none" stroke="#475E70" stroke-width="1.6" stroke-dasharray="4 6" opacity="1"/>
+<text x="624.0" y="88" font-size="21" text-anchor="middle" fill="#475E70" font-weight="660">PIP　0</text>
+<path d="M912.49 99 L912.49 310" fill="none" stroke="#475E70" stroke-width="1.6" stroke-dasharray="4 6" opacity="1"/>
+<text x="912.49" y="88" font-size="21" text-anchor="middle" fill="#475E70" font-weight="660">DIP　24.87</text>
+<rect x="190.79" y="115" width="478.32000000000005" height="37" rx="10" fill="#F2EBDD" stroke="#B7A98E" stroke-width="1.5"/>
+<text x="429.95" y="142" font-size="21" text-anchor="middle" fill="#475E70" font-weight="610">P1</text>
+<rect x="657.16" y="115" width="287.43000000000006" height="37" rx="10" fill="#F2EBDD" stroke="#B7A98E" stroke-width="1.5"/>
+<text x="800.875" y="142" font-size="21" text-anchor="middle" fill="#475E70" font-weight="610">P2</text>
+<rect x="943.4" y="115" width="202.30000000000007" height="37" rx="10" fill="#F2EBDD" stroke="#B7A98E" stroke-width="1.5"/>
+<text x="1044.55" y="142" font-size="21" text-anchor="middle" fill="#475E70" font-weight="610">P3</text>
+<text x="20" y="141" font-size="20" text-anchor="start" fill="#475E70" font-weight="560">骨の投影範囲</text>
+<text x="20" y="192" font-size="20" text-anchor="start" fill="#162E45" font-weight="580">深指屈筋腱</text>
+<path d="M415.2 185 L985.92 185" fill="none" stroke="#24599B" stroke-width="12" opacity="1"/>
+<ellipse cx="415.2" cy="185" rx="4" ry="4" fill="#fff" stroke="#24599B" stroke-width="2.5"/>
+<ellipse cx="985.92" cy="185" rx="4" ry="4" fill="#fff" stroke="#24599B" stroke-width="2.5"/>
+<text x="400.2" y="192" font-size="19" text-anchor="end" fill="#24599B" font-weight="560">−18</text>
+<text x="1001.92" y="192" font-size="19" text-anchor="start" fill="#24599B" font-weight="560">31.2</text>
+<text x="20" y="231" font-size="20" text-anchor="start" fill="#162E45" font-weight="580">浅指屈筋腱</text>
+<path d="M380.4 224 L736.0 224" fill="none" stroke="#8260A9" stroke-width="12" opacity="1"/>
+<ellipse cx="380.4" cy="224" rx="4" ry="4" fill="#fff" stroke="#8260A9" stroke-width="2.5"/>
+<ellipse cx="736.0" cy="224" rx="4" ry="4" fill="#fff" stroke="#8260A9" stroke-width="2.5"/>
+<text x="365.4" y="231" font-size="19" text-anchor="end" fill="#8260A9" font-weight="560">−21</text>
+<text x="752.0" y="231" font-size="19" text-anchor="start" fill="#8260A9" font-weight="560">9.66 / 9.75</text>
+<text x="20" y="270" font-size="20" text-anchor="start" fill="#162E45" font-weight="580">A3</text>
+<path d="M606.6 263 L641.4 263" fill="none" stroke="#153B63" stroke-width="12" opacity="1"/>
+<ellipse cx="606.6" cy="263" rx="4" ry="4" fill="#fff" stroke="#153B63" stroke-width="2.5"/>
+<ellipse cx="641.4" cy="263" rx="4" ry="4" fill="#fff" stroke="#153B63" stroke-width="2.5"/>
+<text x="591.6" y="270" font-size="19" text-anchor="end" fill="#153B63" font-weight="560">−1.5</text>
+<text x="657.4" y="270" font-size="19" text-anchor="start" fill="#153B63" font-weight="560">1.5</text>
+<text x="20" y="309" font-size="20" text-anchor="start" fill="#162E45" font-weight="580">掌側板</text>
+<path d="M554.4 302 L671.56 302" fill="none" stroke="#527952" stroke-width="12" opacity="1"/>
+<ellipse cx="554.4" cy="302" rx="4" ry="4" fill="#fff" stroke="#527952" stroke-width="2.5"/>
+<ellipse cx="671.56" cy="302" rx="4" ry="4" fill="#fff" stroke="#527952" stroke-width="2.5"/>
+<path d="M862.96 302 L955.76 302" fill="none" stroke="#527952" stroke-width="12" opacity="1"/>
+<ellipse cx="862.96" cy="302" rx="4" ry="4" fill="#fff" stroke="#527952" stroke-width="2.5"/>
+<ellipse cx="955.76" cy="302" rx="4" ry="4" fill="#fff" stroke="#527952" stroke-width="2.5"/>
+<text x="973.76" y="309" font-size="19" text-anchor="start" fill="#527952" font-weight="560">20.6 ～ 28.6</text>
+<text x="539.4" y="309" font-size="19" text-anchor="end" fill="#527952" font-weight="560">−6</text>
+<text x="687.56" y="309" font-size="19" text-anchor="start" fill="#527952" font-weight="560">4.1</text>
+<path d="M20 335 L1180 335" fill="none" stroke="#D1DFE5" stroke-width="2" opacity="1"/>
+<text x="20" y="379" font-size="25" text-anchor="start" fill="#162E45" font-weight="700">PIP 軸上の横断面</text>
+<text x="1178" y="378" font-size="20" text-anchor="end" fill="#475E70" font-weight="490">x = 0 mm　　上が掌側（−z）、下が骨側（＋z）</text>
+<path d="M396.3 549.72 L423.25 557.73 L430.6 559.66 L435.5 560.89 L440.4 562.07 L445.3 563.2 L450.2 564.29 L455.1 565.32 L460.0 566.31 L464.9 567.25 L469.8 568.14 L477.15 569.38 L504.1 573.03 L531.05 575.21 L558.0 575.94 L584.95 575.21 L611.9 573.03 L638.85 569.38 L646.2 568.14 L651.1 567.25 L656.0 566.31 L660.9 565.32 L665.8 564.29 L670.7 563.2 L675.6 562.07 L680.5 560.89 L685.4 559.66 L692.75 557.73 L719.7 549.72 L719.7 558.54 L719.7 567.36 L692.75 575.37 L685.4 577.3 L680.5 578.53 L675.6 579.71 L670.7 580.84 L665.8 581.93 L660.9 582.96 L656.0 583.95 L651.1 584.89 L646.2 585.78 L638.85 587.02 L611.9 590.67 L584.95 592.85 L558.0 593.58 L531.05 592.85 L504.1 590.67 L477.15 587.02 L469.8 585.78 L464.9 584.89 L460.0 583.95 L455.1 582.96 L450.2 581.93 L445.3 580.84 L440.4 579.71 L435.5 578.53 L430.6 577.3 L423.25 575.37 L396.3 567.36 L396.3 558.54 Z" fill="#C4E0BC" stroke="#527952" stroke-width="1.8" opacity="1"/>
+<path d="M568.94 502.22 L598.15 503.54 L641.56 508.24 L670.71 513.25 L667.32 531.31 L663.92 549.37 L636.3 544.61 L595.51 540.18 L567.88 538.95 L568.41 520.59 Z" fill="#E4D6F0" stroke="#8260A9" stroke-width="1.8" opacity="1"/>
+<path d="M443.73 513.55 L473.77 508.33 L518.52 503.49 L548.62 502.19 L549.1 520.56 L549.58 538.93 L521.11 540.13 L479.07 544.69 L450.6 549.65 L447.16 531.6 Z" fill="#E4D6F0" stroke="#8260A9" stroke-width="1.8" opacity="1"/>
+<path d="M377.7 516.87 L399.82 473.66 L439.03 449.99 L476.24 441.59 L515.83 437.59 L558.0 436.3 L600.17 437.59 L639.76 441.59 L676.97 449.99 L716.18 473.66 L738.3 516.87 L710.63 522.15 L682.95 527.43 L676.83 512.79 L659.09 503.29 L631.44 497.3 L596.61 493.82 L558.0 492.64 L519.39 493.82 L484.56 497.3 L456.91 503.29 L439.17 512.79 L433.05 527.43 L405.37 522.15 Z" fill="#C2DCF6" stroke="#24599B" stroke-width="1.8" opacity="1"/>
+<path d="M312.59 541.75 L332.68 492.4 L353.41 455.04 L362.65 442.65 L372.25 432.44 L382.56 424.3 L393.82 418.49 L405.97 415.53 L415.9 415.22 L424.07 415.22 L432.23 415.22 L440.4 415.22 L469.8 415.22 L499.2 415.22 L528.6 415.22 L558.0 415.22 L587.4 415.22 L616.8 415.22 L646.2 415.22 L675.6 415.22 L683.77 415.22 L691.93 415.22 L700.1 415.22 L710.03 415.53 L722.18 418.49 L733.44 424.3 L743.75 432.44 L753.35 442.65 L762.59 455.04 L783.32 492.4 L803.41 541.75 L795.85 544.63 L788.3 547.51 L768.7 499.29 L749.1 463.94 L740.93 453.0 L732.77 444.29 L724.6 437.82 L716.43 433.58 L708.27 431.57 L700.1 431.39 L691.93 431.39 L683.77 431.39 L675.6 431.39 L646.2 431.39 L616.8 431.39 L587.4 431.39 L558.0 431.39 L528.6 431.39 L499.2 431.39 L469.8 431.39 L440.4 431.39 L432.23 431.39 L424.07 431.39 L415.9 431.39 L407.73 431.57 L399.57 433.58 L391.4 437.82 L383.23 444.29 L375.07 453.0 L366.9 463.94 L347.3 499.29 L327.7 547.51 L320.15 544.63 Z" fill="#B1D1E7" stroke="#153B63" stroke-width="1.8" opacity="1"/>
+<ellipse cx="320.15" cy="544.63" rx="6" ry="6" fill="#153B63" stroke="none" stroke-width="1.7"/>
+<ellipse cx="396.3" cy="558.54" rx="5" ry="5" fill="#527952" stroke="none" stroke-width="1.7"/>
+<path d="M320.15 554.63 L320.15 607" fill="none" stroke="#153B63" stroke-width="1.3" stroke-dasharray="3 4" opacity="1"/>
+<path d="M396.3 568.54 L396.3 607" fill="none" stroke="#527952" stroke-width="1.3" stroke-dasharray="3 4" opacity="1"/>
+<path d="M320.15 598 L396.3 598" fill="none" stroke="#475E70" stroke-width="2" opacity="1"/>
+<text x="358.225" y="623" font-size="17" text-anchor="middle" fill="#162E45" font-weight="590">1.55</text>
+<ellipse cx="795.85" cy="544.63" rx="6" ry="6" fill="#153B63" stroke="none" stroke-width="1.7"/>
+<ellipse cx="719.7" cy="558.54" rx="5" ry="5" fill="#527952" stroke="none" stroke-width="1.7"/>
+<path d="M795.85 554.63 L795.85 607" fill="none" stroke="#153B63" stroke-width="1.3" stroke-dasharray="3 4" opacity="1"/>
+<path d="M719.7 568.54 L719.7 607" fill="none" stroke="#527952" stroke-width="1.3" stroke-dasharray="3 4" opacity="1"/>
+<path d="M795.85 598 L719.7 598" fill="none" stroke="#475E70" stroke-width="2" opacity="1"/>
+<text x="757.7750000000001" y="623" font-size="17" text-anchor="middle" fill="#162E45" font-weight="590">1.55</text>
+<text x="558" y="628" font-size="20" text-anchor="middle" fill="#527952" font-weight="610">PIP 掌側板</text>
+<text x="558" y="472" font-size="20" text-anchor="middle" fill="#24599B" font-weight="650">FDP</text>
+<text x="500" y="528" font-size="17" text-anchor="middle" fill="#8260A9" font-weight="650">FDS</text>
+<text x="616" y="528" font-size="17" text-anchor="middle" fill="#8260A9" font-weight="650">FDS</text>
+<path d="M322 545 H234 L213 564 H35" fill="none" stroke="#153B63" stroke-width="1.65" opacity="1"/>
+<text x="35" y="449" font-size="22" text-anchor="start" fill="#153B63" font-weight="660">A3 の支持点</text>
+<text x="35" y="492" font-size="20" text-anchor="start" fill="#475E70" font-weight="490">P1 に固定</text>
+<text x="35" y="527" font-size="19" text-anchor="start" fill="#475E70" font-weight="490">|y| ≈ 4.85 mm</text>
+<path d="M720 559 L765 568 H815 L841 477 H856" fill="none" stroke="#527952" stroke-width="1.5" opacity="1"/>
+<text x="865" y="451" font-size="22" text-anchor="start" fill="#527952" font-weight="660">掌側板の外縁</text>
+<text x="865" y="492" font-size="19" text-anchor="start" fill="#475E70" font-weight="490">|y| = 3.30 mm</text>
+<text x="865" y="531" font-size="19" text-anchor="start" fill="#475E70" font-weight="480">差は横方向の投影値</text>
+<text x="865" y="565" font-size="19" text-anchor="start" fill="#475E70" font-weight="480">（左右それぞれ）</text>
+<text x="34" y="632" font-size="20" text-anchor="start" fill="#475E70" font-weight="600">尺側  −y</text>
+<text x="1176" y="632" font-size="20" text-anchor="end" fill="#475E70" font-weight="600">橈側  ＋y</text>
+</g>
+</svg>

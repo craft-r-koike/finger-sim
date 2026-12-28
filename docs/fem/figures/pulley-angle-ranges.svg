@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="525" viewBox="0 0 1140 525" role="img" aria-labelledby="t d"><title id="t">端点の置き方が与える角度の幅</title><desc id="d">各点を半径3画素または5画素の範囲で動かすと仮定。データの散らばりや分布の推定ではない。</desc>
+<rect width="1140" height="525" fill="#fff"/><g font-family="Noto Sans JP,Yu Gothic,Meiryo,sans-serif" fill="#172C43" stroke-linejoin="round" stroke-linecap="round">
+<text x="17" y="36" font-size="24px" text-anchor="start" font-weight="700" fill="#172C43">線分の両端と基準軸の両端を動かした場合</text>
+<path d="M658 27L700 27" fill="none" stroke="#AEC7D1" stroke-width="7"/>
+<text x="711" y="35" font-size="20px" text-anchor="start" font-weight="480" fill="#415D71">5 px</text>
+<path d="M790 27L832 27" fill="none" stroke="#056B65" stroke-width="10"/>
+<text x="844" y="35" font-size="20px" text-anchor="start" font-weight="480" fill="#415D71">3 px</text>
+<circle cx="939" cy="27" r="7" fill="#AF441D"/>
+<text x="956" y="35" font-size="20px" text-anchor="start" font-weight="480" fill="#415D71">読み取り値</text>
+<path d="M300.0 90L300.0 499" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="300.0" y="78" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">0°</text>
+<path d="M422.25 90L422.25 499" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="422.25" y="78" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">15°</text>
+<path d="M544.5 90L544.5 499" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="544.5" y="78" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">30°</text>
+<path d="M666.75 90L666.75 499" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="666.75" y="78" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">45°</text>
+<path d="M789.0 90L789.0 499" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="789.0" y="78" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">60°</text>
+<path d="M911.25 90L911.25 499" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="911.25" y="78" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">75°</text>
+<path d="M1033.5 90L1033.5 499" fill="none" stroke="#D5E1E5" stroke-width="1.5"/>
+<text x="1033.5" y="78" font-size="20px" text-anchor="middle" font-weight="520" fill="#415D71">90°</text>
+<text x="20" y="123" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C1　示指</text>
+<text x="196" y="123" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図2a</text>
+<path d="M696.6605 116L844.9905000000001 116" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M726.408 116L815.243 116" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="770.8255" cy="116" r="7" fill="#AF441D"/>
+<text x="1120" y="123" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">57.8°</text>
+<text x="20" y="169" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C1　左手</text>
+<text x="196" y="169" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図5a</text>
+<path d="M682.3164999999999 162L889.408 162" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M723.8815 162L847.843 162" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="785.903" cy="162" r="7" fill="#AF441D"/>
+<text x="1120" y="169" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">59.6°</text>
+<text x="20" y="215" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C1　右小指</text>
+<text x="196" y="215" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図8b</text>
+<path d="M540.9955 208L671.3955000000001 208" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M567.157 208L645.3154999999999 208" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="606.1955" cy="208" r="7" fill="#AF441D"/>
+<text x="1120" y="215" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">37.6°</text>
+<text x="20" y="261" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C1　左中指</text>
+<text x="196" y="261" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図11a</text>
+<path d="M804.8925 254L995.847 254" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M843.1975000000001 254L957.542 254" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="900.329" cy="254" r="7" fill="#AF441D"/>
+<text x="1120" y="261" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">73.7°</text>
+<text x="20" y="307" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C1　右環指 ①</text>
+<text x="196" y="307" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図10c</text>
+<path d="M445.396 300L781.7465 300" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M513.204 300L713.9385 300" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="613.612" cy="300" r="7" fill="#AF441D"/>
+<text x="1120" y="307" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">38.5°</text>
+<text x="20" y="353" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C1　右環指 ②</text>
+<text x="196" y="353" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図10c</text>
+<path d="M506.6025 346L874.1675 346" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M580.849 346L799.921 346" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="690.385" cy="346" r="7" fill="#AF441D"/>
+<text x="1120" y="353" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">47.9°</text>
+<text x="20" y="399" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C2　左手</text>
+<text x="196" y="399" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図8a</text>
+<path d="M837.1665 392L1032.685 392" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M876.368 392L993.4835 392" fill="none" stroke="#056B65" stroke-width="9"/>
+<circle cx="934.9665" cy="392" r="7" fill="#AF441D"/>
+<text x="1120" y="399" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">77.9°</text>
+<text x="20" y="445" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C3　保留 ①</text>
+<text x="196" y="445" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図11a</text>
+<path d="M733.0095000000001 438L1019.3190000000001 438" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M790.7115 438L961.5355000000001 438" fill="none" stroke="#60798C" stroke-width="9"/>
+<circle cx="876.1235" cy="438" r="7" fill="#415D71"/>
+<text x="1120" y="445" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">70.7°</text>
+<text x="20" y="491" font-size="21px" text-anchor="start" font-weight="600" fill="#172C43">C3　保留 ②</text>
+<text x="196" y="491" font-size="19px" text-anchor="start" font-weight="480" fill="#415D71">図11a</text>
+<path d="M907.4195000000001 484L1033.5 484" fill="none" stroke="#AEC7D1" stroke-width="6"/>
+<path d="M944.013 484L1033.5 484" fill="none" stroke="#60798C" stroke-width="9"/>
+<circle cx="998.6995000000001" cy="484" r="7" fill="#415D71"/>
+<text x="1120" y="491" font-size="21px" text-anchor="end" font-weight="630" fill="#172C43">85.7°</text>
+</g></svg>

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 648" width="1200" height="648" role="img" aria-labelledby="title desc">
+<title id="title">右示指の屈筋腱鞘と腱の走行案</title>
+<desc id="desc">掌側から見た右示指。近位から A1、A2、C1、A3、C2、A4、C3、A5。上段は腱鞘の線維、下段は腱。上が尺側。線維角度と距離は模式。</desc>
+<defs>
+  <linearGradient id="bone" x2="0" y2="1"><stop stop-color="#E0D3BB"/><stop offset=".43" stop-color="#F9F5EC"/><stop offset=".68" stop-color="#F4EDE0"/><stop offset="1" stop-color="#E0D3BB"/></linearGradient>
+  <linearGradient id="ring" x2="0" y2="1"><stop stop-color="#63AAA7"/><stop offset=".29" stop-color="#A3D7CF"/><stop offset=".55" stop-color="#D3EEE8"/><stop offset=".77" stop-color="#9BCFCB"/><stop offset="1" stop-color="#59A0A2"/></linearGradient>
+  <linearGradient id="joint" x2="0" y2="1"><stop stop-color="#7DA5BF"/><stop offset=".48" stop-color="#DEECF3"/><stop offset="1" stop-color="#7DA5BF"/></linearGradient>
+  <linearGradient id="hand" x2="0" y2="1"><stop stop-color="#E4EEF2"/><stop offset=".5" stop-color="#FAFCFD"/><stop offset="1" stop-color="#E4EEF2"/></linearGradient>
+</defs>
+<rect width="1200" height="648" fill="#FFFFFF"/>
+<g font-family="Noto Sans JP, Yu Gothic, Hiragino Sans, Meiryo, sans-serif" fill="#162E45" stroke-linejoin="round" stroke-linecap="round">
+<text x="24" y="34" font-size="26" text-anchor="start" fill="#162E45" font-weight="750">01   腱鞘の表面</text>
+<text x="1175" y="33" font-size="20" text-anchor="end" fill="#475E70" font-weight="500">右示指・掌側観　　左が近位、右が遠位　　上が尺側、下が橈側</text>
+<path d="M24 53 L1176 53" fill="none" stroke="#D1DFE5" stroke-width="1.6" opacity="1"/>
+<g transform="translate(0 192) scale(1)">
+<path d="M26 -54 C73 -54 83 -89 139 -74 Q190 -66 174 -9 Q186 66 144 74 C77 86 80 55 26 55" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M196 -77 Q212 -101 261 -78 C300 -49 456 -48 504 -61 Q550 -77 574 -65 Q616 -45 593 -3 Q618 53 574 67 Q540 77 498 60 C435 49 293 51 256 78 Q215 99 196 75 Q209 -2 196 -77 Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M620 -63 Q635 -79 670 -69 C715 -49 805 -46 841 -55 Q917 -86 912 -24 Q908 -2 914 23 Q915 71 856 61 C798 47 718 49 660 71 Q626 76 620 64 Q632 1 620 -63 Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M934 -55 Q941 -74 988 -57 Q1025 -34 1088 -45 Q1153 -55 1158 0 Q1154 48 1100 45 C1040 41 1014 42 980 56 Q953 67 934 53 Q947 -1 934 -55Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<ellipse cx="187" cy="0" rx="45" ry="76" fill="#DEF0D9" stroke="#8EAF87" stroke-width="1.7"/>
+<ellipse cx="610" cy="0" rx="28" ry="64" fill="#DEF0D9" stroke="#8EAF87" stroke-width="1.7"/>
+<ellipse cx="924" cy="0" rx="25" ry="54" fill="#DEF0D9" stroke="#8EAF87" stroke-width="1.7"/>
+<path d="M62 -66 C311 -62 525 -58 734 -53 L945 -45 L968 -31 L968 31 L945 45 Q617 60 62 66Z" fill="url(#hand)" stroke="#96B1BB" stroke-width="1.6" opacity="1"/>
+<path d="M27 -12 Q386 -10 998 -12" fill="none" stroke="#24599B" stroke-width="2.5" opacity="0.52"/>
+<path d="M27 0 Q386 2 998 0" fill="none" stroke="#24599B" stroke-width="2.5" opacity="0.52"/>
+<path d="M27 12 Q386 14 998 12" fill="none" stroke="#24599B" stroke-width="2.5" opacity="0.52"/>
+<path d="M135 -63 Q185.0 -58 235 -63 q-6 63 0 126 Q185.0 58 135 63 q6 -63 0 -126Z" fill="url(#joint)" stroke="#153B63" stroke-width="2" opacity="1"/>
+<path d="M146.1 -59 q5.44 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M157.2 -59 q3.89 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M168.3 -59 q2.33 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M179.4 -59 q0.78 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M190.6 -59 q-0.78 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M201.7 -59 q-2.33 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M212.8 -59 q-3.89 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M223.9 -59 q-5.44 60 0 118" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M312 -59 Q388.0 -54 464 -59 q-6 59 0 118 Q388.0 54 312 59 q6 -59 0 -118Z" fill="url(#ring)" stroke="#106B73" stroke-width="2" opacity="1"/>
+<path d="M322.1 -55 q6.07 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M332.3 -55 q5.13 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M342.4 -55 q4.2 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M352.5 -55 q3.27 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M362.7 -55 q2.33 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M372.8 -55 q1.4 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M382.9 -55 q0.47 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M393.1 -55 q-0.47 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M403.2 -55 q-1.4 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M413.3 -55 q-2.33 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M423.5 -55 q-3.27 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M433.6 -55 q-4.2 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M443.7 -55 q-5.13 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M453.9 -55 q-6.07 56 0 110" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M274 -59 Q284 -13 355 56" fill="none" stroke="#106B73" stroke-width="16" opacity="1"/>
+<path d="M274 -59 Q284 -13 355 56" fill="none" stroke="#A8D8CC" stroke-width="12.2" opacity="1"/>
+<path d="M274 -59 Q284 -13 355 56" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M274 59 Q284 13 355 -56" fill="none" stroke="#106B73" stroke-width="16" opacity="1"/>
+<path d="M274 59 Q284 13 355 -56" fill="none" stroke="#A8D8CC" stroke-width="12.2" opacity="1"/>
+<path d="M274 59 Q284 13 355 -56" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M442 -60 Q453.0 -55 464 -60 q-6 60 0 120 Q453.0 55 442 60 q6 -60 0 -120Z" fill="url(#ring)" stroke="#106B73" stroke-width="2" opacity="1"/>
+<path d="M447.5 -56 q3.5 57 0 112" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M453.0 -56 q0.0 57 0 112" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M458.5 -56 q-3.5 57 0 112" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M465 -56 C469 -24.1 544 24.1 548 56" fill="none" stroke="#B44C21" stroke-width="17" opacity="1"/>
+<path d="M465 -56 C469 -24.1 544 24.1 548 56" fill="none" stroke="#FFD7BB" stroke-width="13.2" opacity="1"/>
+<path d="M465 -56 C469 -24.1 544 24.1 548 56" fill="none" stroke="#B44C21" stroke-width="1.7" opacity="1"/>
+<path d="M465 56 C469 24.1 544 -24.1 548 -56" fill="none" stroke="#B44C21" stroke-width="17" opacity="1"/>
+<path d="M465 56 C469 24.1 544 -24.1 548 -56" fill="none" stroke="#FFD7BB" stroke-width="13.2" opacity="1"/>
+<path d="M465 56 C469 24.1 544 -24.1 548 -56" fill="none" stroke="#B44C21" stroke-width="1.7" opacity="1"/>
+<path d="M592 -56 Q610.0 -51 628 -56 q-6 56 0 112 Q610.0 51 592 56 q6 -56 0 -112Z" fill="url(#joint)" stroke="#153B63" stroke-width="2" opacity="1"/>
+<path d="M601.0 -52 q3.5 53 0 104" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M610.0 -52 q0.0 53 0 104" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M619.0 -52 q-3.5 53 0 104" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M663 53 C667 22.8 702 -22.8 706 -53" fill="none" stroke="#B44C21" stroke-width="17" opacity="1"/>
+<path d="M663 53 C667 22.8 702 -22.8 706 -53" fill="none" stroke="#FFD7BB" stroke-width="13.2" opacity="1"/>
+<path d="M663 53 C667 22.8 702 -22.8 706 -53" fill="none" stroke="#B44C21" stroke-width="1.7" opacity="1"/>
+<path d="M737 -51 Q776.5 -46 816 -51 q-6 51 0 102 Q776.5 46 737 51 q6 -51 0 -102Z" fill="url(#ring)" stroke="#106B73" stroke-width="2" opacity="1"/>
+<path d="M746.9 -47 q5.25 48 0 94" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M756.8 -47 q3.5 48 0 94" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M766.6 -47 q1.75 48 0 94" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M776.5 -47 q0.0 48 0 94" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M786.4 -47 q-1.75 48 0 94" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M796.2 -47 q-3.5 48 0 94" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M806.1 -47 q-5.25 48 0 94" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<path d="M808 48 C812 20.6 863 -20.6 867 -48" fill="none" stroke="#B44C21" stroke-width="17" opacity="1"/>
+<path d="M808 48 C812 20.6 863 -20.6 867 -48" fill="none" stroke="#FFD7BB" stroke-width="13.2" opacity="1"/>
+<path d="M808 48 C812 20.6 863 -20.6 867 -48" fill="none" stroke="#B44C21" stroke-width="1.7" opacity="1"/>
+<path d="M908 -45 Q922.5 -40 937 -45 q-6 45 0 90 Q922.5 40 908 45 q6 -45 0 -90Z" fill="url(#joint)" stroke="#153B63" stroke-width="2" opacity="1"/>
+<path d="M917.7 -41 q2.33 42 0 82" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M927.3 -41 q-2.33 42 0 82" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+</g>
+<text x="185" y="88" font-size="26" text-anchor="middle" fill="#153B63" font-weight="750">A1</text>
+<path d="M185 97 L185 115" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<text x="366" y="88" font-size="26" text-anchor="middle" fill="#106B73" font-weight="750">A2</text>
+<path d="M366 97 L366 115" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<text x="506" y="88" font-size="26" text-anchor="middle" fill="#B44C21" font-weight="750">C1</text>
+<path d="M506 97 L506 115" fill="none" stroke="#B44C21" stroke-width="1.7" opacity="1"/>
+<text x="610" y="88" font-size="26" text-anchor="middle" fill="#153B63" font-weight="750">A3</text>
+<path d="M610 97 L610 132" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<text x="684" y="88" font-size="26" text-anchor="middle" fill="#B44C21" font-weight="750">C2</text>
+<path d="M684 97 L684 132" fill="none" stroke="#B44C21" stroke-width="1.7" opacity="1"/>
+<text x="776" y="88" font-size="26" text-anchor="middle" fill="#106B73" font-weight="750">A4</text>
+<path d="M776 97 L776 140" fill="none" stroke="#106B73" stroke-width="1.7" opacity="1"/>
+<text x="850" y="88" font-size="26" text-anchor="middle" fill="#B44C21" font-weight="750">C3</text>
+<path d="M850 97 L850 140" fill="none" stroke="#B44C21" stroke-width="1.7" opacity="1"/>
+<text x="924" y="88" font-size="26" text-anchor="middle" fill="#153B63" font-weight="750">A5</text>
+<path d="M924 97 L924 140" fill="none" stroke="#153B63" stroke-width="1.7" opacity="1"/>
+<path d="M185 273 L185 287" fill="none" stroke="#93A3B2" stroke-width="1.6" opacity="1"/>
+<text x="185" y="312" font-size="21" text-anchor="middle" fill="#475E70" font-weight="600">MCP</text>
+<path d="M366 260 L366 287" fill="none" stroke="#93A3B2" stroke-width="1.6" opacity="1"/>
+<text x="366" y="312" font-size="21" text-anchor="middle" fill="#475E70" font-weight="600">基節骨 P1</text>
+<path d="M610 267 L610 287" fill="none" stroke="#93A3B2" stroke-width="1.6" opacity="1"/>
+<text x="610" y="312" font-size="21" text-anchor="middle" fill="#475E70" font-weight="600">PIP</text>
+<path d="M776 257 L776 287" fill="none" stroke="#93A3B2" stroke-width="1.6" opacity="1"/>
+<text x="776" y="312" font-size="21" text-anchor="middle" fill="#475E70" font-weight="600">中節骨 P2</text>
+<path d="M924 261 L924 287" fill="none" stroke="#93A3B2" stroke-width="1.6" opacity="1"/>
+<text x="924" y="312" font-size="21" text-anchor="middle" fill="#475E70" font-weight="600">DIP</text>
+<path d="M1060 244 L1060 287" fill="none" stroke="#93A3B2" stroke-width="1.6" opacity="1"/>
+<text x="1060" y="312" font-size="21" text-anchor="middle" fill="#475E70" font-weight="600">末節骨 P3</text>
+<path d="M32 352 L64 352" fill="none" stroke="#153B63" stroke-width="7" opacity="1"/>
+<text x="78" y="359" font-size="21" text-anchor="start" fill="#475E70" font-weight="510">関節部の輪状線維</text>
+<path d="M331 352 L363 352" fill="none" stroke="#106B73" stroke-width="7" opacity="1"/>
+<text x="377" y="359" font-size="21" text-anchor="start" fill="#475E70" font-weight="510">骨幹部の輪状線維</text>
+<path d="M630 352 L662 352" fill="none" stroke="#B44C21" stroke-width="7" opacity="1"/>
+<text x="676" y="359" font-size="21" text-anchor="start" fill="#475E70" font-weight="510">十字部の斜走線維</text>
+<path d="M934 352 L966 352" fill="none" stroke="#93AAB5" stroke-width="7" opacity="1"/>
+<text x="980" y="359" font-size="21" text-anchor="start" fill="#475E70" font-weight="510">薄い腱鞘</text>
+<path d="M24 385 L1176 385" fill="none" stroke="#D1DFE5" stroke-width="1.6" opacity="1"/>
+<text x="24" y="422" font-size="26" text-anchor="start" fill="#162E45" font-weight="750">02   腱鞘を透かした屈筋腱</text>
+<text x="1175" y="421" font-size="20" text-anchor="end" fill="#475E70" font-weight="500">模式図　線維角・寸法・付着点は未確定</text>
+<g transform="translate(0 516) scale(0.999)">
+<g opacity=".6">
+<path d="M26 -54 C73 -54 83 -89 139 -74 Q190 -66 174 -9 Q186 66 144 74 C77 86 80 55 26 55" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M196 -77 Q212 -101 261 -78 C300 -49 456 -48 504 -61 Q550 -77 574 -65 Q616 -45 593 -3 Q618 53 574 67 Q540 77 498 60 C435 49 293 51 256 78 Q215 99 196 75 Q209 -2 196 -77 Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M620 -63 Q635 -79 670 -69 C715 -49 805 -46 841 -55 Q917 -86 912 -24 Q908 -2 914 23 Q915 71 856 61 C798 47 718 49 660 71 Q626 76 620 64 Q632 1 620 -63 Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<path d="M934 -55 Q941 -74 988 -57 Q1025 -34 1088 -45 Q1153 -55 1158 0 Q1154 48 1100 45 C1040 41 1014 42 980 56 Q953 67 934 53 Q947 -1 934 -55Z" fill="url(#bone)" stroke="#B7A98E" stroke-width="2" opacity="1"/>
+<ellipse cx="187" cy="0" rx="45" ry="76" fill="#DEF0D9" stroke="#8EAF87" stroke-width="1.7"/>
+<ellipse cx="610" cy="0" rx="28" ry="64" fill="#DEF0D9" stroke="#8EAF87" stroke-width="1.7"/>
+<ellipse cx="924" cy="0" rx="25" ry="54" fill="#DEF0D9" stroke="#8EAF87" stroke-width="1.7"/>
+</g>
+<path d="M327 13 C390 53 447 47 535 32 S655 22 758 44" fill="none" stroke="#8260A9" stroke-width="23" opacity="1"/>
+<path d="M327 13 C390 53 447 47 535 32 S655 22 758 44" fill="none" stroke="#E7DFF2" stroke-width="19.2" opacity="1"/>
+<path d="M327 13 C390 53 447 47 535 32 S655 22 758 44" fill="none" stroke="#8260A9" stroke-width="1.7" opacity="1"/>
+<path d="M444 38 Q503 24 522 0 T600 -26" fill="none" stroke="#8260A9" stroke-width="8" opacity="1"/>
+<path d="M449 40 Q507 23 525 0 T600 -26" fill="none" stroke="#CAADDE" stroke-width="3" opacity="1"/>
+<path d="M713 34 Q727 48 784 52 L781 33 Q727 20 713 34Z" fill="#D1BBE2" stroke="#8260A9" stroke-width="1.6" opacity="1"/>
+<path d="M327 -13 C390 -53 447 -47 535 -32 S655 -22 758 -44" fill="none" stroke="#8260A9" stroke-width="23" opacity="1"/>
+<path d="M327 -13 C390 -53 447 -47 535 -32 S655 -22 758 -44" fill="none" stroke="#E7DFF2" stroke-width="19.2" opacity="1"/>
+<path d="M327 -13 C390 -53 447 -47 535 -32 S655 -22 758 -44" fill="none" stroke="#8260A9" stroke-width="1.7" opacity="1"/>
+<path d="M444 -38 Q503 -24 522 0 T600 26" fill="none" stroke="#8260A9" stroke-width="8" opacity="1"/>
+<path d="M449 -40 Q507 -23 525 0 T600 26" fill="none" stroke="#CAADDE" stroke-width="3" opacity="1"/>
+<path d="M713 -34 Q727 -48 784 -52 L781 -33 Q727 -20 713 -34Z" fill="#D1BBE2" stroke="#8260A9" stroke-width="1.6" opacity="1"/>
+<path d="M27 -16 Q458 -19 754 -17 Q866 -16 965 -18 L997 -24 L997 24 L965 18 Q624 13 448 16 L27 16Z" fill="#BCD6F1" stroke="#24599B" stroke-width="2" opacity="1"/>
+<path d="M27 -10 Q481 -12 818 -10 Q924 -10 996 -15.5" fill="none" stroke="#24599B" stroke-width="1.7" opacity="1"/>
+<path d="M27 -3 Q481 -5 818 -3 Q924 -3 996 -4.65" fill="none" stroke="#24599B" stroke-width="1.7" opacity="1"/>
+<path d="M27 4 Q481 2 818 4 Q924 4 996 6.2" fill="none" stroke="#24599B" stroke-width="1.7" opacity="1"/>
+<path d="M27 11 Q481 9 818 11 Q924 11 996 17.05" fill="none" stroke="#24599B" stroke-width="1.7" opacity="1"/>
+<path d="M27 0 V25 L278 25 C339 27 366 42 413 48 L450 48 L450 27 C399 28 387 22 361 12 L327 0Z" fill="#E4D9EF" stroke="#8260A9" stroke-width="1.8" opacity="1"/>
+<path d="M27 6 L270 6 C359 6 389 29 446 29" fill="none" stroke="#8260A9" stroke-width="1.5" opacity="1"/>
+<path d="M27 13 L270 13 C359 13 389 36 446 36" fill="none" stroke="#8260A9" stroke-width="1.5" opacity="1"/>
+<path d="M27 19 L270 19 C359 19 389 42 446 42" fill="none" stroke="#8260A9" stroke-width="1.5" opacity="1"/>
+<path d="M27 0 V-25 L278 -25 C339 -27 366 -42 413 -48 L450 -48 L450 -27 C399 -28 387 -22 361 -12 L327 0Z" fill="#E4D9EF" stroke="#8260A9" stroke-width="1.8" opacity="1"/>
+<path d="M27 -6 L270 -6 C359 -6 389 -29 446 -29" fill="none" stroke="#8260A9" stroke-width="1.5" opacity="1"/>
+<path d="M27 -13 L270 -13 C359 -13 389 -36 446 -36" fill="none" stroke="#8260A9" stroke-width="1.5" opacity="1"/>
+<path d="M27 -19 L270 -19 C359 -19 389 -42 446 -42" fill="none" stroke="#8260A9" stroke-width="1.5" opacity="1"/>
+<rect x="989" y="-24" width="12" height="48" rx="2" fill="#24599B" stroke="none" stroke-width="1.5"/>
+<path d="M502 -16 L547 16" fill="none" stroke="#8260A9" stroke-width="3.4" stroke-dasharray="5 6" opacity="1"/>
+<path d="M502 16 L547 -16" fill="none" stroke="#8260A9" stroke-width="3.4" stroke-dasharray="5 6" opacity="1"/>
+</g>
+<path d="M231 542 L231 579 L135 598 L135 606" fill="none" stroke="#8260A9" stroke-width="1.8" opacity="1"/>
+<ellipse cx="231" cy="542" rx="3.5" ry="3.5" fill="#8260A9" stroke="none" stroke-width="1.7"/>
+<text x="135" y="633" font-size="21" text-anchor="middle" fill="#8260A9" font-weight="650">浅指屈筋腱 FDS</text>
+<path d="M527 539 L527 579 L449 598 L449 606" fill="none" stroke="#8260A9" stroke-width="1.8" opacity="1"/>
+<ellipse cx="527" cy="539" rx="3.5" ry="3.5" fill="#8260A9" stroke="none" stroke-width="1.7"/>
+<text x="449" y="633" font-size="21" text-anchor="middle" fill="#8260A9" font-weight="650">FDS の腱交叉（破線）</text>
+<path d="M763 569 L763 579 L770 598 L770 606" fill="none" stroke="#8260A9" stroke-width="1.8" opacity="1"/>
+<ellipse cx="763" cy="569" rx="3.5" ry="3.5" fill="#8260A9" stroke="none" stroke-width="1.7"/>
+<text x="770" y="633" font-size="21" text-anchor="middle" fill="#8260A9" font-weight="650">FDS が P2 に停止</text>
+<path d="M998 543 L998 579 L1040 598 L1040 606" fill="none" stroke="#24599B" stroke-width="1.8" opacity="1"/>
+<ellipse cx="998" cy="543" rx="3.5" ry="3.5" fill="#24599B" stroke="none" stroke-width="1.7"/>
+<text x="1040" y="633" font-size="21" text-anchor="middle" fill="#24599B" font-weight="650">深指屈筋腱 FDP は P3 へ</text>
+</g>
+</svg>
