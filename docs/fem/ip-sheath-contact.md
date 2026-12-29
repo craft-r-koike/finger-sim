@@ -4,6 +4,17 @@
 
 [別PCでの復元・再開手順](IP-SHEATH-HANDOFF.md) ・ [停止時の全試行一覧](measurements/ip-sheath-contact/stopped.csv) ・ [全1,506増分の角度、荷重、曲面・体積検査](measurements/ip-sheath-contact/saved-intervals.csv)
 
+## 動画と3Dビューア
+
+別PCでは、下表のファイルをダウンロードするか、取得したリポジトリの `docs/fem/measurements/ip-sheath-contact/` から開く。MP4 は動画プレーヤーで、HTML は WebGL 2 対応のブラウザで再生できる。各 HTML に形状と時系列が入っており、オフラインで動作する。Python・FEBio のインストールやサーバの起動は不要。
+
+| 独立計算の試行 | 動画 | 3Dビューア | 表示区間 | 終端の PIP / DIP |
+|---|---|---|---|---|
+| `thin1` 主映像 | [MP4・30.7秒](measurements/ip-sheath-contact/flexion-thin1.mp4) | [HTML・435状態](measurements/ip-sheath-contact/flexion-thin1.html) | 0〜123.219 ms | 47.47° / 67.15° |
+| `int1` 参考映像・棄却試行 | [MP4・16.6秒](measurements/ip-sheath-contact/reference-int1.mp4) | [HTML・226状態](measurements/ip-sheath-contact/reference-int1.html) | 0〜131.273 ms | 52.68° / 72.50° |
+
+`thin1` では保存区間全体で腱と鞘の分離を確認した。動画の前半は全8部位を示し、約15秒から同じ屈曲を拡大して再生する。黄点は深指屈筋腱上の同じ節点を追う。`int1` は次の保存点（131.700 ms）で A5 付近に交差が生じたため、交差直前までを参考用に収録した。
+
 ## 結論と引き継ぎ先
 
 1. **FEBio の C〜G は、全条件で39 msまで正常終了し、全条件で貫入上限 4 µm を超えた。** 最小の E でも 6.863 µm。E をさらに延長すると、69.293 ms までに FDS 尺側束と鞘の間で 129.37 µm に達し、求解が停止した。

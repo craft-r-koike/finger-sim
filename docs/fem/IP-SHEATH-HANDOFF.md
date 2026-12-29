@@ -2,6 +2,8 @@
 
 2026-12-29 JST、保存済みの曲面検査を終えて全求解を停止した。[最終レポート](ip-sheath-contact.md) ・ [各試行の停止時刻](measurements/ip-sheath-contact/stopped.csv) ・ [全1,506増分の記録](measurements/ip-sheath-contact/saved-intervals.csv)
 
+**閲覧のみの場合**は、[動画と3Dビューア](ip-sheath-contact.md#動画と3dビューア)から `thin1` の主映像と `int1` の参考映像を開ける。以下の環境構築は計算を復元・再開するときに使う。
+
 **80°の目標は未達。次の作業は `quad1` の67 ms と `quad2` の57 ms からの続行。** どちらも停止時点まで補助面による合力はゼロで、補助面の効果はまだ確認できていない。別の試行の姿勢をつなげないこと。試行を混ぜると後退差分に必要な速度も変わる。
 
 ## 1. 環境を作る

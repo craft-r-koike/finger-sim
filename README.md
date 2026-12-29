@@ -560,6 +560,8 @@ finger-sim/
 
 ## FEBio による材料・接触試験
 
+**[連続型腱鞘を通る屈筋腱と右示指の受動屈曲](docs/fem/ip-sheath-contact.md#動画と3dビューア)** を、保存済みの[動画](docs/fem/measurements/ip-sheath-contact/flexion-thin1.mp4)と[3D ビューア](docs/fem/measurements/ip-sheath-contact/flexion-thin1.html)で確認できます。FEBio の入力形状を使った独立計算の結果です。HTML をダウンロードしてブラウザで開くと、オフラインで腱鞘の透過や視点の変更ができます。
+
 **[総指伸筋の単一入力による PIP・DIP の広域屈伸](docs/fem/ip-rom.md)** では、掌側板と側副靱帯の付着・物性を見直し、21 領域の立体軟組織で PIP 81.10° → −10.22°、DIP 89.12° → −10.12° の運動を求めました。中央索と左右の側索の張力は、共通腱を引く力から求まります。[動画](docs/fem/measurements/ip-palmar/ip-palmar.mp4)・[3D ビューア](docs/fem/measurements/ip-palmar/motion.html)・[時系列 CSV](docs/fem/measurements/ip-palmar/motion.csv)
 
 ```powershell
