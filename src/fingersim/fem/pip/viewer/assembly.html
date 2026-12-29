@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>右示指の屈筋腱鞘と屈筋腱の組み付け</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09141f;color:#eaf2f8;font:15px/1.55 "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1590px;margin:auto;padding:25px clamp(12px,3vw,48px)}
+header,nav,.row,.controls,#bands{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+small,h2{font-size:13px;letter-spacing:.075em;font-weight:600;color:#9eb7ca}
+small{color:#65dace}h1{margin:2px 0;font-size:clamp(23px,2.3vw,32px)}h2{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;padding:7px 13px;border-radius:6px;border:1px solid #3c556b;background:#112435}
+button:hover{border-color:#8acca9}button[aria-pressed=true]{color:#052729;background:#79dfce;border-color:transparent;font-weight:650}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd269}
+nav{margin:21px 0 15px}nav button{flex:1;min-width:155px}
+section{display:grid;gap:14px;grid-template-columns:minmax(0,2.15fr) minmax(298px,1fr)}
+article,aside{min-width:0;border-radius:10px;border:1px solid #263e51;overflow:hidden;background:#101f2d}
+article{display:flex;flex-direction:column}
+article .row,aside{padding:17px}
+#scene{position:relative;min-height:320px;flex:1;background:radial-gradient(ellipse at 48% 46%,#233748,#0a1722 83%)}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene #hud{pointer-events:none}
+#cut{height:270px;width:100%;display:block}
+#bands{gap:7px;margin:15px 0}
+#bands button{flex:1;min-width:48px;padding:7px;font-size:17px;font-weight:650}
+#bands button:not([aria-pressed=true]){color:var(--col)}
+input{accent-color:#79dfce}label{cursor:pointer;white-space:nowrap}
+#help,footer{color:#95afc4;font-size:13px}
+#stage{font-size:18px;font-weight:600}
+#legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;padding:14px 17px}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+#focus{font-size:24px;color:#73d6cc}
+#info{padding:12px 0;border-top:1px solid #314759}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px}
+dt{color:#a6c0d2}dd{margin:0;text-align:right}
+p{margin:9px 0 0}#note{font-size:14px;color:#c0d6e5}
+#legend,.controls{color:#c9dce7}
+footer{margin-top:18px;border-top:1px solid #2c4355;padding-top:12px}
+a{color:#9bcddc}
+@media(max-width:870px){section{grid-template-columns:1fr}#cut{height:230px}#scene{min-height:280px}main{padding-top:14px}nav button{font-size:14px;padding:7px;min-width:130px}}
+</style>
+<main>
+<header><div><small>FINGER SIM　 /　FEBio　•　初期配置</small>
+<h1>右示指の屈筋腱鞘と屈筋腱</h1></div><div id="help">無荷重の形状　｜　長さ mm　｜　上段で組み付け段階、下段で断面を選択</div></header>
+<nav id="stages" aria-label="組み付けの順序">
+<button>1　骨と支持組織</button><button>2　腱鞘を取り付ける</button><button>3　深指屈筋腱を通す</button><button>4　浅指屈筋腱を通す</button>
+</nav>
+<section>
+<article>
+<div class="row"><span id="stage" aria-live="polite"></span><div class="controls"><button id="palm">掌側</button><button id="lateral">側面</button><button id="angle">斜め</button></div></div>
+<div id="scene"><canvas id="view"></canvas><canvas id="hud"></canvas></div>
+<div id="legend"></div>
+<div class="row"><div class="controls"><label><input id="bone" type="checkbox" checked>骨</label><label><input id="threads" type="checkbox" checked>線維方向</label><label><input id="seats" type="checkbox">付着点</label><label><input id="clear" type="checkbox">鞘を透過</label><label><input id="back" type="checkbox">背側機構</label></div><span id="help2">ドラッグで回転・ホイールで拡大</span></div>
+</article>
+<aside>
+<div class="row"><h2>横断面　／　掌側が上</h2><b id="focus"></b></div>
+<canvas id="cut"></canvas>
+<div id="info"><dl id="measure"></dl><p id="link"></p></div>
+</aside>
+</section>
+<div id="bands" aria-label="プーリーを選択"></div>
+<p id="note">部位を選ぶと中央の横断面を表示します。側壁を含む鞘は一つの連続体です。色は補強割合が最大の部位、白線は要素の線維方向を示します。橈側は親指側。A1 近位の支持は P1 基準の仮の掌側板です。</p>
+<footer>骨形状を改変　OpenHands 2024-07 · T. A. Munyebvu et al. (2024) · <a href="https://doi.org/10.1007/s10439-024-03560-7">原著</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>　／　線維角は設計値であり、生体の同定値ではありません。</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@SCENE@@</script><script>@@SHEATH@@</script><script>@@CODE@@</script>
+</html>

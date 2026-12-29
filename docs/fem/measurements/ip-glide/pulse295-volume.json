@@ -1,0 +1,139 @@
+{
+  "states": 62,
+  "tested": 482980,
+  "positive": true,
+  "tissues": {
+    "central": {
+      "tested": 35712,
+      "min_lower_mm3": 0.059286314780234765,
+      "state": 61,
+      "positive": true
+    },
+    "band_radial": {
+      "tested": 19840,
+      "min_lower_mm3": 0.12909296074547028,
+      "state": 18,
+      "positive": true
+    },
+    "retinaculum_radial": {
+      "tested": 1240,
+      "min_lower_mm3": 0.1820672739553448,
+      "state": 61,
+      "positive": true
+    },
+    "orl_radial": {
+      "tested": 2232,
+      "min_lower_mm3": 0.14011495073919927,
+      "state": 23,
+      "positive": true
+    },
+    "band_ulnar": {
+      "tested": 19840,
+      "min_lower_mm3": 0.12930894274234217,
+      "state": 18,
+      "positive": true
+    },
+    "retinaculum_ulnar": {
+      "tested": 1240,
+      "min_lower_mm3": 0.1822115145954486,
+      "state": 61,
+      "positive": true
+    },
+    "orl_ulnar": {
+      "tested": 2232,
+      "min_lower_mm3": 0.1399818092552165,
+      "state": 23,
+      "positive": true
+    },
+    "triangle": {
+      "tested": 4960,
+      "min_lower_mm3": 0.0823907238038287,
+      "state": 61,
+      "positive": true
+    },
+    "terminal": {
+      "tested": 45632,
+      "min_lower_mm3": 0.031487584760905594,
+      "state": 61,
+      "positive": true
+    },
+    "edc": {
+      "tested": 44640,
+      "min_lower_mm3": 0.13461232218900052,
+      "state": 0,
+      "positive": true
+    },
+    "volar_plate": {
+      "tested": 8928,
+      "min_lower_mm3": 0.0002912370063363201,
+      "state": 32,
+      "positive": true
+    },
+    "collateral_radial": {
+      "tested": 1984,
+      "min_lower_mm3": 0.024620199149959884,
+      "state": 61,
+      "positive": true
+    },
+    "collateral_ulnar": {
+      "tested": 1984,
+      "min_lower_mm3": 0.024620199149959984,
+      "state": 61,
+      "positive": true
+    },
+    "dip_plate": {
+      "tested": 8928,
+      "min_lower_mm3": 0.022160811001721164,
+      "state": 61,
+      "positive": true
+    },
+    "dip_collateral_radial": {
+      "tested": 3472,
+      "min_lower_mm3": 0.04197093431190153,
+      "state": 61,
+      "positive": true
+    },
+    "dip_collateral_ulnar": {
+      "tested": 3472,
+      "min_lower_mm3": 0.04197093431190153,
+      "state": 61,
+      "positive": true
+    },
+    "mcp_plate": {
+      "tested": 6696,
+      "min_lower_mm3": 0.20536443987109632,
+      "state": 6,
+      "positive": true
+    },
+    "sheath": {
+      "tested": 198400,
+      "min_lower_mm3": 0.0055451778966229106,
+      "state": 14,
+      "positive": true
+    },
+    "fdp": {
+      "tested": 42780,
+      "min_lower_mm3": 0.19377684758606792,
+      "state": 61,
+      "positive": true
+    },
+    "fds": {
+      "tested": 7936,
+      "min_lower_mm3": 0.20297450406990483,
+      "state": 32,
+      "positive": true
+    },
+    "fds_radial": {
+      "tested": 10416,
+      "min_lower_mm3": 0.18877492214536856,
+      "state": 10,
+      "positive": true
+    },
+    "fds_ulnar": {
+      "tested": 10416,
+      "min_lower_mm3": 0.18877491311033348,
+      "state": 10,
+      "positive": true
+    }
+  }
+}

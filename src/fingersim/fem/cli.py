@@ -581,8 +581,8 @@ def add_parser(sub):
     rom.add_argument("directory", type=Path, help="入力と計算結果を置く新しいディレクトリ")
     rom.add_argument(
         "--loading",
-        choices=("release", "hold", "unloaded"),
-        help="総指伸筋を終盤に緩めるか、保持するか、全腱無荷重で検査するか",
+        choices=("release", "hold", "unloaded", "pulse"),
+        help="総指伸筋を終盤に緩める、保持、無荷重、または全腱鞘で屈筋荷重を短くする試験",
     )
     rom.add_argument("--extensor", type=float, help="総指伸筋の共通腱を引く最大荷重 [N]（0 は伸筋無荷重）")
     rom.add_argument("--hood-e", type=float, help="感度比較用の共通腱の基質ヤング率 [MPa]")
@@ -592,6 +592,16 @@ def add_parser(sub):
         help="PIP 支持組織の条件。掌側へ移した付着と新材料、形状変更のみ、または旧条件",
     )
     rom.add_argument("--dip-plate", choices=("palmar", "original"), help="DIP 掌側板の新旧比較")
+    rom.add_argument("--sheath", choices=("legacy", "branch", "full"), help="従来の案内、共通 FDS 対照、A1〜A5・C1〜C3 の全腱鞘")
+    rom.add_argument(
+        "--allow-penetration", type=float, nargs="?", const=0.04, metavar="K",
+        help="連続した全8部位の屈曲専用試験。接触は維持し貫入は記録。鞘と腱のペナルティ [N/mm³]、既定 0.04",
+    )
+    rom.add_argument(
+        "--sheath-section",
+        choices=("base", "rounded", "fine", "flared"),
+        help="全腱鞘の断面比較。標準、FDP の丸み、幅方向の細分、関節部と出口の拡張",
+    )
     rom.add_argument("--steps", type=int, help="時間刻みの感度検査用の基本増分数")
     rom.add_argument("--duration", type=float, help="動解析の終了時刻 [s]。荷重の立ち上がり時刻は共通")
     mode = rom.add_mutually_exclusive_group()

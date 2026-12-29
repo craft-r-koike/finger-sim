@@ -1,0 +1,98 @@
+{
+  "method": "supplemental backward Euler, finite corrections",
+  "status": "diagnostic",
+  "states": 181,
+  "solver_settings": {
+    "hold_ms": 0,
+    "dt_ms": 1.0,
+    "penalty": 0.22,
+    "predict_after": 180,
+    "volume_contact": false,
+    "corrections": 4
+  },
+  "dt_s": 0.001,
+  "input_sha256": "40eccc4c97e0d9ea63408966bb41d457617f4f42193dbe4cc54ad6e4e0830798",
+  "registration_sha256": "1858b7c5e794bda75b432162d6a5ce89d4960adad43cad5de9f8223b4d89e2cd",
+  "motion_csv_sha256": "b98d6cbf6293176386b7c57cfb11d2e31909d729ff4d77c289f7e59023804c8d",
+  "states_sha256": "212099c214142d62838ba3b606f254db0147b4a9ec0a3ac6f700833551cead53",
+  "pip": {
+    "peak_deg": 77.47827943781179,
+    "peak_s": 0.169,
+    "first_76_s": 0.161,
+    "first_80_s": null
+  },
+  "dip": {
+    "peak_deg": 86.72623533422959,
+    "peak_s": 0.167,
+    "first_76_s": 0.133,
+    "first_80_s": 0.14
+  },
+  "both_76_s": [
+    0.161,
+    0.162,
+    0.163,
+    0.164,
+    0.165,
+    0.166,
+    0.167,
+    0.168,
+    0.169,
+    0.17,
+    0.171,
+    0.17200000000000001,
+    0.17300000000000001,
+    0.17400000000000002,
+    0.17500000000000002,
+    0.176,
+    0.177,
+    0.178,
+    0.179
+  ],
+  "both_80_s": [],
+  "max_residual_N": {
+    "peak": 0.582096591320387,
+    "peak_s": 0.027,
+    "median": 0.029183543966237104
+  },
+  "pip_residual_Nmm": {
+    "peak": 5.608015324429191,
+    "peak_s": 0.05,
+    "median": 0.1466760741437767
+  },
+  "dip_residual_Nmm": {
+    "peak": 0.20696011889547794,
+    "peak_s": 0.127,
+    "median": 0.00910857653148378
+  },
+  "edc_residual_N": {
+    "peak": 0.00010770433801141066,
+    "peak_s": 0.105,
+    "median": 1.782789653013636e-08
+  },
+  "sheath_gap_mm": {
+    "peak": 1.2659832181105928,
+    "peak_s": 0.11900000000000001,
+    "median": 0.26423114816616683
+  },
+  "sheath_normal_N": {
+    "peak": 3.291455736515231,
+    "peak_s": 0.14100000000000001,
+    "median": 0.9369850015742598
+  },
+  "axis_error_mm": {
+    "peak": 1.2543456762245838e-13,
+    "peak_s": 0.153,
+    "median": 3.067753347204868e-14
+  },
+  "min_gauss_J": 0.14552694340496,
+  "corner_inversions": {
+    "volar_plate": {
+      "first_s": 0.11800000000000001,
+      "minimum": -0.014183789567076803
+    },
+    "sheath": {
+      "first_s": 0.10400000000000001,
+      "minimum": -0.5925373798040522
+    }
+  }
+}

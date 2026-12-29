@@ -1,0 +1,32 @@
+{
+  "parts": [
+    {
+      "assembly_frames": 270
+    },
+    {
+      "id": "IP-ROM-7dcdc41e43b6",
+      "status": "failed",
+      "states": 45,
+      "first_excess_s": 0.037875,
+      "frames": 370
+    },
+    {
+      "id": "IP-ROM-0a0244f2837e",
+      "status": "rejected",
+      "states": 83,
+      "first_excess_s": null,
+      "frames": 400
+    },
+    {
+      "id": "IP-ROM-0a0244f2837e",
+      "status": "rejected",
+      "states": 83,
+      "first_excess_s": null,
+      "frames": 400
+    }
+  ],
+  "frames": 1440,
+  "fps": 30,
+  "seconds": 48,
+  "mp4_sha256": "66071a7b7ed93b2cd84ac4a9c1aff4328c9221d070c751612e238c5937652a8a"
+}

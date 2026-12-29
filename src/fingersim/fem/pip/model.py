@@ -572,7 +572,7 @@ class PipDeck(Deck):
             tag(rot, "value", 1, lc=self.curve(self.case.times, np.deg2rad(self.case.angles)))
         return tri
 
-    def sheet(self, name, top, h, *, e=6.0, ksi=144.0, transverse=False, back=None):
+    def sheet(self, name, top, h, *, e=6.0, ksi=144.0, transverse=False, back=None, shared=None):
         mat = tag(self.mat, "material", type="solid mixture", id=len(self.mat) + 1, name=name)
         tag(mat, "density", DENSITY)
         matrix = tag(mat, "solid", type="neo-Hookean")
@@ -618,7 +618,21 @@ class PipDeck(Deck):
         if name.startswith("fds_") and getattr(self.case, "fds_edge_factor", 1) > 1:
             xyz = edge_spacing.registered(xyz, self.case.fds_edge_factor, name)
         nodes = xyz if layers else xyz[-1:]
-        ids = np.arange(self.n + 1, self.n + 1 + nodes.size // 3).reshape(nodes.shape[:-1])
+        if shared is None:
+            ids = np.arange(self.n + 1, self.n + 1 + nodes.size // 3).reshape(nodes.shape[:-1])
+        else:
+            # 既存の組織の縁へ直接接続。共有面に重複した自由度や質量を足さない。
+            ids = np.zeros(nodes.shape[:-1], dtype=int)
+            for index, other in shared:
+                if ids[index].any() or ids[index].shape != other.shape or other.min() < 1 or other.max() > self.n:
+                    raise ValueError("共有する節点列が不正です")
+                ids[index] = other
+            fixed = ids != 0
+            ref = np.vstack([item[0] for item in self.pieces.values()])
+            if not np.allclose(nodes[fixed], ref[ids[fixed] - 1], atol=1e-9, rtol=0):
+                raise ValueError("共有節点の座標が一致しません")
+            nodes = nodes[~fixed]
+            ids[~fixed] = np.arange(self.n + 1, self.n + 1 + len(nodes))
         s = Sheet(name, h, ids, xyz, 1 if transverse else 2)
         faces = np.stack([ids[:, :-1, :-1], ids[:, :-1, 1:], ids[:, 1:, 1:], ids[:, 1:, :-1]], -1).reshape(
             len(ids), -1, 4

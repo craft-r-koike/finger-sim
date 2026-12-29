@@ -1,0 +1,226 @@
+{
+  "pulse": {
+    "id": "IP-ROM-0a0244f2837e",
+    "status": "rejected",
+    "tolerance_percent": 5,
+    "states": 83,
+    "pip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 2.229031637712538,
+        "flexion_s": 0.036000000000000004,
+        "extension_deg": -9.740474926501959,
+        "extension_s": 0.24,
+        "flexion_reached_s": null,
+        "extension_reached_s": null,
+        "reached_in_order": false
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 2.229031637712538,
+        "flexion_s": 0.036000000000000004,
+        "extension_deg": -9.740474926501959,
+        "extension_s": 0.24,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.099,
+        "reached_in_order": false
+      }
+    },
+    "dip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 4.602040313722014,
+        "flexion_s": 0.039,
+        "extension_deg": -9.789023854038684,
+        "extension_s": 0.24,
+        "flexion_reached_s": null,
+        "extension_reached_s": null,
+        "reached_in_order": false
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 4.602040313722014,
+        "flexion_s": 0.039,
+        "extension_deg": -9.789023854038684,
+        "extension_s": 0.24,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.123,
+        "reached_in_order": false
+      }
+    },
+    "failed_non_rom_checks": [],
+    "both_reached": false
+  },
+  "pulse295": {
+    "id": "IP-ROM-5b0abdc0227d",
+    "status": "rejected",
+    "tolerance_percent": 5,
+    "states": 62,
+    "pip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 2.2044653719961365,
+        "flexion_s": 0.033,
+        "extension_deg": -10.02671242992403,
+        "extension_s": 0.18,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.132,
+        "reached_in_order": false
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 2.2044653719961365,
+        "flexion_s": 0.033,
+        "extension_deg": -10.02671242992403,
+        "extension_s": 0.18,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.08700000000000001,
+        "reached_in_order": false
+      }
+    },
+    "dip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 4.560937803966247,
+        "flexion_s": 0.039,
+        "extension_deg": -10.01556671067309,
+        "extension_s": 0.18,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.165,
+        "reached_in_order": false
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 4.560937803966247,
+        "flexion_s": 0.039,
+        "extension_deg": -10.01556671067309,
+        "extension_s": 0.18,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.111,
+        "reached_in_order": false
+      }
+    },
+    "failed_non_rom_checks": [],
+    "both_reached": false
+  },
+  "pulse33": {
+    "id": "IP-ROM-2f98d7b28a96",
+    "status": "rejected",
+    "tolerance_percent": 5,
+    "states": 73,
+    "pip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 2.1346538782117097,
+        "flexion_s": 0.033,
+        "extension_deg": -11.02758452175351,
+        "extension_s": 0.21,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.078,
+        "reached_in_order": false
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 2.1346538782117097,
+        "flexion_s": 0.033,
+        "extension_deg": -11.02758452175351,
+        "extension_s": 0.21,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.07200000000000001,
+        "reached_in_order": false
+      }
+    },
+    "dip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 4.417910025649236,
+        "flexion_s": 0.039,
+        "extension_deg": -10.834085078369135,
+        "extension_s": 0.21,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.10200000000000001,
+        "reached_in_order": false
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 4.417910025649236,
+        "flexion_s": 0.039,
+        "extension_deg": -10.834085078369135,
+        "extension_s": 0.21,
+        "flexion_reached_s": null,
+        "extension_reached_s": 0.093,
+        "reached_in_order": false
+      }
+    },
+    "failed_non_rom_checks": [],
+    "both_reached": false
+  },
+  "ref": {
+    "id": "IP-ROM-222bb9b8c7b9",
+    "status": "completed",
+    "tolerance_percent": 5,
+    "states": 205,
+    "pip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 81.12516357074294,
+        "flexion_s": 0.168,
+        "extension_deg": -10.217877666781808,
+        "extension_s": 0.6,
+        "flexion_reached_s": 0.159,
+        "extension_reached_s": 0.45,
+        "reached_in_order": true
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 81.12516357074294,
+        "flexion_s": 0.168,
+        "extension_deg": -10.217877666781808,
+        "extension_s": 0.6,
+        "flexion_reached_s": 0.15,
+        "extension_reached_s": 0.432,
+        "reached_in_order": true
+      }
+    },
+    "dip": {
+      "exact": {
+        "flexion_limit_deg": 80.0,
+        "extension_limit_deg": -10.0,
+        "flexion_deg": 89.13430498984027,
+        "flexion_s": 0.165,
+        "extension_deg": -10.116595930668181,
+        "extension_s": 0.6,
+        "flexion_reached_s": 0.135,
+        "extension_reached_s": 0.492,
+        "reached_in_order": true
+      },
+      "allowed": {
+        "flexion_limit_deg": 76.0,
+        "extension_limit_deg": -9.5,
+        "flexion_deg": 89.13430498984027,
+        "flexion_s": 0.165,
+        "extension_deg": -10.116595930668181,
+        "extension_s": 0.6,
+        "flexion_reached_s": 0.129,
+        "extension_reached_s": 0.462,
+        "reached_in_order": true
+      }
+    },
+    "failed_non_rom_checks": [],
+    "both_reached": true
+  }
+}

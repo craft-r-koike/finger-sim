@@ -1,0 +1,21 @@
+{
+  "original_feb_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "native_trial_sha256": "71d939eb5d52c4abc4639038812616c398a3875a9b0da80c43f2246a4d902918",
+  "supplement_reference_sha256": "40eccc4c97e0d9ea63408966bb41d457617f4f42193dbe4cc54ad6e4e0830798",
+  "same_xml_sections": {
+    "Mesh": "1cd05cf0ca568b2ac6dd919f61197c1a08ff33f7d878a87d0229f9e6a8e7b239",
+    "MeshData": "9690d7c74d0ae371b7bff08fad2433945120bacbef699c983434088309ab2b6e",
+    "MeshDomains": "b9a0ac5a5d43f8d57cc8d5e42bdce36cd1bda92e00aa3c205f930711883d73bc",
+    "Material": "a663c9d471f5ef1dcb3d6c435f6afda34969f8c28193fd046f50e41fc3ab6134",
+    "Boundary": "b102a568e0d551ec7057cad868bfc172ddc76e649d9502c0e57ac334cbf55d6e",
+    "Rigid": "47d8499ee29a2702274ffe74ce0a25ec4f172723069b29850898e6c44f63e05a",
+    "Loads": "f578d39cb2582e13a4618ad8853b40f49ca83443700f3b530d43b2825cc99fde"
+  },
+  "contact_penalty_changes": [
+    "sheath_fdp",
+    "sheath_fds",
+    "sheath_fds_radial",
+    "sheath_fds_ulnar"
+  ],
+  "original_registration_sha256": "1858b7c5e794bda75b432162d6a5ce89d4960adad43cad5de9f8223b4d89e2cd"
+}

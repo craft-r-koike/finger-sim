@@ -1,0 +1,22 @@
+{
+  "parts": [
+    {
+      "id": "IP-ROM-5b0abdc0227d",
+      "status": "rejected",
+      "states": 62,
+      "first_excess_s": null,
+      "frames": 441
+    },
+    {
+      "id": "IP-ROM-5b0abdc0227d",
+      "status": "rejected",
+      "states": 62,
+      "first_excess_s": null,
+      "frames": 441
+    }
+  ],
+  "frames": 882,
+  "fps": 30,
+  "seconds": 29.4,
+  "mp4_sha256": "4cdf436d2e43cab24bf392f80105da22deb824ea75a535cf09311f1a1f1a7a39"
+}

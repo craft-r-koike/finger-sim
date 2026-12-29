@@ -58,6 +58,10 @@ def prepare(root: Path, cases: list[Case]):
             from .pip.surfaces import validate_assembly
 
             record = registration(deck, validate_assembly(deck))
+        elif getattr(case, "sheath", None) == "full":
+            from .pip.sheath import registration
+
+            record = registration(deck)
         (job / "input").mkdir(parents=True)
         source = job / "input/model.feb"
         source.write_bytes(deck.xml())
@@ -66,6 +70,10 @@ def prepare(root: Path, cases: list[Case]):
             path = job / "input/registration.json"
             save(path, record)
             extra["registration_sha256"] = worker.digest(path)
+            if getattr(case, "sheath", None) == "full":
+                from .pip.wide_view import write_assembly
+
+                write_assembly(root / "assembly.html" if len(cases) == 1 else job / "assembly.html", deck)
         save(
             job / "case.json",
             {
@@ -84,7 +92,7 @@ def prepare(root: Path, cases: list[Case]):
 
 def verify_registration(job, meta):
     if "registration_sha256" in meta and worker.digest(job / "input/registration.json") != meta["registration_sha256"]:
-        raise ValueError("P01 の付着・支持位置ファイルのハッシュ不一致")
+        raise ValueError("付着・支持位置ファイルのハッシュ不一致")
 
 
 def batches(root):
@@ -326,6 +334,16 @@ def export(job, deck, fields, signals, checks, hdf5):
                 xyz = sheet.reference[-len(ids) :].reshape(-1, 3)
                 g.create_dataset("reference_layers_mm", data=sheet.reference)
                 g.attrs["fiber_axis"] = ("none", "width", "length")[sheet.axis]
+                if name == "sheath":
+                    from .pip.sheath_metrics import REGIONS, partitions
+
+                    g.attrs["fiber_axis"] = "mapped"
+                    g.attrs["regions"] = REGIONS
+                    g.create_dataset("region_weights", data=partitions(deck))
+                    g.create_dataset("fiber_axes", data=deck.pulley_axes)
+                    g.create_dataset("fiber_ksi_MPa", data=deck.pulley_ksi)
+                    g.create_dataset("matrix_E_MPa", data=deck.pulley_e)
+                    g.create_dataset("thickness_mm", data=deck.pulley_thickness)
             g.create_dataset("xyz_mm", data=xyz)
             g.create_dataset("node_id", data=ids)
             g.create_dataset("plane_faces", data=faces)
@@ -360,6 +378,9 @@ def export(job, deck, fields, signals, checks, hdf5):
             h.attrs["strain"] = "derived material line strain = length / initial length - 1"
             for name, grid in pip_history(deck, fields).items():
                 i = list(deck.pieces).index(name) + 1
+                if name == "sheath":
+                    # 斜走と交差を長軸線維と見なさない。部位別の伸びは series に保存。
+                    continue
                 transverse = deck.sheets[name].axis == 1
                 stress, strain = axial_fields(Solid(grid, None), "sheath" if transverse else name, fields["stress", i])
                 g = h.create_group("derived/" + name)
@@ -378,7 +399,7 @@ def export(job, deck, fields, signals, checks, hdf5):
                         "inward_contact_N", data=through_forces(deck.sheets[name], fields, grid), compression="lzf"
                     )
                     push.attrs["axes"] = "time,face,row,column"
-                    push.attrs["face_order"] = "FDS,A3"
+                    push.attrs["face_order"] = "dorsal,volar" if "sheath" in deck.sheets else "FDS,A3"
             for key, values in signals.items():
                 h.create_dataset("series/" + key, data=values)
         if deck.case.test == "F09":

@@ -31,18 +31,35 @@ class WideCase:
     dip_plate: str = "palmar"
     test: str = "IP-ROM"
     variant: str = "hold"
+    sheath: str = "legacy"
+    sheath_section: str = "base"
+    penetration_penalty: float | None = None
     dynamic = contact = requires_patch = dip = True
     level = preload = 0
     layers = 2
     slip_x = reverse = paired_contact = False
 
     def __post_init__(self):
+        if self.penetration_penalty is not None:
+            value = self.penetration_penalty
+            if self.sheath != "full" or self.sheath_section != "base":
+                raise ValueError("貫入を記録し続ける試験は --sheath full の標準形状で行います")
+            if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
+                raise ValueError("接触ペナルティには正の有限値を指定してください")
+        if self.sheath not in ("legacy", "branch", "full"):
+            raise ValueError("腱鞘は legacy、branch または full です")
+        if self.sheath_section not in ("base", "rounded", "fine", "flared") or (
+            self.sheath != "full" and self.sheath_section != "base"
+        ):
+            raise ValueError("FDP 断面の比較には --sheath full が必要です")
         if self.pip_profile not in ("original", "geometry", "palmar"):
             raise ValueError("PIP 支持組織は original、geometry または palmar です")
         if self.dip_plate not in ("original", "palmar"):
             raise ValueError("DIP 掌側板は original または palmar です")
-        if self.variant not in ("release", "hold", "unloaded"):
-            raise ValueError("荷重は release、hold または unloaded です")
+        if self.variant not in ("release", "hold", "unloaded", "pulse"):
+            raise ValueError("荷重は release、hold、unloaded または pulse です")
+        if self.variant == "pulse" and self.sheath != "full":
+            raise ValueError("短い屈筋負荷の試験は --sheath full で指定してください")
         if type(self.extensor) not in (int, float) or not math.isfinite(self.extensor) or self.extensor < 0:
             raise ValueError("総指伸筋の荷重は非負の有限値を指定してください")
         if self.test != "IP-ROM" or type(self.steps) is not int or not 10 <= self.steps <= 2000:
@@ -55,6 +72,12 @@ class WideCase:
     @property
     def key(self):
         params = asdict(self)
+        if self.penetration_penalty is None:
+            del params["penetration_penalty"]
+        if self.sheath_section == "base":
+            del params["sheath_section"]
+        if self.sheath == "legacy":
+            del params["sheath"]
         # 以前の単一 EDC 入力の試行 ID を維持する。
         if self.pip_profile == self.dip_plate == "original":
             del params["pip_profile"], params["dip_plate"]
@@ -75,7 +98,8 @@ class WideCase:
 
         t = self.times
         up = smooth(t / 0.059)
-        down = smooth((t - 0.133) / 0.062)
+        # pulse は全腱鞘での短い屈筋負荷。切替は経過時間だけから決める。
+        down = smooth((t - 0.024) / 0.025) if self.variant == "pulse" else smooth((t - 0.133) / 0.062)
         f = up * (1 - down)
         if self.variant == "unloaded":
             return np.zeros((len(t), 3))
@@ -203,6 +227,26 @@ def dorsal(d):
     d.mount(d.sheets["central"], (slice(None), -1), 1)
 
 
+def common_fds(d):
+    """二つの案内を使う対照試験。共通腱から橈尺側の両束へ全厚を連続させる。"""
+    x, y = np.meshgrid(np.linspace(-36, -29, 8), np.linspace(-1.16, 1.16, 5))
+    top = xyz(x, y, -9.0)
+    parent = d.sheet("fds", top, 0.70, back=top - [0, 0, 0.70])
+    for side, label in SIDES:
+        x, w = np.meshgrid(np.r_[np.linspace(-29, -19, 11)[:-1], np.linspace(-19, 11.5, 33)], [-0.58, 0, 0.58])
+        t = np.clip((x + 29) / 10, 0, 1)
+        y = w + side * (0.58 + 2.2 * t * t * (3 - 2 * t))
+        z = np.interp(x, [-29, -19, 0, 6, 11.5], [-9.0, -8.04, -6.95, -5.86, -3.62])
+        top = xyz(x, y, z)
+        edge = slice(2, 5) if side > 0 else slice(0, 3)
+        s = d.sheet(
+            "fds_" + label, top, 0.70, back=top - [0, 0, 0.70], shared=[(np.s_[:, :, 0], parent.nodes[:, edge, -1])]
+        )
+        # 保存した対照で把持していた断面を横・背掌方向だけ案内する。
+        d.fix(s.nodes[:, :, 10], "yz")
+        d.mount(s, (slice(None), -1), 1)
+
+
 def volar(d):
     """中節骨に停止する FDS の二束の間を FDP が通り、末節骨へ達する。"""
     x, y = np.meshgrid(
@@ -213,12 +257,15 @@ def volar(d):
     top = xyz(x, y, z)
     fdp = d.sheet("fdp", top, 0.9, back=top - [0, 0, 0.9])
     d.anchor_distal(fdp)
-    for side, label in SIDES:
-        x, y = np.meshgrid(np.linspace(-19.0, 11.5, 33), side * 2.78 + np.linspace(-0.58, 0.58, 3))
-        z = np.interp(x, [-19, 0, 6, 11.5], [-8.04, -6.95, -5.86, -3.62])
-        top = xyz(x, y, z)
-        fds = d.sheet("fds_" + label, top, 0.70, back=top - [0, 0, 0.70])
-        d.mount(fds, (slice(None), -1), 1)
+    if d.drive.sheath == "branch":
+        common_fds(d)
+    else:
+        for side, label in SIDES:
+            x, y = np.meshgrid(np.linspace(-19.0, 11.5, 33), side * 2.78 + np.linspace(-0.58, 0.58, 3))
+            z = np.interp(x, [-19, 0, 6, 11.5], [-8.04, -6.95, -5.86, -3.62])
+            top = xyz(x, y, z)
+            fds = d.sheet("fds_" + label, top, 0.70, back=top - [0, 0, 0.70])
+            d.mount(fds, (slice(None), -1), 1)
     for name, x0, z0, width in (("a3", -10.15, -8.55, 4.9), ("a4", 16.4, -6.55, 3.85)):
         t, y = np.meshgrid(np.linspace(-1, 1, 13), np.linspace(-width, width, 9))
         z = z0 + 0.15 * (y / width) ** 12 - 0.98 * t * t
@@ -303,15 +350,23 @@ class WideDeck(DriveDeck):
         )
         dorsal(self)
         self.dorsal_sheets = self.sheets.copy()
-        volar(self)
+        if drive.sheath != "full":
+            volar(self)
         supports(self, False)
         supports(self, True)
         for b in bones(distal=True):
             self.bone(b)
-        for col, names in enumerate((("fdp",), ("fds_radial", "fds_ulnar"))):
+        if drive.sheath == "full":
+            from .sheath import install_sheath, thread_flexors
+
+            # 空の管を骨・掌側板に取り付けてから、確定した内腔に屈筋腱を通す。
+            lumen = install_sheath(self)
+            thread_flexors(self, lumen)
+        fds_names = ("fds",) if drive.sheath != "legacy" else ("fds_radial", "fds_ulnar")
+        for col, names in enumerate((("fdp",), fds_names)):
             self.ramp = self.curve(self.times, drive.loads[:, col])
             for name in names:
-                PipDeck.pull(self, self.sheets[name], 1.0)
+                PipDeck.pull(self, self.sheets[name], 2.0 if name == "fds" else 1.0)
         add_dip(self)
 
         for a, b in (("fdp", "p2"), ("fdp", "p3"), ("terminal", "p3")):
@@ -326,7 +381,7 @@ class WideDeck(DriveDeck):
         tag(damper, "c", drive.damping)
         self.case = drive
         tag(self.root.find("Control/solver"), "lstol", 0.9)
-        self.root.find("Control/solver/max_refs").text = "17"
+        self.root.find("Control/solver/max_refs").text = "36" if drive.sheath == "full" else "17"
 
     def connect(self):
         def pair(a, b, bottom=True, scale=1.0):
@@ -345,12 +400,21 @@ class WideDeck(DriveDeck):
             for b in ("p2",) if a in ("triangle", "terminal") else ("p1", "p2"):
                 pair(a, b)
         for a in ("fdp", "fds_radial", "fds_ulnar"):
-            pair(a, "a3")
+            if self.drive.sheath != "full":
+                pair(a, "a3")
             pair(a, "p1", False)
             pair(a, "volar_plate", False)
             if a != "fdp":
                 pair(a, "p2", False)
-        pair("fdp", "a4")
+        if self.drive.sheath == "full":
+            from .sheath import connect
+
+            connect(self)
+        else:
+            pair("fdp", "a4")
+            if self.drive.sheath == "branch":
+                for a in ("fds", "fds_radial", "fds_ulnar"):
+                    pair(a, "fdp", False, 0.5)
         pair("fdp", "dip_plate", False)
         for prefix, parts in (("", ("p1", "p2")), ("dip_", ("p2", "p3"))):
             for b in parts:

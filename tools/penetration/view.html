@@ -1,0 +1,56 @@
+<!doctype html><html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>連続した8部位の腱鞘　屈曲試験</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1320;color:#edf5fa;font:16px/1.48 "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1920px;margin:auto;padding:24px 35px}
+header,.b,.legend,nav,.meters{display:flex;align-items:center;gap:22px}
+header,nav{justify-content:space-between}
+small{font-weight:650;font-size:15px;color:#6cdece;letter-spacing:.08em}h1{margin:2px 0;font-size:32px}
+.b{font-size:22px;font-weight:bold}.b b{font-size:44px;display:inline-block;text-align:right;min-width:149px}
+#clock{font-size:26px;font-weight:500;color:#b3c9d8;min-width:162px;text-align:right}
+#stage{display:grid;grid-template-columns:1.68fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(495px,59vh,740px);margin:16px 0 12px}
+.pane,article{position:relative;overflow:hidden;border:1px solid #34495f;border-radius:13px;background:radial-gradient(ellipse at 50% 40%,#213b4f,#0e1e2c 80%)}
+.pane:first-child{grid-row:1/3}.pane canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.caption,.tag{position:absolute;z-index:2;top:13px;left:16px;border-radius:5px;padding:5px 9px;background:#0d2030dc;font-size:18px;font-weight:600;pointer-events:none}
+#status{color:#ffd098;background:#482b26f5;left:auto;right:14px}
+.tag{font-size:16px;top:auto;bottom:12px;left:auto;right:15px;color:#d6e3f0}
+.pip{color:#72e3ef}.dip{color:#ffbf7c}.yellow{color:#ffdd73}
+.legend{flex-wrap:wrap;gap:6px 19px;color:#dcf0f8;font-size:16px;margin:14px 0}
+i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+article{background:#101f30;padding:15px 20px}.meters{gap:30px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0;color:#c5d9e8}
+.row b{color:white;font-size:19px}h2{font-size:15px;margin:0 0 6px;letter-spacing:.04em;color:#aaccda}
+.cell{min-width:250px}.chart{min-width:0;flex:1}.chart canvas{display:block;width:100%;height:104px}
+.chart span{float:right;margin-left:20px}nav{margin-top:15px;flex-wrap:wrap;gap:12px}input{accent-color:#65dfd2}#scrub{flex:1;min-width:140px}
+button,select{background:#183249;border:1px solid #3b556c;color:#e8f6fe;border-radius:6px;cursor:pointer;font:inherit;padding:6px 12px}
+#play{background:#64dfd1;color:#0b222a;font-weight:600;min-width:84px}
+#note{color:#bccedb;font-size:15px;margin:11px 0 5px}footer{color:#809fb5;font-size:13px}
+.film nav{display:none}.film small{font-size:17px}.film h1{font-size:37px}
+.film #stage{height:630px}.film .legend{font-size:18px}.film .caption{font-size:21px}.film .tag{font-size:19px}
+.film .b b{font-size:53px;min-width:170px}.film #note{font-size:18px}.film .row,.film h2{font-size:18px}.film .cell{min-width:325px}
+@media(max-width:1250px){header{flex-wrap:wrap}.meters{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chart{grid-column:1/3}.b b{font-size:30px;min-width:104px}}
+@media(max-width:800px){main{padding:12px}h1{font-size:23px}.b{font-size:15px;gap:12px}.b b{font-size:21px;min-width:55px}#clock{min-width:0;font-size:18px}#stage{grid-template-columns:1fr 1fr;grid-template-rows:1.7fr 1fr;height:72vh}.pane:first-child{grid-row:auto;grid-column:1/3}.caption,.tag{font-size:12px;left:4px;right:auto}.tag{bottom:5px}.cell{min-width:0}.row,h2,.row b{font-size:14px}.meters{grid-template-columns:1fr}.chart{grid-column:1}.legend{font-size:14px}header{gap:10px}}
+</style>
+<main>
+<header><div><small id="method"></small><h1>連続した8部位の腱鞘　／　屈曲試験</h1></div>
+<div class="b"><span id="clock"></span><span class="pip">PIP <b id="pip"></b></span><span class="dip">DIP <b id="dip"></b></span></div></header>
+<div id="stage">
+<div class="pane"><canvas></canvas><canvas></canvas><div class="caption">右示指　／　基節骨を固定</div><div id="status" class="caption"></div><div class="tag">白線　腱の材料断面・腱鞘の線維方向</div></div>
+<div class="pane"><canvas></canvas><canvas></canvas><div class="caption">DIP　／　A5 出口</div><div class="tag">中節骨基準の視点</div></div>
+<div class="pane"><canvas></canvas><canvas></canvas><div class="caption">PIP　／　A3 と掌側板</div><div class="tag">黄点　FDP 上の同一節点</div></div>
+</div>
+<div id="key" class="legend"></div>
+<article class="meters">
+<div class="cell"><h2>腱への入力</h2><div class="row">深指屈筋腱 <b id="fdp"></b></div><div class="row">浅指屈筋腱 合計<b id="fds"></b></div><div class="row">総指伸筋 <b id="edc"></b></div></div>
+<div class="cell"><h2>接触と変形　／　計算値</h2><div class="row">腱鞘の最大貫入<b id="gap"></b></div><div class="row">腱鞘の法線荷重<b id="force"></b></div><div class="row">全組織・要素角の最小体積比<b id="corner"></b></div></div>
+<div class="chart"><h2>関節角（°）<span class="dip">DIP</span><span class="pip">PIP</span></h2><canvas id="rom"></canvas></div>
+<div class="chart"><h2>腱と鞘の貫入（mm）<span style="color:#ec99cf">各時刻の最大値</span></h2><canvas id="depth"></canvas></div>
+</article>
+<nav><button id="play">再生</button><input id="scrub" aria-label="保存時刻" type="range" min="0" value="0">
+<select id="jump"><option value="">保存状態へ移動</option></select><button id="reset">視点を戻す</button><button id="palm">掌側</button>
+<label><input type="checkbox" id="bones" checked>骨</label><label><input type="checkbox" id="fiber" checked>線維</label><label><input type="checkbox" id="clear">鞘を透過</label></nav>
+<p id="note"></p>
+<footer>骨形状を改変　OpenHands 2024-07 ・ T. A. Munyebvu et al. (2024) ・ doi.org/10.1007/s10439-024-03560-7 ・ CC BY-SA 4.0 ・ creativecommons.org/licenses/by-sa/4.0/</footer>
+</main><script id="data" type="application/json">@@DATA@@</script>
+<script>@@SCENE@@</script><script>@@SHEATH@@</script><script>@@VIEW@@</script></html>

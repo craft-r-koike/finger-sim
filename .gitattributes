@@ -7,3 +7,14 @@ docs/fem/measurements/ip-edc/*.csv text eol=lf
 docs/fem/measurements/ip-edc/motion.html -diff text eol=lf
 docs/fem/measurements/ip-palmar/*.csv text eol=lf
 docs/fem/measurements/ip-palmar/motion.html -diff text eol=lf
+docs/fem/measurements/ip-sheath/*.csv text eol=lf
+docs/fem/measurements/ip-sheath/*.json text eol=lf
+docs/fem/measurements/ip-sheath/*.html -diff text eol=lf
+docs/fem/measurements/ip-glide/*.csv text eol=lf
+docs/fem/measurements/ip-glide/*.json text eol=lf
+docs/fem/measurements/ip-glide/*.html -diff text eol=lf
+docs/fem/measurements/ip-glide/*.mp4 binary
+docs/fem/measurements/ip-penetration/*.csv text eol=lf
+docs/fem/measurements/ip-penetration/*.json text eol=lf
+docs/fem/measurements/ip-penetration/*.html -diff text eol=lf
+docs/fem/measurements/ip-penetration/*.mp4 binary

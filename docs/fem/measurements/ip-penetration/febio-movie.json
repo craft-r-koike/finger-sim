@@ -1,0 +1,16 @@
+{
+  "native": true,
+  "kind": "failed",
+  "states": 49,
+  "frames": 602,
+  "fps": 30,
+  "seconds": 20.066666666666666,
+  "mp4_sha256": "2d983b3b41ca57e7efa6fb3817e9393755b7c412fefe60f60311bcb9bbf19cc2",
+  "replay": {
+    "status": "failed",
+    "states": 49,
+    "surface_points": 713979,
+    "max_error_mm": 0.0020000000000024443,
+    "motion_sha256": "0359392b302eb9019e5fb8e81af6c9d98c020c2eac77fd21109a9a94ce199fa2"
+  }
+}

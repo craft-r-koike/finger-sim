@@ -1,0 +1,16 @@
+{
+  "native": false,
+  "kind": "approximate",
+  "states": 181,
+  "frames": 647,
+  "fps": 30,
+  "seconds": 21.566666666666666,
+  "mp4_sha256": "209494a75ab50328570d690d754fd09017294d821d8d3b68746b43d1c882dbbe",
+  "replay": {
+    "status": "approximate",
+    "states": 181,
+    "surface_points": 2637351,
+    "max_error_mm": 0.0020000000000024443,
+    "motion_sha256": "77160ad24ab92469931ece11dc41d621bfd484f0dbc9fcfbb3c62649e335e6d2"
+  }
+}

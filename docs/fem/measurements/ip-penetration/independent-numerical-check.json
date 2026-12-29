@@ -1,0 +1,13 @@
+{
+  "steps": [
+    1,
+    60,
+    120,
+    180
+  ],
+  "energy_error_N_mm": 3.064215547965432e-14,
+  "virtual_work_relative_error": 3.730746054406056e-08,
+  "coordinate_error_mm": 7.105427357601002e-15,
+  "step_replay_error_mm": 5.53335155473178e-12,
+  "ok": true
+}

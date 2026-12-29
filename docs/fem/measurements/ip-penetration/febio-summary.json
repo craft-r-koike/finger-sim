@@ -1,0 +1,1319 @@
+{
+  "id": "IP-ROM-70b54b47e954",
+  "test": "IP-ROM",
+  "variant": "hold",
+  "level": 0,
+  "elements": 15597,
+  "input_sha256": "71d939eb5d52c4abc4639038812616c398a3875a9b0da80c43f2246a4d902918",
+  "status": "failed",
+  "nodes": 17566,
+  "threads": 4,
+  "process_s": 1382.6573954540002,
+  "peak_rss_bytes": 1304170496,
+  "solver": "pardiso",
+  "binary_sha256": "a4e2e57ed18be7a6fa0abbb623d30c4a1eb0e9d9ebc8348c21efb48d215abba2",
+  "contact_patch_sha256": "2b5380f73ccb3b84f0f65ed426e23ae88a4745e3dd6418d3e8e743831e064099",
+  "libraries": {
+    "libfecore.so": "a65b732658f887ce51824f55cf87f05468ee4b2025b08c1f19c1eee70acc2595",
+    "libfebioxml.so": "c7a649b8fb43b79763e87efcdf2f5a275fdaf7b574d3efed29e98b1fcc1742d6",
+    "libfebioplot.so": "c0ab9197546f9b55c86024ba4d512d85037208394cbef68b404ca1b1aeff2ca7",
+    "libfebiolib.so": "7bedab484e908926ab3181e9a081c16ad2cf91c34669e72ebf98d73856b9357b",
+    "libfebioopt.so": "9064cb3c7abccc0eafa6764ce4ca1e0b569d6d3ea61b352d16bf0e39d2bf5165",
+    "libiomp5.so": "2f035e8415e1afa89c81dd1d0c76efbc737a54b243b7543dbdf6e605e108533a",
+    "libfebiomix.so": "44d3950a9d7e0598c1c5b8250176547d9d8da768e1db54ed09d7746a2084108c",
+    "libfebiorve.so": "f464023985cc24497686259bedf927b36ffd35afd6095c6688f1bc442e2dd6f2",
+    "libfeamr.so": "b219b519fba6e958629a0a24b08edc188a8a6efb6c5af77a8d6a8f129c6ba7a7",
+    "libfeimglib.so": "342259ffe09df5a59b188384c1f88b959fcdfe702919ee92060be23696326bd5",
+    "libfebiofluid.so": "4557ad03111f383f70e768c0ace142a04a8d9568ebc1287cb43a801c8bbafd09",
+    "libfebiomech.so": "f2ac513ac687108ae889d0a5cc13057bac907285ff57bafd67fa14feebd707f3",
+    "libnumcore.so": "97f5f2dfec43f085e45eaa372bbec2e424838fcb5e948f0edecd0fe6e5f700d0"
+  },
+  "system": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "retries": 30,
+  "peak_equations": 38898,
+  "raw_bytes": 200415300,
+  "worker_s": 1391.864161743,
+  "registration_sha256": "1858b7c5e794bda75b432162d6a5ce89d4960adad43cad5de9f8223b4d89e2cd",
+  "xplt_sha256": "c7cca19a789dc61a1dbeb4c0c777f31d2fe2a01d4cd89b5dcba558529c2e213b",
+  "reason": "solver=pardiso, exit=1: NAN detected",
+  "failed_at": 0.11182,
+  "case": {
+    "steps": 60,
+    "duration": 0.18,
+    "flexor": 1.2,
+    "fds": 0.125,
+    "extensor": 2.85,
+    "hood_e": 1.5,
+    "damping": 1.31,
+    "dip_damping": 0.49,
+    "pip_profile": "palmar",
+    "dip_plate": "palmar",
+    "test": "IP-ROM",
+    "variant": "hold",
+    "sheath": "full",
+    "sheath_section": "base",
+    "penetration_penalty": 0.04
+  },
+  "checks": null,
+  "partial": {
+    "last_time_s": 0.1117851585149765,
+    "states": 49,
+    "saved_states": 49,
+    "last_saved_time_s": 0.1117851585149765,
+    "flexion": {
+      "pip": {
+        "peak_deg": 43.96129104203789,
+        "peak_s": 0.1117851585149765,
+        "first_76_s": null,
+        "first_80_s": null
+      },
+      "dip": {
+        "peak_deg": 61.22963228353159,
+        "peak_s": 0.1117851585149765,
+        "first_76_s": null,
+        "first_80_s": null
+      },
+      "states": 49,
+      "last_s": 0.1117851585149765,
+      "first_both_80_s": null,
+      "peak_contact_gap_mm": 1.1936352252960205,
+      "peak_gap_s": 0.111,
+      "reached": false
+    },
+    "metrics": {
+      "simultaneous_extension_s": 0.0,
+      "pip_simultaneous_extension_deg": -0.0,
+      "dip_simultaneous_extension_deg": -0.0,
+      "max_pip_step_deg": 2.0119671656679756,
+      "max_dip_step_deg": 2.4681602547041237,
+      "soft_elements": 7790,
+      "central_min_jacobian_ratio": 0.9731391773485555,
+      "band_radial_min_jacobian_ratio": 0.9774169793386887,
+      "retinaculum_radial_min_jacobian_ratio": 0.5096751285163402,
+      "orl_radial_min_jacobian_ratio": 0.6289176316067732,
+      "band_ulnar_min_jacobian_ratio": 0.9759985903097124,
+      "retinaculum_ulnar_min_jacobian_ratio": 0.530991365170002,
+      "orl_ulnar_min_jacobian_ratio": 0.6801402622501241,
+      "triangle_min_jacobian_ratio": 0.988168797209191,
+      "terminal_min_jacobian_ratio": 0.8714603872639132,
+      "edc_min_jacobian_ratio": 0.9513136260530494,
+      "volar_plate_min_jacobian_ratio": 0.39753310880609455,
+      "collateral_radial_min_jacobian_ratio": 0.857364847719357,
+      "collateral_ulnar_min_jacobian_ratio": 0.8573648477193573,
+      "dip_plate_min_jacobian_ratio": 0.5905341186245665,
+      "dip_collateral_radial_min_jacobian_ratio": 0.9896861301346039,
+      "dip_collateral_ulnar_min_jacobian_ratio": 0.9896861301346054,
+      "mcp_plate_min_jacobian_ratio": 0.9846388409881063,
+      "sheath_min_jacobian_ratio": 0.17984839255602508,
+      "fdp_min_jacobian_ratio": 0.7747767818745688,
+      "fds_min_jacobian_ratio": 1.0,
+      "fds_radial_min_jacobian_ratio": 0.9701039406739482,
+      "fds_ulnar_min_jacobian_ratio": 0.9723559484997548,
+      "terminal_p3_peak_load_N": 0.0,
+      "terminal_p3_cycle_slip_mm": 0.0,
+      "terminal_p3_flexion_slip_mm": 0.0,
+      "terminal_p3_extension_slip_mm": 0.0,
+      "terminal_p3_peak_area_mm2": 0.0,
+      "terminal_p3_peak_pressure_MPa": 0.0,
+      "fdp_p2_peak_load_N": 0.0,
+      "fdp_p2_cycle_slip_mm": 0.0,
+      "fdp_p2_flexion_slip_mm": 0.0,
+      "fdp_p2_extension_slip_mm": 0.0,
+      "fdp_p2_peak_area_mm2": 0.0,
+      "fdp_p2_peak_pressure_MPa": 0.0,
+      "fdp_p3_peak_load_N": 0.0,
+      "fdp_p3_cycle_slip_mm": 0.0,
+      "fdp_p3_flexion_slip_mm": 0.0,
+      "fdp_p3_extension_slip_mm": 0.0,
+      "fdp_p3_peak_area_mm2": 0.0,
+      "fdp_p3_peak_pressure_MPa": 0.0,
+      "edc_p1_peak_load_N": 0.0,
+      "edc_p1_cycle_slip_mm": 0.0,
+      "edc_p1_flexion_slip_mm": 0.0,
+      "edc_p1_extension_slip_mm": 0.0,
+      "edc_p1_peak_area_mm2": 0.0,
+      "edc_p1_peak_pressure_MPa": 0.0,
+      "central_p1_peak_load_N": 0.0,
+      "central_p1_cycle_slip_mm": 0.0,
+      "central_p1_flexion_slip_mm": 0.0,
+      "central_p1_extension_slip_mm": 0.0,
+      "central_p1_peak_area_mm2": 0.0,
+      "central_p1_peak_pressure_MPa": 0.0,
+      "central_p2_peak_load_N": 0.0,
+      "central_p2_cycle_slip_mm": 0.0,
+      "central_p2_flexion_slip_mm": 0.0,
+      "central_p2_extension_slip_mm": 0.0,
+      "central_p2_peak_area_mm2": 0.0,
+      "central_p2_peak_pressure_MPa": 0.0,
+      "band_radial_p1_peak_load_N": 0.0,
+      "band_radial_p1_cycle_slip_mm": 0.0,
+      "band_radial_p1_flexion_slip_mm": 0.0,
+      "band_radial_p1_extension_slip_mm": 0.0,
+      "band_radial_p1_peak_area_mm2": 0.0,
+      "band_radial_p1_peak_pressure_MPa": 0.0,
+      "band_radial_p2_peak_load_N": 0.0,
+      "band_radial_p2_cycle_slip_mm": 0.0,
+      "band_radial_p2_flexion_slip_mm": 0.0,
+      "band_radial_p2_extension_slip_mm": 0.0,
+      "band_radial_p2_peak_area_mm2": 0.0,
+      "band_radial_p2_peak_pressure_MPa": 0.0,
+      "band_ulnar_p1_peak_load_N": 0.0,
+      "band_ulnar_p1_cycle_slip_mm": 0.0,
+      "band_ulnar_p1_flexion_slip_mm": 0.0,
+      "band_ulnar_p1_extension_slip_mm": 0.0,
+      "band_ulnar_p1_peak_area_mm2": 0.0,
+      "band_ulnar_p1_peak_pressure_MPa": 0.0,
+      "band_ulnar_p2_peak_load_N": 0.0,
+      "band_ulnar_p2_cycle_slip_mm": 0.0,
+      "band_ulnar_p2_flexion_slip_mm": 0.0,
+      "band_ulnar_p2_extension_slip_mm": 0.0,
+      "band_ulnar_p2_peak_area_mm2": 0.0,
+      "band_ulnar_p2_peak_pressure_MPa": 0.0,
+      "triangle_p2_peak_load_N": 0.01770867593586445,
+      "triangle_p2_cycle_slip_mm": 3.9288597218184003,
+      "triangle_p2_flexion_slip_mm": 3.9288597218184,
+      "triangle_p2_extension_slip_mm": 0.0,
+      "triangle_p2_peak_area_mm2": 0.54857237637043,
+      "triangle_p2_peak_pressure_MPa": 0.08629749715328217,
+      "terminal_p2_peak_load_N": 0.31976219650823623,
+      "terminal_p2_cycle_slip_mm": 3.145160074902431,
+      "terminal_p2_flexion_slip_mm": 3.1451600749024298,
+      "terminal_p2_extension_slip_mm": 0.0,
+      "terminal_p2_peak_area_mm2": 0.8027168698608875,
+      "terminal_p2_peak_pressure_MPa": 2.340200662612915,
+      "fdp_p1_peak_load_N": 0.0,
+      "fdp_p1_cycle_slip_mm": 0.0,
+      "fdp_p1_flexion_slip_mm": 0.0,
+      "fdp_p1_extension_slip_mm": 0.0,
+      "fdp_p1_peak_area_mm2": 0.0,
+      "fdp_p1_peak_pressure_MPa": 0.0,
+      "fdp_volar_plate_peak_load_N": 0.0,
+      "fdp_volar_plate_cycle_slip_mm": 0.0,
+      "fdp_volar_plate_flexion_slip_mm": 0.0,
+      "fdp_volar_plate_extension_slip_mm": 0.0,
+      "fdp_volar_plate_peak_area_mm2": 0.0,
+      "fdp_volar_plate_peak_pressure_MPa": 0.0,
+      "fds_radial_p1_peak_load_N": 0.0,
+      "fds_radial_p1_cycle_slip_mm": 0.0,
+      "fds_radial_p1_flexion_slip_mm": 0.0,
+      "fds_radial_p1_extension_slip_mm": 0.0,
+      "fds_radial_p1_peak_area_mm2": 0.0,
+      "fds_radial_p1_peak_pressure_MPa": 0.0,
+      "fds_radial_volar_plate_peak_load_N": 0.0,
+      "fds_radial_volar_plate_cycle_slip_mm": 0.0,
+      "fds_radial_volar_plate_flexion_slip_mm": 0.0,
+      "fds_radial_volar_plate_extension_slip_mm": 0.0,
+      "fds_radial_volar_plate_peak_area_mm2": 0.0,
+      "fds_radial_volar_plate_peak_pressure_MPa": 0.0,
+      "fds_radial_p2_peak_load_N": 0.0,
+      "fds_radial_p2_cycle_slip_mm": 0.0,
+      "fds_radial_p2_flexion_slip_mm": 0.0,
+      "fds_radial_p2_extension_slip_mm": 0.0,
+      "fds_radial_p2_peak_area_mm2": 0.0,
+      "fds_radial_p2_peak_pressure_MPa": 0.0,
+      "fds_ulnar_p1_peak_load_N": 0.0,
+      "fds_ulnar_p1_cycle_slip_mm": 0.0,
+      "fds_ulnar_p1_flexion_slip_mm": 0.0,
+      "fds_ulnar_p1_extension_slip_mm": 0.0,
+      "fds_ulnar_p1_peak_area_mm2": 0.0,
+      "fds_ulnar_p1_peak_pressure_MPa": 0.0,
+      "fds_ulnar_volar_plate_peak_load_N": 0.0,
+      "fds_ulnar_volar_plate_cycle_slip_mm": 0.0,
+      "fds_ulnar_volar_plate_flexion_slip_mm": 0.0,
+      "fds_ulnar_volar_plate_extension_slip_mm": 0.0,
+      "fds_ulnar_volar_plate_peak_area_mm2": 0.0,
+      "fds_ulnar_volar_plate_peak_pressure_MPa": 0.0,
+      "fds_ulnar_p2_peak_load_N": 0.0,
+      "fds_ulnar_p2_cycle_slip_mm": 0.0,
+      "fds_ulnar_p2_flexion_slip_mm": 0.0,
+      "fds_ulnar_p2_extension_slip_mm": 0.0,
+      "fds_ulnar_p2_peak_area_mm2": 0.0,
+      "fds_ulnar_p2_peak_pressure_MPa": 0.0,
+      "sheath_fdp_peak_load_N": 1.0344488065147743,
+      "sheath_fdp_cycle_slip_mm": 8.046459093754137,
+      "sheath_fdp_flexion_slip_mm": 8.04645909375414,
+      "sheath_fdp_extension_slip_mm": 0.0,
+      "sheath_fdp_peak_area_mm2": 81.1689673922956,
+      "sheath_fdp_peak_pressure_MPa": 0.04774541035294533,
+      "sheath_fds_peak_load_N": 0.007100141330738552,
+      "sheath_fds_cycle_slip_mm": 4.29388415815018,
+      "sheath_fds_flexion_slip_mm": 4.293884158150181,
+      "sheath_fds_extension_slip_mm": 0.0,
+      "sheath_fds_peak_area_mm2": 11.821246579289436,
+      "sheath_fds_peak_pressure_MPa": 0.0013986784033477306,
+      "sheath_fds_radial_peak_load_N": 0.08803397034171212,
+      "sheath_fds_radial_cycle_slip_mm": 4.810985440009108,
+      "sheath_fds_radial_flexion_slip_mm": 4.810985440009107,
+      "sheath_fds_radial_extension_slip_mm": 0.0,
+      "sheath_fds_radial_peak_area_mm2": 22.314901649951935,
+      "sheath_fds_radial_peak_pressure_MPa": 0.024185648187994957,
+      "sheath_fds_ulnar_peak_load_N": 0.09792310368356993,
+      "sheath_fds_ulnar_cycle_slip_mm": 4.6961233531277475,
+      "sheath_fds_ulnar_flexion_slip_mm": 4.6961233531277475,
+      "sheath_fds_ulnar_extension_slip_mm": 0.0,
+      "sheath_fds_ulnar_peak_area_mm2": 22.070616871118546,
+      "sheath_fds_ulnar_peak_pressure_MPa": 0.041814349591732025,
+      "fds_fdp_peak_load_N": 0.007982770097441971,
+      "fds_fdp_cycle_slip_mm": 2.5529333816673065,
+      "fds_fdp_flexion_slip_mm": 2.552933381667307,
+      "fds_fdp_extension_slip_mm": 0.0,
+      "fds_fdp_peak_area_mm2": 1.1713620126247406,
+      "fds_fdp_peak_pressure_MPa": 0.010019070468842983,
+      "fds_radial_fdp_peak_load_N": 0.03526958834845573,
+      "fds_radial_fdp_cycle_slip_mm": 8.747456727778133,
+      "fds_radial_fdp_flexion_slip_mm": 8.747456727778129,
+      "fds_radial_fdp_extension_slip_mm": 0.0,
+      "fds_radial_fdp_peak_area_mm2": 0.7311156392097473,
+      "fds_radial_fdp_peak_pressure_MPa": 0.1030505895614624,
+      "fds_ulnar_fdp_peak_load_N": 0.03623652335227234,
+      "fds_ulnar_fdp_cycle_slip_mm": 8.752199943871057,
+      "fds_ulnar_fdp_flexion_slip_mm": 8.752199943871057,
+      "fds_ulnar_fdp_extension_slip_mm": 0.0,
+      "fds_ulnar_fdp_peak_area_mm2": 0.877046599984169,
+      "fds_ulnar_fdp_peak_pressure_MPa": 0.1042785495519638,
+      "fds_p1_peak_load_N": 0.0,
+      "fds_p1_cycle_slip_mm": 0.0,
+      "fds_p1_flexion_slip_mm": 0.0,
+      "fds_p1_extension_slip_mm": 0.0,
+      "fds_p1_peak_area_mm2": 0.0,
+      "fds_p1_peak_pressure_MPa": 0.0,
+      "fdp_mcp_plate_peak_load_N": 0.00621413579210639,
+      "fdp_mcp_plate_cycle_slip_mm": 0.42458531937904864,
+      "fdp_mcp_plate_flexion_slip_mm": 0.42458531937904864,
+      "fdp_mcp_plate_extension_slip_mm": 0.0,
+      "fdp_mcp_plate_peak_area_mm2": 1.0035286247730255,
+      "fdp_mcp_plate_peak_pressure_MPa": 0.012378423474729061,
+      "mcp_plate_p1_peak_load_N": 0.0,
+      "mcp_plate_p1_cycle_slip_mm": 0.0,
+      "mcp_plate_p1_flexion_slip_mm": 0.0,
+      "mcp_plate_p1_extension_slip_mm": 0.0,
+      "mcp_plate_p1_peak_area_mm2": 0.0,
+      "mcp_plate_p1_peak_pressure_MPa": 0.0,
+      "fdp_dip_plate_peak_load_N": 0.0,
+      "fdp_dip_plate_cycle_slip_mm": 0.0,
+      "fdp_dip_plate_flexion_slip_mm": 0.0,
+      "fdp_dip_plate_extension_slip_mm": 0.0,
+      "fdp_dip_plate_peak_area_mm2": 0.0,
+      "fdp_dip_plate_peak_pressure_MPa": 0.0,
+      "volar_plate_p1_peak_load_N": 0.0,
+      "volar_plate_p1_cycle_slip_mm": 0.0,
+      "volar_plate_p1_flexion_slip_mm": 0.0,
+      "volar_plate_p1_extension_slip_mm": 0.0,
+      "volar_plate_p1_peak_area_mm2": 0.0,
+      "volar_plate_p1_peak_pressure_MPa": 0.0,
+      "collateral_radial_p1_peak_load_N": 0.0,
+      "collateral_radial_p1_cycle_slip_mm": 0.0,
+      "collateral_radial_p1_flexion_slip_mm": 0.0,
+      "collateral_radial_p1_extension_slip_mm": 0.0,
+      "collateral_radial_p1_peak_area_mm2": 0.0,
+      "collateral_radial_p1_peak_pressure_MPa": 0.0,
+      "collateral_ulnar_p1_peak_load_N": 0.0,
+      "collateral_ulnar_p1_cycle_slip_mm": 0.0,
+      "collateral_ulnar_p1_flexion_slip_mm": 0.0,
+      "collateral_ulnar_p1_extension_slip_mm": 0.0,
+      "collateral_ulnar_p1_peak_area_mm2": 0.0,
+      "collateral_ulnar_p1_peak_pressure_MPa": 0.0,
+      "volar_plate_p2_peak_load_N": 0.0,
+      "volar_plate_p2_cycle_slip_mm": 0.0,
+      "volar_plate_p2_flexion_slip_mm": 0.0,
+      "volar_plate_p2_extension_slip_mm": 0.0,
+      "volar_plate_p2_peak_area_mm2": 0.0,
+      "volar_plate_p2_peak_pressure_MPa": 0.0,
+      "collateral_radial_p2_peak_load_N": 0.0,
+      "collateral_radial_p2_cycle_slip_mm": 0.0,
+      "collateral_radial_p2_flexion_slip_mm": 0.0,
+      "collateral_radial_p2_extension_slip_mm": 0.0,
+      "collateral_radial_p2_peak_area_mm2": 0.0,
+      "collateral_radial_p2_peak_pressure_MPa": 0.0,
+      "collateral_ulnar_p2_peak_load_N": 0.0,
+      "collateral_ulnar_p2_cycle_slip_mm": 0.0,
+      "collateral_ulnar_p2_flexion_slip_mm": 0.0,
+      "collateral_ulnar_p2_extension_slip_mm": 0.0,
+      "collateral_ulnar_p2_peak_area_mm2": 0.0,
+      "collateral_ulnar_p2_peak_pressure_MPa": 0.0,
+      "dip_plate_p2_peak_load_N": 0.0,
+      "dip_plate_p2_cycle_slip_mm": 0.0,
+      "dip_plate_p2_flexion_slip_mm": 0.0,
+      "dip_plate_p2_extension_slip_mm": 0.0,
+      "dip_plate_p2_peak_area_mm2": 0.0,
+      "dip_plate_p2_peak_pressure_MPa": 0.0,
+      "dip_collateral_radial_p2_peak_load_N": 0.0,
+      "dip_collateral_radial_p2_cycle_slip_mm": 0.0,
+      "dip_collateral_radial_p2_flexion_slip_mm": 0.0,
+      "dip_collateral_radial_p2_extension_slip_mm": 0.0,
+      "dip_collateral_radial_p2_peak_area_mm2": 0.0,
+      "dip_collateral_radial_p2_peak_pressure_MPa": 0.0,
+      "dip_collateral_ulnar_p2_peak_load_N": 0.0,
+      "dip_collateral_ulnar_p2_cycle_slip_mm": 0.0,
+      "dip_collateral_ulnar_p2_flexion_slip_mm": 0.0,
+      "dip_collateral_ulnar_p2_extension_slip_mm": 0.0,
+      "dip_collateral_ulnar_p2_peak_area_mm2": 0.0,
+      "dip_collateral_ulnar_p2_peak_pressure_MPa": 0.0,
+      "dip_plate_p3_peak_load_N": 0.0,
+      "dip_plate_p3_cycle_slip_mm": 0.0,
+      "dip_plate_p3_flexion_slip_mm": 0.0,
+      "dip_plate_p3_extension_slip_mm": 0.0,
+      "dip_plate_p3_peak_area_mm2": 0.0,
+      "dip_plate_p3_peak_pressure_MPa": 0.0,
+      "dip_collateral_radial_p3_peak_load_N": 0.0,
+      "dip_collateral_radial_p3_cycle_slip_mm": 0.0,
+      "dip_collateral_radial_p3_flexion_slip_mm": 0.0,
+      "dip_collateral_radial_p3_extension_slip_mm": 0.0,
+      "dip_collateral_radial_p3_peak_area_mm2": 0.0,
+      "dip_collateral_radial_p3_peak_pressure_MPa": 0.0,
+      "dip_collateral_ulnar_p3_peak_load_N": 0.0,
+      "dip_collateral_ulnar_p3_cycle_slip_mm": 0.0,
+      "dip_collateral_ulnar_p3_flexion_slip_mm": 0.0,
+      "dip_collateral_ulnar_p3_extension_slip_mm": 0.0,
+      "dip_collateral_ulnar_p3_peak_area_mm2": 0.0,
+      "dip_collateral_ulnar_p3_peak_pressure_MPa": 0.0,
+      "friction_N_mm": 0.0,
+      "peak_double_contact_nodes": 4,
+      "double_contact_cycle_states": 2,
+      "fdp_a1_cycle_slip_mm": 0.0,
+      "fdp_a2_cycle_slip_mm": 10.211313980041046,
+      "fdp_c1_cycle_slip_mm": 10.233449885687243,
+      "fdp_a3_cycle_slip_mm": 10.94754844102799,
+      "fdp_c2_cycle_slip_mm": 7.376542953278557,
+      "fdp_a4_cycle_slip_mm": 6.131594959124592,
+      "fdp_c3_cycle_slip_mm": 5.806113782905856,
+      "fdp_a5_cycle_slip_mm": 6.349273312710576,
+      "fdp_web_cycle_slip_mm": 8.66425974249944,
+      "fds_a1_cycle_slip_mm": 4.29388415815018,
+      "fds_a2_cycle_slip_mm": 0.0,
+      "fds_c1_cycle_slip_mm": 0.0,
+      "fds_a3_cycle_slip_mm": 0.0,
+      "fds_c2_cycle_slip_mm": 0.0,
+      "fds_a4_cycle_slip_mm": 0.0,
+      "fds_c3_cycle_slip_mm": 0.0,
+      "fds_a5_cycle_slip_mm": 0.0,
+      "fds_web_cycle_slip_mm": 0.0,
+      "fds_radial_a1_cycle_slip_mm": 4.259049645273039,
+      "fds_radial_a2_cycle_slip_mm": 4.601688734176411,
+      "fds_radial_c1_cycle_slip_mm": 3.4615628960213747,
+      "fds_radial_a3_cycle_slip_mm": 3.0254002717568818,
+      "fds_radial_c2_cycle_slip_mm": 0.0,
+      "fds_radial_a4_cycle_slip_mm": 0.0,
+      "fds_radial_c3_cycle_slip_mm": 0.0,
+      "fds_radial_a5_cycle_slip_mm": 0.0,
+      "fds_radial_web_cycle_slip_mm": 4.527021044255917,
+      "fds_ulnar_a1_cycle_slip_mm": 4.258346744019896,
+      "fds_ulnar_a2_cycle_slip_mm": 4.598898386254591,
+      "fds_ulnar_c1_cycle_slip_mm": 3.564202625353577,
+      "fds_ulnar_a3_cycle_slip_mm": 3.075725865091457,
+      "fds_ulnar_c2_cycle_slip_mm": 0.0,
+      "fds_ulnar_a4_cycle_slip_mm": 0.0,
+      "fds_ulnar_c3_cycle_slip_mm": 0.0,
+      "fds_ulnar_a5_cycle_slip_mm": 0.0,
+      "fds_ulnar_web_cycle_slip_mm": 4.179191980718065,
+      "pulley_a1_peak_normal_N": 0.030557765887351707,
+      "pulley_a2_peak_normal_N": 0.18397661928611342,
+      "pulley_c1_peak_normal_N": 0.025308100046802458,
+      "pulley_a3_peak_normal_N": 0.2482357295230031,
+      "pulley_c2_peak_normal_N": 0.0298933007387248,
+      "pulley_a4_peak_normal_N": 0.54959482275635,
+      "pulley_c3_peak_normal_N": 0.02472030301349458,
+      "pulley_a5_peak_normal_N": 0.044630175456404686,
+      "pulley_web_peak_normal_N": 0.26620721800455216,
+      "pulley_a1_peak_strain": 0.0003933842636791451,
+      "pulley_a2_peak_strain": 0.0005614110084125071,
+      "pulley_c1_peak_strain": 0.0012548375494536137,
+      "pulley_a3_peak_strain": 0.0068538395841125956,
+      "pulley_c2_peak_strain": 0.0051628994758531705,
+      "pulley_a4_peak_strain": 0.0011809313478172252,
+      "pulley_c3_peak_strain": 0.0008473517545349275,
+      "pulley_a5_peak_strain": 0.0034145730090968237,
+      "fds_branch_max_difference_N": 0.0049108424107531246,
+      "central_plateau_range_N": 0.024280791951300763,
+      "band_radial_plateau_range_N": 0.009298449898908392,
+      "band_ulnar_plateau_range_N": 0.01781618534917577,
+      "lateral_plateau_range_N": 0.025349871729253154
+    },
+    "checks": {
+      "pip": {
+        "ok": false,
+        "first_80_s": null,
+        "first_in_band_s": null,
+        "first_minus10_s": null,
+        "flexion_deg": 43.96129104203789,
+        "flexion_s": 0.1117851585149765,
+        "extension_deg": 43.96129104203789,
+        "extension_s": 0.1117851585149765,
+        "final_deg": 43.96129104203789,
+        "final_s": 0.1117851585149765,
+        "tail_start_s": 0.084,
+        "tail_range_deg": 17.705310466549097
+      },
+      "dip": {
+        "ok": false,
+        "first_80_s": null,
+        "first_in_band_s": null,
+        "first_minus10_s": null,
+        "flexion_deg": 61.22963228353159,
+        "flexion_s": 0.1117851585149765,
+        "extension_deg": 61.22963228353159,
+        "extension_s": 0.1117851585149765,
+        "final_deg": 61.22963228353159,
+        "final_s": 0.1117851585149765,
+        "tail_start_s": 0.084,
+        "tail_range_deg": 22.579134545921626
+      },
+      "dip_axis": {
+        "ok": true,
+        "max_error_mm": 7.135015184372323e-06
+      },
+      "initial": {
+        "ok": true
+      },
+      "attachments": {
+        "ok": true,
+        "max_error_mm": 9.893818031514456e-07
+      },
+      "central_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9645920897228472,
+        "time_s": 0.1117851585149765
+      },
+      "central_energy": {
+        "ok": true,
+        "max_error_N_mm": 3.1061364446781543e-09
+      },
+      "band_radial_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9645873007115605,
+        "time_s": 0.1117851585149765
+      },
+      "band_radial_energy": {
+        "ok": true,
+        "max_error_N_mm": 2.0531550102480343e-08
+      },
+      "retinaculum_radial_corners": {
+        "ok": true,
+        "minimum_ratio": 0.29808641043234996,
+        "time_s": 0.1117851585149765
+      },
+      "retinaculum_radial_energy": {
+        "ok": true,
+        "max_error_N_mm": 6.395329271800115e-09
+      },
+      "orl_radial_corners": {
+        "ok": true,
+        "minimum_ratio": 0.4289112263456914,
+        "time_s": 0.10968749970197678
+      },
+      "orl_radial_energy": {
+        "ok": true,
+        "max_error_N_mm": 1.6605043895445704e-08
+      },
+      "band_ulnar_corners": {
+        "ok": true,
+        "minimum_ratio": 0.966461752382049,
+        "time_s": 0.1117851585149765
+      },
+      "band_ulnar_energy": {
+        "ok": true,
+        "max_error_N_mm": 1.5887165031913718e-08
+      },
+      "retinaculum_ulnar_corners": {
+        "ok": true,
+        "minimum_ratio": 0.3254787339938907,
+        "time_s": 0.1117851585149765
+      },
+      "retinaculum_ulnar_energy": {
+        "ok": true,
+        "max_error_N_mm": 3.4686783042213454e-09
+      },
+      "orl_ulnar_corners": {
+        "ok": true,
+        "minimum_ratio": 0.46969432081189916,
+        "time_s": 0.1117851585149765
+      },
+      "orl_ulnar_energy": {
+        "ok": true,
+        "max_error_N_mm": 1.1986911280844476e-08
+      },
+      "triangle_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9820406866241618,
+        "time_s": 0.1117851585149765
+      },
+      "terminal_corners": {
+        "ok": true,
+        "minimum_ratio": 0.8263443802797725,
+        "time_s": 0.10837499797344208
+      },
+      "terminal_energy": {
+        "ok": true,
+        "max_error_N_mm": 4.306660095486662e-08
+      },
+      "edc_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9384312040837051,
+        "time_s": 0.1117851585149765
+      },
+      "volar_plate_corners": {
+        "ok": true,
+        "minimum_ratio": 0.05837459442194714,
+        "time_s": 0.108
+      },
+      "volar_plate_energy": {
+        "ok": true,
+        "max_error_N_mm": 4.453551914751497e-08
+      },
+      "collateral_radial_corners": {
+        "ok": true,
+        "minimum_ratio": 0.8108653142737398,
+        "time_s": 0.096
+      },
+      "collateral_radial_energy": {
+        "ok": true,
+        "max_error_N_mm": 2.1780337563885588e-09
+      },
+      "collateral_ulnar_corners": {
+        "ok": true,
+        "minimum_ratio": 0.8108653142737398,
+        "time_s": 0.096
+      },
+      "collateral_ulnar_energy": {
+        "ok": true,
+        "max_error_N_mm": 2.1780337556296173e-09
+      },
+      "dip_plate_corners": {
+        "ok": true,
+        "minimum_ratio": 0.4511553902863291,
+        "time_s": 0.11174999922513962
+      },
+      "dip_plate_energy": {
+        "ok": true,
+        "max_error_N_mm": 3.7070117941441494e-08
+      },
+      "dip_collateral_radial_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9854662270030613,
+        "time_s": 0.11174999922513962
+      },
+      "dip_collateral_radial_energy": {
+        "ok": true,
+        "max_error_N_mm": 2.4947469297005855e-10
+      },
+      "dip_collateral_ulnar_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9854662270030613,
+        "time_s": 0.11174999922513962
+      },
+      "dip_collateral_ulnar_energy": {
+        "ok": true,
+        "max_error_N_mm": 2.4947469269223174e-10
+      },
+      "mcp_plate_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9779330952962374,
+        "time_s": 0.018000000000000002
+      },
+      "mcp_plate_energy": {
+        "ok": true,
+        "max_error_N_mm": 8.596966014236523e-13
+      },
+      "sheath_corners": {
+        "ok": false,
+        "minimum_ratio": -0.19865488734403686,
+        "time_s": 0.10837499797344208
+      },
+      "fdp_corners": {
+        "ok": true,
+        "minimum_ratio": 0.6910914165155945,
+        "time_s": 0.1117851585149765
+      },
+      "fdp_energy": {
+        "ok": true,
+        "max_error_N_mm": 9.465208563302213e-07
+      },
+      "fds_corners": {
+        "ok": true,
+        "minimum_ratio": 1.0,
+        "time_s": 0.0
+      },
+      "fds_radial_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9528389258096753,
+        "time_s": 0.10968749970197678
+      },
+      "fds_radial_energy": {
+        "ok": true,
+        "max_error_N_mm": 2.976860893314122e-08
+      },
+      "fds_ulnar_corners": {
+        "ok": true,
+        "minimum_ratio": 0.9536565244402079,
+        "time_s": 0.10968749970197678
+      },
+      "fds_ulnar_energy": {
+        "ok": true,
+        "max_error_N_mm": 2.7681588068203394e-08
+      },
+      "jacobian": {
+        "ok": true,
+        "minimum_ratio": 0.17984839255602508
+      },
+      "terminal_p3_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fdp_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fdp_p3_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "edc_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "central_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "central_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "band_radial_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "band_radial_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "band_ulnar_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "band_ulnar_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "triangle_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.013391983035641413,
+        "peak_overlap_mm": 0.00040175949106924236,
+        "onset_deg": {
+          "motion": [
+            1.5999344469303167,
+            2.144760832285347
+          ]
+        }
+      },
+      "terminal_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.418696024765571,
+        "peak_overlap_mm": 0.012560880742967129,
+        "onset_deg": {
+          "motion": [
+            6.529833439857108,
+            7.740905699219866
+          ]
+        }
+      },
+      "fdp_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fdp_volar_plate_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fds_radial_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fds_radial_volar_plate_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fds_radial_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fds_ulnar_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fds_ulnar_volar_plate_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fds_ulnar_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "sheath_fdp_contact": {
+        "ok": false,
+        "failed": [
+          "overlap"
+        ],
+        "residual_N": 0.0,
+        "gap_fraction": 298.4088063240051,
+        "peak_overlap_mm": 1.1936352252960205,
+        "onset_deg": {
+          "motion": [
+            2.7891520634284266,
+            3.5455896016811708
+          ]
+        }
+      },
+      "sheath_fds_contact": {
+        "ok": false,
+        "failed": [
+          "overlap"
+        ],
+        "residual_N": 0.0,
+        "gap_fraction": 8.741740137338638,
+        "peak_overlap_mm": 0.03496696054935455,
+        "onset_deg": {
+          "motion": [
+            16.358000973484515,
+            16.74010098171628
+          ]
+        }
+      },
+      "sheath_fds_radial_contact": {
+        "ok": false,
+        "failed": [
+          "overlap"
+        ],
+        "residual_N": 0.0,
+        "gap_fraction": 151.16029977798462,
+        "peak_overlap_mm": 0.6046411991119385,
+        "onset_deg": {
+          "motion": [
+            13.761539688444449,
+            14.329794603109312
+          ]
+        }
+      },
+      "sheath_fds_ulnar_contact": {
+        "ok": false,
+        "failed": [
+          "overlap"
+        ],
+        "residual_N": 0.0,
+        "gap_fraction": 261.3396942615509,
+        "peak_overlap_mm": 1.0453587770462036,
+        "onset_deg": {
+          "motion": [
+            13.761539688444449,
+            14.329794603109312
+          ]
+        }
+      },
+      "fds_fdp_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.010602191157106844,
+        "peak_overlap_mm": 0.0003710766904987395,
+        "onset_deg": {
+          "motion": [
+            35.80047327258822,
+            37.24960565520138
+          ]
+        }
+      },
+      "fds_radial_fdp_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.10920419091624874,
+        "peak_overlap_mm": 0.0038221466820687056,
+        "onset_deg": {
+          "motion": [
+            0.1868212741880764,
+            0.32759421845821246
+          ]
+        }
+      },
+      "fds_ulnar_fdp_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.11050547473132612,
+        "peak_overlap_mm": 0.0038676916155964136,
+        "onset_deg": {
+          "motion": [
+            0.1868212741880764,
+            0.32759421845821246
+          ]
+        }
+      },
+      "fds_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fdp_mcp_plate_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.012280182272661476,
+        "peak_overlap_mm": 0.00024560364545322955,
+        "onset_deg": {
+          "motion": [
+            0.1868212741880764,
+            0.32759421845821246
+          ]
+        }
+      },
+      "mcp_plate_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "fdp_dip_plate_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "volar_plate_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "collateral_radial_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "collateral_ulnar_p1_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "volar_plate_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "collateral_radial_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "collateral_ulnar_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "dip_plate_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "dip_collateral_radial_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "dip_collateral_ulnar_p2_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "dip_plate_p3_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "dip_collateral_radial_p3_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "dip_collateral_ulnar_p3_contact": {
+        "ok": true,
+        "failed": [],
+        "residual_N": 0.0,
+        "gap_fraction": 0.0,
+        "peak_overlap_mm": 0.0,
+        "onset_deg": {
+          "motion": null
+        }
+      },
+      "sheath_partition": {
+        "ok": true,
+        "max_abs_error": 1.4210854715202004e-14
+      },
+      "sheath_energy": {
+        "ok": true,
+        "max_error_N_mm": 7.134784998398536e-08
+      },
+      "fds_radial_junction_energy": {
+        "ok": true,
+        "max_error_N_mm": 9.224392709687636e-09
+      },
+      "fds_ulnar_junction_energy": {
+        "ok": true,
+        "max_error_N_mm": 1.0011193173580088e-08
+      },
+      "fds_balance": {
+        "ok": true,
+        "max_error_N": 2.13992509009997e-05,
+        "limit_N": 0.0001
+      },
+      "edc_input": {
+        "ok": true,
+        "max_error_N": 6.659346657444942e-09
+      },
+      "central_junction_energy": {
+        "ok": true,
+        "max_error_N_mm": 5.396120983112485e-10
+      },
+      "band_radial_junction_energy": {
+        "ok": true,
+        "max_error_N_mm": 1.46341243268365e-08
+      },
+      "band_ulnar_junction_energy": {
+        "ok": true,
+        "max_error_N_mm": 6.745616287610629e-09
+      },
+      "edc_balance": {
+        "ok": true,
+        "max_error_N": 2.3713465277463985e-05,
+        "limit_N": 0.0001
+      },
+      "redistribution": {
+        "ok": true,
+        "edc_N": 0.14250000000000002,
+        "change_N": 0.024280791951300763,
+        "total_variation_bound_N": 0.002848871719849211,
+        "start_s": 0.06,
+        "end_s": 0.1117851585149765
+      },
+      "winding": {
+        "ok": false,
+        "ambiguous_frames": {
+          "sheath": [
+            42,
+            43
+          ]
+        }
+      },
+      "p1_p2_clearance": {
+        "ok": true,
+        "min_mm": 0.1644912547495652
+      },
+      "p1_p3_lower_bound_clearance": {
+        "ok": true,
+        "min_mm": 20.284899347919065
+      },
+      "p2_p3_clearance": {
+        "ok": true,
+        "min_mm": 0.3729490970808305
+      },
+      "fdp_mcp_plate_surface": {
+        "ok": true,
+        "limit_mm": 0.020000000000000004,
+        "max_overlap_mm": 0.004172048671457048,
+        "time_s": 0.021
+      },
+      "fds_fdp_surface": {
+        "ok": true,
+        "limit_mm": 0.034999999999999996,
+        "max_overlap_mm": 0.00244815145562731,
+        "time_s": 0.1117851585149765
+      },
+      "fds_radial_fdp_surface": {
+        "ok": true,
+        "limit_mm": 0.034999999999999996,
+        "max_overlap_mm": 0.025461931774045623,
+        "time_s": 0.11174999922513962
+      },
+      "fds_ulnar_fdp_surface": {
+        "ok": false,
+        "limit_mm": 0.034999999999999996,
+        "max_overlap_mm": 0.03603486435822746,
+        "time_s": 0.111
+      },
+      "triangle_p2_surface": {
+        "ok": true,
+        "limit_mm": 0.03,
+        "max_overlap_mm": 0.022809705133467455,
+        "time_s": 0.081
+      },
+      "sheath_fdp_surface": {
+        "ok": false,
+        "limit_mm": 0.004,
+        "max_overlap_mm": 0.4462791677156879,
+        "time_s": 0.111,
+        "first_excess_s": 0.036000000000000004
+      },
+      "terminal_p2_surface": {
+        "ok": true,
+        "limit_mm": 0.03,
+        "max_overlap_mm": 0.024511671487806155,
+        "time_s": 0.096
+      },
+      "sheath_fds_radial_surface": {
+        "ok": false,
+        "limit_mm": 0.004,
+        "max_overlap_mm": 0.3396222238889414,
+        "time_s": 0.09974999725818634,
+        "first_excess_s": 0.06
+      },
+      "sheath_fds_ulnar_surface": {
+        "ok": false,
+        "limit_mm": 0.004,
+        "max_overlap_mm": 0.34278808224039176,
+        "time_s": 0.10837499797344208,
+        "first_excess_s": 0.06
+      },
+      "sheath_fds_surface": {
+        "ok": false,
+        "limit_mm": 0.004,
+        "max_overlap_mm": 0.03824284154023052,
+        "time_s": 0.1117851585149765,
+        "first_excess_s": 0.063
+      },
+      "sheath_volar_plate_surface": {
+        "ok": false,
+        "limit_mm": 1e-07,
+        "max_overlap_mm": 0.15531442818411592,
+        "time_s": 0.105,
+        "first_excess_s": 0.069
+      },
+      "dip_plate_sheath_surface": {
+        "ok": false,
+        "limit_mm": 1e-07,
+        "max_overlap_mm": 0.14531458748901688,
+        "time_s": 0.10200000000000001,
+        "first_excess_s": 0.08700000000000001
+      },
+      "p3_sheath_surface": {
+        "ok": false,
+        "limit_mm": 1e-07,
+        "max_overlap_mm": 0.4928010343902307,
+        "time_s": 0.1117851585149765,
+        "first_excess_s": 0.108
+      },
+      "p1_sheath_surface": {
+        "ok": false,
+        "limit_mm": 1e-07,
+        "max_overlap_mm": 0.07849007520329104,
+        "time_s": 0.1117851585149765,
+        "first_excess_s": 0.111
+      },
+      "retained_inversion": {
+        "ok": false,
+        "tissue": "sheath",
+        "first_inverted_corner_s": 0.105,
+        "ratio_at_first": -0.10369290727069423,
+        "minimum_ratio": -0.19865488734403686,
+        "excluded_states": 0
+      }
+    },
+    "violations": [
+      "pip",
+      "dip",
+      "sheath_corners",
+      "sheath_fdp_contact",
+      "sheath_fds_contact",
+      "sheath_fds_radial_contact",
+      "sheath_fds_ulnar_contact",
+      "winding",
+      "fds_ulnar_fdp_surface",
+      "sheath_fdp_surface",
+      "sheath_fds_radial_surface",
+      "sheath_fds_ulnar_surface",
+      "sheath_fds_surface",
+      "sheath_volar_plate_surface",
+      "dip_plate_sheath_surface",
+      "p3_sheath_surface",
+      "p1_sheath_surface",
+      "retained_inversion"
+    ]
+  }
+}

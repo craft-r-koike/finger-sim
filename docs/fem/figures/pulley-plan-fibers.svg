@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="489" viewBox="0 0 1140 489" role="img" aria-labelledby="t d"><title id="t">線維方向と帯を置く範囲</title><desc id="d">近位から遠位へ、尺側から橈側への成分を正に取る。C1中央で二方向、C2正の単斜走、C3は比較用の向き。</desc>
+<rect width="1140" height="489" fill="#fff"/><g font-family="Noto Sans JP,Yu Gothic,Meiryo,sans-serif" fill="#172C43" stroke-linejoin="round" stroke-linecap="round">
+<text x="18" y="35" font-size="26px" text-anchor="start" font-weight="740" fill="#172C43">鞘の中央を展開した線維方向の試案</text>
+<text x="1120" y="35" font-size="21px" text-anchor="end" font-weight="500" fill="#415D71">左が近位、右が遠位　　上が尺側、下が橈側</text>
+<path d="M18 54L1122 54" fill="none" stroke="#D5E1E5" stroke-width="2"/>
+<text x="151" y="103" font-size="24px" text-anchor="middle" font-weight="680" fill="#172C43">輪状部</text>
+<rect x="40" y="132" width="222" height="168" rx="4" fill="#F0F5F6"/>
+<path d="M54 216L249 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M240.37192929485238 210.94466658795153L249 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M240.37192929485238 221.05533341204847L249 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M98.0 145L98.0 287" fill="none" stroke="#056B65" stroke-width="3.5"/>
+<path d="M115.0 145L115.0 287" fill="none" stroke="#056B65" stroke-width="3.5"/>
+<path d="M133.0 145L133.0 287" fill="none" stroke="#056B65" stroke-width="3.5"/>
+<path d="M151.0 145L151.0 287" fill="none" stroke="#056B65" stroke-width="3.5"/>
+<path d="M169.0 145L169.0 287" fill="none" stroke="#056B65" stroke-width="3.5"/>
+<path d="M187.0 145L187.0 287" fill="none" stroke="#056B65" stroke-width="3.5"/>
+<path d="M204.0 145L204.0 287" fill="none" stroke="#056B65" stroke-width="3.5"/>
+<text x="151" y="341" font-size="23px" text-anchor="middle" font-weight="670" fill="#172C43">90°</text>
+<text x="151" y="377" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">主部は周方向</text>
+<text x="431" y="103" font-size="24px" text-anchor="middle" font-weight="680" fill="#172C43">C1</text>
+<rect x="320" y="132" width="222" height="168" rx="4" fill="#F0F5F6"/>
+<path d="M334 216L529 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M520.3719292948524 210.94466658795153L529 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M520.3719292948524 221.05533341204847L529 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M383.0 145L465.0 287" fill="none" stroke="#AF441D" stroke-width="3.5"/>
+<path d="M390.0 145L472.0 287" fill="none" stroke="#AF441D" stroke-width="3.5"/>
+<path d="M397.0 145L479.0 287" fill="none" stroke="#AF441D" stroke-width="3.5"/>
+<path d="M465.0 145L383.0 287" fill="none" stroke="#295787" stroke-width="3.5"/>
+<path d="M472.0 145L390.0 287" fill="none" stroke="#295787" stroke-width="3.5"/>
+<path d="M479.0 145L397.0 287" fill="none" stroke="#295787" stroke-width="3.5"/>
+<text x="431" y="341" font-size="23px" text-anchor="middle" font-weight="670" fill="#172C43">＋60° と −60°</text>
+<text x="431" y="377" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">交差部で二方向に配分</text>
+<text x="711" y="103" font-size="24px" text-anchor="middle" font-weight="680" fill="#172C43">C2</text>
+<rect x="600" y="132" width="222" height="168" rx="4" fill="#F0F5F6"/>
+<path d="M614 216L809 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M800.3719292948524 210.94466658795153L809 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M800.3719292948524 221.05533341204847L809 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M688.9 145L719.1 287" fill="none" stroke="#AF441D" stroke-width="3.5"/>
+<path d="M695.9 145L726.1 287" fill="none" stroke="#AF441D" stroke-width="3.5"/>
+<path d="M702.9 145L733.1 287" fill="none" stroke="#AF441D" stroke-width="3.5"/>
+<text x="711" y="341" font-size="23px" text-anchor="middle" font-weight="670" fill="#172C43">＋78°</text>
+<text x="711" y="377" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">逆向きも比較</text>
+<text x="991" y="103" font-size="24px" text-anchor="middle" font-weight="680" fill="#172C43">C3</text>
+<rect x="880" y="132" width="222" height="168" rx="4" fill="#F0F5F6"/>
+<rect x="880" y="132" width="82" height="168" rx="4" fill="#C6E5DD"/>
+<path d="M894 216L1089 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M1080.3719292948524 210.94466658795153L1089 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M1080.3719292948524 221.05533341204847L1089 216" fill="none" stroke="#60798C" stroke-width="2"/>
+<path d="M1025.0 145L943.0 287" fill="none" stroke="#295787" stroke-width="3.5"/>
+<path d="M1032.0 145L950.0 287" fill="none" stroke="#295787" stroke-width="3.5"/>
+<path d="M1039.0 145L957.0 287" fill="none" stroke="#295787" stroke-width="3.5"/>
+<text x="991" y="341" font-size="23px" text-anchor="middle" font-weight="670" fill="#172C43">−60° 仮置き</text>
+<text x="991" y="377" font-size="20px" text-anchor="middle" font-weight="480" fill="#415D71">A4 遠位に重ねる</text>
+<path d="M18 406L1122 406" fill="none" stroke="#D5E1E5" stroke-width="2"/>
+<text x="570" y="440" font-size="20px" text-anchor="middle" font-weight="540" fill="#415D71">＋は尺側近位から橈側遠位、−は橈側近位から尺側遠位。角度は局所の長軸から測る。</text>
+<text x="570" y="474" font-size="19px" text-anchor="middle" font-weight="480" fill="#415D71">描いたのは中央部の接線。側壁で向きを変え、帯の範囲に収める。C3 の水色部分は A4 との移行域。</text>
+</g></svg>

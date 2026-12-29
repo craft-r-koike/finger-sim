@@ -1,0 +1,18 @@
+{
+  "id": "IP-ROM-222bb9b8c7b9",
+  "states": 205,
+  "surface_points": 2283495,
+  "max_coordinate_error_mm": 0.0010000000000012221,
+  "scale": 500,
+  "motion_html_sha256": "5f8feb8a97f6e9b2ac8c928cd4ec8bfb7d18ae24e96e31917d5e758f2f6f48fc",
+  "motion_csv_sha256": "c79e965f4370ea5a0015706b556b6846d416fc057e72282f0d31a119ef269e28",
+  "published_html_lf_sha256": "a4c0b39d64ac30b6bdb64344b5ac0f65cc786bdea7df887ee17129037e60c42c",
+  "movie": {
+    "states": 205,
+    "views": 3,
+    "frames": 1380,
+    "fps": 30,
+    "seconds": 46
+  },
+  "mp4_sha256": "dbeba5a38eacfc51ed4b86ebf86d6a3fd7f9797269da8d2128257b5292786a87"
+}

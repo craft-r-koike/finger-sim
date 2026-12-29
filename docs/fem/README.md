@@ -4,6 +4,12 @@
 
 **[PIP・DIP の広域屈伸](ip-rom.md)** では、`fingersim fem ip-rom` で 21 領域の立体軟組織を使い、総指伸筋への単一入力から中央索と左右側索の軸力、屈筋の負荷・除荷を含む両関節の自由運動を解く。各関節の最大屈曲・最大伸展・終了角、掌側板と側副靱帯の抵抗、骨間距離、組織の重なり、全 HEX8 の角と積分点を検査する。[動画](measurements/ip-palmar/ip-palmar.mp4)では腱の滑走と支持組織の変形を再生する。
 
+**[屈筋腱鞘の8部位](ip-sheath.md)** は `ip-rom --sheath full` で選択する。骨と掌側板に空の鞘を取り付け、FDP、FDS の順に通す。[組み付けと横断面](measurements/ip-sheath/assembly.html)で付着点と線維方向を確認できる。無荷重試験は合格し、荷重下の広域屈伸には貫入と収束の問題が残る。
+
+**[連続膜の形状を保った貫入許容試験](ip-penetration.md)** では `ip-rom --allow-penetration` で8部位を復元し、上限を超えた後も全保存状態を記録する。[FEBio本体が保存した範囲](measurements/ip-penetration/febio.mp4)と[別の積分で得た80°屈曲の参考動画](measurements/ip-penetration/independent.mp4)を分けて掲載した。どちらも力学検証には使用しない。
+
+**[腱鞘と共通腱の屈伸試験](ip-glide.md)** は、全8部位を使う[診断動画](measurements/ip-glide/sheath-8.mp4)と、二つの案内を使う[比較動画](measurements/ip-glide/two-guides.mp4)を分けた。浅指屈筋腱・総指伸筋とも共通端を引き、分岐の力を変形から求める。5% の許容幅で屈曲と伸展の両方に届いたのは比較モデルのみ。
+
 **[DIP の支持組織と斜支靱帯](ip-restraints.md)** を二関節の既定モデルに加えた。`pip-drive --orl-test` は浅指屈筋腱を緩めた場合と保った場合の差を、斜支靱帯の有無で比較する。旧二関節モデルには `--dip --dip-supports none` を指定する。
 
 **[PIP・DIP の腱駆動](pip-dip.md)** では、末節骨と終止腱を含めて両関節を自由にした。`pip-drive --dip --compare` で伸筋と深指屈筋腱の荷重を別々に変え、同じ PIP 角でも DIP 角が変わるかを検査する。

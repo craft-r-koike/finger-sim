@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="486" viewBox="0 0 1140 486" role="img" aria-labelledby="t d"><title id="t">広域屈伸モデルと8部位案の長軸位置</title><desc id="d">PIP を原点とした x 座標。現在の a3 は PIP より近位の代用部。新しい A3 は PIP 上に置く。A1 を収めるため近位側の切断面を延ばす。</desc>
+<rect width="1140" height="486" fill="#fff"/><g font-family="Noto Sans JP,Yu Gothic,Meiryo,sans-serif" fill="#172C43" stroke-linejoin="round" stroke-linecap="round">
+<text x="18" y="35" font-size="26px" text-anchor="start" font-weight="710" fill="#172C43">既存の支持部と、8部位の配置案</text>
+<text x="1119" y="35" font-size="21px" text-anchor="end" font-weight="500" fill="#415D71">初期伸展位　／　長軸 x（mm）</text>
+<path d="M18 54L1122 54" fill="none" stroke="#D5E1E5" stroke-width="2"/>
+<path d="M720 103L720 298" fill="none" stroke="#60798C" stroke-width="1.7" stroke-dasharray="6 6"/>
+<path d="M720 365L720 416" fill="none" stroke="#60798C" stroke-width="1.7" stroke-dasharray="6 6"/>
+<text x="720" y="92" font-size="21px" text-anchor="middle" font-weight="650" fill="#172C43">PIP　0</text>
+<path d="M1014.84 103L1014.84 298" fill="none" stroke="#60798C" stroke-width="1.7" stroke-dasharray="6 6"/>
+<path d="M1014.84 365L1014.84 416" fill="none" stroke="#60798C" stroke-width="1.7" stroke-dasharray="6 6"/>
+<text x="1014.84" y="92" font-size="21px" text-anchor="middle" font-weight="650" fill="#172C43">DIP　24.57</text>
+<text x="15" y="141" font-size="20px" text-anchor="start" font-weight="630" fill="#415D71">骨の範囲</text>
+<rect x="271.79999999999995" y="114" width="494.88" height="38" rx="5" fill="#EEE7DB"/>
+<text x="519.24" y="141" font-size="21px" text-anchor="middle" font-weight="590" fill="#415D71">P1</text>
+<rect x="754.32" y="114" width="297.36" height="38" rx="5" fill="#EEE7DB"/>
+<text x="903.0" y="141" font-size="21px" text-anchor="middle" font-weight="590" fill="#415D71">P2</text>
+<rect x="1050.3600000000001" y="114" width="53.63999999999987" height="38" rx="5" fill="#EEE7DB"/>
+<text x="1077.18" y="141" font-size="21px" text-anchor="middle" font-weight="590" fill="#415D71">P3</text>
+<text x="15" y="210" font-size="20px" text-anchor="start" font-weight="630" fill="#415D71">現在の腱</text>
+<path d="M492 185L1094.4 185" fill="none" stroke="#295787" stroke-width="6"/>
+<path d="M180 185L492 185" fill="none" stroke="#60798C" stroke-width="4" stroke-dasharray="4 6"/>
+<text x="1089.4" y="177" font-size="18px" text-anchor="end" font-weight="550" fill="#172C43">FDP  31.2</text>
+<path d="M492 220L858.0 220" fill="none" stroke="#755890" stroke-width="6"/>
+<path d="M180 220L492 220" fill="none" stroke="#60798C" stroke-width="4" stroke-dasharray="4 6"/>
+<text x="853.0" y="212" font-size="18px" text-anchor="end" font-weight="550" fill="#172C43">FDS  11.5</text>
+<path d="M492 167L492 224" fill="none" stroke="#60798C" stroke-width="1.7"/>
+<text x="469" y="176" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">−19</text>
+<text x="336" y="247" font-size="19px" text-anchor="middle" font-weight="540" fill="#415D71">近位端を −45 まで延長</text>
+<text x="15" y="275" font-size="20px" text-anchor="start" font-weight="630" fill="#415D71">既存の案内</text>
+<rect x="570.96" y="259" width="75.83999999999992" height="18" rx="4" fill="#718699"/>
+<text x="608.88" y="250" font-size="19px" text-anchor="middle" font-weight="620" fill="#415D71">a3 代用部</text>
+<rect x="884.4" y="259" width="64.80000000000007" height="18" rx="4" fill="#718699"/>
+<text x="916.8" y="250" font-size="19px" text-anchor="middle" font-weight="620" fill="#415D71">a4</text>
+<path d="M18 299L1122 299" fill="none" stroke="#D5E1E5" stroke-width="2"/>
+<text x="15" y="358" font-size="20px" text-anchor="start" font-weight="660" fill="#172C43">8部位案</text>
+<rect x="255.59999999999997" y="335" width="771.6000000000001" height="22" rx="4" fill="#d4e2e3"/>
+<rect x="255.59999999999997" y="332" width="88.80000000000001" height="20" rx="2" fill="#056B65"/>
+<text x="300.0" y="324" font-size="21px" text-anchor="middle" font-weight="710" fill="#056B65">A1</text>
+<rect x="386.4" y="332" width="186.0" height="20" rx="2" fill="#056B65"/>
+<text x="479.4" y="324" font-size="21px" text-anchor="middle" font-weight="710" fill="#056B65">A2</text>
+<rect x="700.44" y="332" width="39.11999999999989" height="20" rx="2" fill="#056B65"/>
+<text x="720.0" y="324" font-size="21px" text-anchor="middle" font-weight="710" fill="#056B65">A3</text>
+<rect x="820.8" y="332" width="102.0" height="20" rx="2" fill="#056B65"/>
+<text x="871.8" y="324" font-size="21px" text-anchor="middle" font-weight="710" fill="#056B65">A4</text>
+<rect x="996" y="332" width="31.200000000000045" height="20" rx="2" fill="#056B65"/>
+<text x="1011.6" y="324" font-size="21px" text-anchor="middle" font-weight="710" fill="#056B65">A5</text>
+<rect x="572.4" y="351" width="93.60000000000002" height="20" rx="2" fill="#AF441D"/>
+<text x="619.2" y="395" font-size="21px" text-anchor="middle" font-weight="710" fill="#AF441D">C1</text>
+<rect x="769.2" y="351" width="39.59999999999991" height="20" rx="2" fill="#AF441D"/>
+<text x="789.0" y="395" font-size="21px" text-anchor="middle" font-weight="710" fill="#AF441D">C2</text>
+<rect x="907.2" y="351" width="55.19999999999993" height="20" rx="2" fill="#AF441D"/>
+<text x="934.8" y="395" font-size="21px" text-anchor="middle" font-weight="710" fill="#AF441D">C3</text>
+<path d="M180 419L1104 419" fill="none" stroke="#415D71" stroke-width="2"/>
+<path d="M180 414L180 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="180" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">−45</text>
+<path d="M240 414L240 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="240" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">−40</text>
+<path d="M360 414L360 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="360" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">−30</text>
+<path d="M480 414L480 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="480" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">−20</text>
+<path d="M600 414L600 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="600" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">−10</text>
+<path d="M720 414L720 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="720" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">0</text>
+<path d="M840 414L840 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="840" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">10</text>
+<path d="M960 414L960 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="960" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">20</text>
+<path d="M1080 414L1080 426" fill="none" stroke="#415D71" stroke-width="1.7"/>
+<text x="1080" y="450" font-size="18px" text-anchor="middle" font-weight="480" fill="#415D71">30</text>
+<text x="560" y="480" font-size="19px" text-anchor="middle" font-weight="480" fill="#415D71">緑は輪状部、橙は十字部、淡色は薄い鞘。縦の段差は見分けるための表示で、組織の深さを表さない。</text>
+</g></svg>
