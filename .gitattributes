@@ -18,3 +18,15 @@ docs/fem/measurements/ip-penetration/*.csv text eol=lf
 docs/fem/measurements/ip-penetration/*.json text eol=lf
 docs/fem/measurements/ip-penetration/*.html -diff text eol=lf
 docs/fem/measurements/ip-penetration/*.mp4 binary
+docs/fem/measurements/ip-sheath-contact/*.csv text eol=lf
+docs/fem/measurements/ip-sheath-contact/*.json text eol=lf
+docs/fem/measurements/ip-sheath-contact/*.svg text eol=lf
+docs/fem/measurements/ip-sheath-contact/*.html -diff text eol=lf
+docs/fem/measurements/ip-sheath-contact/*.mp4 binary
+docs/fem/measurements/ip-sheath-contact/*/*.npz binary
+docs/fem/measurements/ip-sheath-contact/*/*.csv text eol=lf
+docs/fem/measurements/ip-sheath-contact/*/*.json text eol=lf
+docs/fem/measurements/ip-sheath-contact/*/*.jsonl text eol=lf
+tools/sheath/*.sh text eol=lf
+tools/sheath/*.py text eol=lf
+tools/sheath/*.cpp text eol=lf

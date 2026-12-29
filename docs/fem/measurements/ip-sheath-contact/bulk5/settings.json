@@ -1,0 +1,18 @@
+{
+  "stop_ms": 180.0,
+  "dt_ms": 0.375,
+  "hold_ms": 90,
+  "min_ms": 0.000244140625,
+  "tol": 1e-05,
+  "distance": 0.015,
+  "stiffness": 0.03,
+  "bulk": 5.0,
+  "corner": 0.45,
+  "max_iter": 120,
+  "threads": 1,
+  "predict_guard": 0.75,
+  "search_guard": 0.8,
+  "escape": true,
+  "verbose": true,
+  "resume": false
+}

@@ -31,6 +31,7 @@ button,select{background:#183249;border:1px solid #3b556c;color:#e8f6fe;border-r
 .film .b b{font-size:53px;min-width:170px}.film #note{font-size:18px}.film .row,.film h2{font-size:18px}.film .cell{min-width:325px}
 @media(max-width:1250px){header{flex-wrap:wrap}.meters{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chart{grid-column:1/3}.b b{font-size:30px;min-width:104px}}
 @media(max-width:800px){main{padding:12px}h1{font-size:23px}.b{font-size:15px;gap:12px}.b b{font-size:21px;min-width:55px}#clock{min-width:0;font-size:18px}#stage{grid-template-columns:1fr 1fr;grid-template-rows:1.7fr 1fr;height:72vh}.pane:first-child{grid-row:auto;grid-column:1/3}.caption,.tag{font-size:12px;left:4px;right:auto}.tag{bottom:5px}.cell{min-width:0}.row,h2,.row b{font-size:14px}.meters{grid-template-columns:1fr}.chart{grid-column:1}.legend{font-size:14px}header{gap:10px}}
+@media(max-width:500px){h1{font-size:20px;letter-spacing:-.04em}small{font-size:13px;letter-spacing:0}.caption,.tag{font-size:11px}.legend{font-size:12px;gap:5px 12px}.b{justify-content:space-between;width:100%}#clock{font-size:16px}}
 </style>
 <main>
 <header><div><small id="method"></small><h1>連続した8部位の腱鞘　／　屈曲試験</h1></div>
@@ -43,9 +44,9 @@ button,select{background:#183249;border:1px solid #3b556c;color:#e8f6fe;border-r
 <div id="key" class="legend"></div>
 <article class="meters">
 <div class="cell"><h2>腱への入力</h2><div class="row">深指屈筋腱 <b id="fdp"></b></div><div class="row">浅指屈筋腱 合計<b id="fds"></b></div><div class="row">総指伸筋 <b id="edc"></b></div></div>
-<div class="cell"><h2>接触と変形　／　計算値</h2><div class="row">腱鞘の最大貫入<b id="gap"></b></div><div class="row">腱鞘の法線荷重<b id="force"></b></div><div class="row">全組織・要素角の最小体積比<b id="corner"></b></div></div>
+<div class="cell"><h2>接触と変形　／　計算値</h2><div class="row"><span id="gapName">腱鞘の最大貫入</span><b id="gap"></b></div><div class="row"><span id="forceName">腱鞘の法線荷重</span><b id="force"></b></div><div class="row">全組織・要素角の最小体積比<b id="corner"></b></div></div>
 <div class="chart"><h2>関節角（°）<span class="dip">DIP</span><span class="pip">PIP</span></h2><canvas id="rom"></canvas></div>
-<div class="chart"><h2>腱と鞘の貫入（mm）<span style="color:#ec99cf">各時刻の最大値</span></h2><canvas id="depth"></canvas></div>
+<div class="chart"><h2 id="gapTitle">腱と鞘の貫入（mm）<span style="color:#ec99cf">各時刻の最大値</span></h2><canvas id="depth"></canvas></div>
 </article>
 <nav><button id="play">再生</button><input id="scrub" aria-label="保存時刻" type="range" min="0" value="0">
 <select id="jump"><option value="">保存状態へ移動</option></select><button id="reset">視点を戻す</button><button id="palm">掌側</button>

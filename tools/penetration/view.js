@@ -1,6 +1,7 @@
 "use strict";
 const $=key=>document.getElementById(key);
 const state=JSON.parse($("data").textContent);
+const separated=state.status==="verified";
 const last=state.time_s.length-1;
 const names=Object.keys(state.meshes);
 const colors={p1:"#e9dfca",p2:"#f0e6ce",p3:"#f4ead4",fdp:"#ff794b",fds:"#f5c659",central:"#65c6ff",band:"#4fddc4",edc:"#f49ada",terminal:"#9be582",plate:"#739ff3",collateral:"#feab52",triangle:"#89aadd",orl:"#fc7db3",retinaculum:"#cd92f6"};
@@ -11,6 +12,16 @@ $("method").textContent=state.native?"FEBio 4.13 R5　／　途中終了・保�
 $("note").textContent=state.native?
  (state.status==="failed"?"貫入量で打ち切らず、最後の保存点まで表示。次の増分で求解不能。":"貫入許容で全保存点を表示。")+"最小体積比は全軟部組織での値。負のとき要素角が局所反転。":
  "貫入許容・診断用　　FEBio 本体の収束解ではありません。接触の近似と有限回の補正を使用。局所反転と力の残差があり、荷重の定量評価には使用できません。";
+if(separated){
+ $("method").textContent="連続膜の標準形状　／　接触障壁を使った独立の動解析";
+ $("status").style.background="#123f40";
+ $("status").style.color="#96f1d7";
+ $("gapName").textContent="腱と鞘の離隔（三角形面）";
+ $("forceName").textContent="屈筋腱から鞘への合力";
+ $("gapTitle").textContent="腱と鞘の最小離隔（µm）";
+ $("note").textContent="筋腱荷重による受動屈曲。離隔の表示上限は "+state.cutoff_um+" µm。保存点間も元の曲面の交差と要素の体積を検査。接触圧は実測と未照合。";
+ state.gap_um=state.sheath_gap_mm.map(g=>1000*g);
+}
 for(const [tag,hue] of [...Object.entries({深指屈筋腱:colors.fdp,浅指屈筋腱:colors.fds,総指伸筋:colors.edc,中央索:colors.central,側索:colors.band,終止腱:colors.terminal,掌側板:colors.plate,側副靱帯:colors.collateral}),...sheathIds.map((key,i)=>[i===8?"薄い鞘":key.toUpperCase(),sheathPalette[i]])]){
  const node=document.createElement("span");node.innerHTML='<i style="background:'+hue+'"></i>'+tag;
  $("key").append(node);
@@ -18,7 +29,8 @@ for(const [tag,hue] of [...Object.entries({深指屈筋腱:colors.fdp,浅指屈�
 async function unpack(m){
  const compressed=Uint8Array.from(atob(m.xyz),a=>a.charCodeAt(0));
  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
- const delta=new Int16Array(await new Response(stream).arrayBuffer());
+ const Format=state.bits===32?Int32Array:Int16Array;
+ const delta=new Format(await new Response(stream).arrayBuffer());
  const n=m.n*3;
  if(delta.length!==n*(last+1))throw Error("保存時刻と組織座標の数が違います");
  for(let k=n;k<delta.length;k++)delta[k]+=delta[k-n];
@@ -59,9 +71,10 @@ function panel(k,body,center){
   for(const [point,s,c] of [[[0,0,0],"PIP","#72e3ef"],[state.pivot[j],"DIP","#ffbf7c"]]){
    const [x,y]=view.project(...point);
    const dest=y<104?y+65:s==="PIP"?y-68:y<view.hud.clientHeight-103?y+60:y-60;
-   ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+33,dest);ctx.lineTo(x+55,dest);ctx.stroke();
-   ctx.fillStyle="#102333";ctx.fillRect(x+55,dest-14,48,28);
-   ctx.fillStyle=c;ctx.font="bold 17px sans-serif";ctx.fillText(s,x+62,dest+6);
+   const dir=x+109>view.hud.clientWidth?-1:1, box=x+dir*55-(dir<0?48:0);
+   ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dir*33,dest);ctx.lineTo(x+dir*55,dest);ctx.stroke();
+   ctx.fillStyle="#102333";ctx.fillRect(box,dest-14,48,28);
+   ctx.fillStyle=c;ctx.font="bold 17px sans-serif";ctx.fillText(s,box+7,dest+6);
    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#0c1525";ctx.stroke();
   }
  }else if(k===2){
@@ -98,11 +111,12 @@ function draw(){
  }
  const bad=state.minimum_corner[j]<=0;
  $("corner").style.color=bad?"#ffaf88":"#fcfcfc";
- $("status").textContent="貫入許容　／　"+(bad?"要素角に反転あり":state.native?"診断用":"補助計算・未収束");
+ $("status").textContent=separated?"交差・反転なし":"貫入許容　／　"+(bad?"要素角に反転あり":state.native?"診断用":"補助計算・未収束");
+ if(separated)$("gap").textContent=(state.gap_um[j]>=state.cutoff_um?"≥ ":"")+state.gap_um[j].toFixed(2)+" µm";
  $("scrub").value=j;
  graph("rom",[[state.pip_deg,"#72e3ef"],[state.dip_deg,"#ffbf7c"]],Math.max(100,...state.pip_deg,...state.dip_deg),[0,40,80]);
- const high=Math.max(.1,Math.ceil(10*Math.max(...state.sheath_gap_mm))/10);
- graph("depth",[[state.sheath_gap_mm,"#ec99cf"]],high,[0,+(high/2).toFixed(2),high]);
+ const high=separated?state.cutoff_um:Math.max(.1,Math.ceil(10*Math.max(...state.sheath_gap_mm))/10);
+ graph("depth",[[separated?state.gap_um:state.sheath_gap_mm,"#ec99cf"]],high,[0,+(high/2).toFixed(2),high]);
 }
 function reset(palm=false){
  const poses=[[0,palm?-1.32:-.53,.56],[.15,-.17,1.55],[.10,-.57,1.64]];
@@ -132,7 +146,11 @@ for(const [name,values] of [["PIP",state.pip_deg],["DIP",state.dip_deg]]){
  if(hit>=0)$("jump").add(new Option(name+" 80°到達",hit));
  $("jump").add(new Option(name+" 最大屈曲",values.indexOf(Math.max(...values))));
 }
-$("jump").add(new Option("最大貫入",state.sheath_gap_mm.indexOf(Math.max(...state.sheath_gap_mm))));
+if(separated){
+ const hit=state.pip_deg.findIndex((p,i)=>p>=80&&state.dip_deg[i]>=80);
+ if(hit>=0)$("jump").add(new Option("両関節 80°到達",hit));
+ $("jump").add(new Option("最小離隔",state.gap_um.indexOf(Math.min(...state.gap_um))));
+}else $("jump").add(new Option("最大貫入",state.sheath_gap_mm.indexOf(Math.max(...state.sheath_gap_mm))));
 $("jump").onchange=e=>{if(e.target.value==="")return;pause();seek(+e.target.value);e.target.selectedIndex=0};
 window.addEventListener("resize",()=>reset());
 Promise.all(Object.values(state.meshes).map(unpack)).then(()=>{ready=true;reset();window.frameAt=k=>seek(k)});

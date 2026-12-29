@@ -15,9 +15,9 @@ using Vel=Matrix<double,3,8>;
 
 using LocalMat=Matrix<double,3,3,RowMajor>;
 
-extern "C" double internal(int n,int nn,const int* conn,const int* offsets,
+static double assemble(int n,int nn,const int* conn,const int* offsets,
  const double *g,const double *vol,const double *properties,const double* position,
- double* force,double* h,double* state){
+ double* force,double* h,double* state,bool project){
  Map<const X3> x(position,nn,3);
  Map<X3> R(force,nn,3);
  double total=0;
@@ -53,6 +53,7 @@ extern "C" double internal(int n,int nn,const int* conn,const int* offsets,
                 sub.noalias()+=w*r*A.col(j)*A.col(i).transpose();
                 sub.diagonal().array()+=w*mu*G.row(i).dot(G.row(j));
             }
+            if(project){
             JacobiSVD<Mat> svd(F,ComputeFullU|ComputeFullV);
             const auto& sigma=svd.singularValues();
             const auto& L=svd.matrixU();
@@ -69,6 +70,7 @@ extern "C" double internal(int n,int nn,const int* conn,const int* offsets,
                 Vel T=D*G.transpose();
                 for(int i=0;i<8;i++)for(int j=0;j<=i;j++)
                     H.block<3,3>(3*i,3*j).noalias()+=w*neg*T.col(i)*T.col(j).transpose();
+            }
             }
         }
         for(int m=0;m<2;m++){
@@ -108,13 +110,24 @@ extern "C" double internal(int n,int nn,const int* conn,const int* offsets,
  }
  return total;
 }
+
+// Keep the original diagnostic solver's ABI and projected tangent.
+extern "C" double internal(int n,int nn,const int* conn,const int* offsets,
+ const double *g,const double *vol,const double *properties,const double* position,
+ double* force,double* h,double* state){
+ return assemble(n,nn,conn,offsets,g,vol,properties,position,force,h,state,true);
+}
 extern "C" void pardiso(void*,int*,int*,int*,int*,int*,double*,int*,int*,int*,int*,int*,int*,double*,double*,int*);
-extern "C" int solve(int n,int* rows,int* cols,double* m,double* b,double* ans){
+static int factor_solve(int n,int* rows,int* cols,double* m,double* b,double* ans,int mt){
  void* pt[64]={}; int opt[64]={};
- int one=1,mt=2,phase=13,level=0,err=0,tmp=0;
+ int one=1,phase=13,level=0,err=0,tmp=0;
  opt[0]=1; opt[1]=2; opt[7]=1; opt[9]=13;opt[34]=1;
  pardiso(pt,&one,&one,&mt,&phase,&n,m,rows,cols,&tmp,&one,opt,&level,b,ans,&err);
  int res=err;phase=-1;
  pardiso(pt,&one,&one,&mt,&phase,&n,m,rows,cols,&tmp,&one,opt,&level,b,ans,&err);
  return res;
+}
+
+extern "C" int solve(int n,int* rows,int* cols,double* m,double* b,double* ans){
+ return factor_solve(n,rows,cols,m,b,ans,2);
 }

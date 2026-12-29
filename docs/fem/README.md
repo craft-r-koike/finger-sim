@@ -6,6 +6,8 @@
 
 **[屈筋腱鞘の8部位](ip-sheath.md)** は `ip-rom --sheath full` で選択する。骨と掌側板に空の鞘を取り付け、FDP、FDS の順に通す。[組み付けと横断面](measurements/ip-sheath/assembly.html)で付着点と線維方向を確認できる。無荷重試験は合格し、荷重下の広域屈伸には貫入と収束の問題が残る。
 
+**[同じ連続膜・付着位置での接触検証](ip-sheath-contact.md)** では、時間刻み、鞘内面の局所分割、接触則を変えた [FEBio の比較](measurements/ip-sheath-contact/trials.svg) を掲載した。元の曲面で交差を見つけたため、非貫入での両関節80°は未達。[別PCから補助面2条件の続きに取り組む](IP-SHEATH-HANDOFF.md)。
+
 **[連続膜の形状を保った貫入許容試験](ip-penetration.md)** では `ip-rom --allow-penetration` で8部位を復元し、上限を超えた後も全保存状態を記録する。[FEBio本体が保存した範囲](measurements/ip-penetration/febio.mp4)と[別の積分で得た80°屈曲の参考動画](measurements/ip-penetration/independent.mp4)を分けて掲載した。どちらも力学検証には使用しない。
 
 **[腱鞘と共通腱の屈伸試験](ip-glide.md)** は、全8部位を使う[診断動画](measurements/ip-glide/sheath-8.mp4)と、二つの案内を使う[比較動画](measurements/ip-glide/two-guides.mp4)を分けた。浅指屈筋腱・総指伸筋とも共通端を引き、分岐の力を変形から求める。5% の許容幅で屈曲と伸展の両方に届いたのは比較モデルのみ。

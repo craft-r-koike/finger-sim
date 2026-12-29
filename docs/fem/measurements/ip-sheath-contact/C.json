@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "trial": "C",
+  "input_sha256": "bac85040761b4a862447ea8b47d3478cad471807a1b84aa201b11239bcac9461",
+  "reference_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "duration_ms": 39,
+  "fine_from_ms": 33,
+  "max_interval_ms": 0.1875,
+  "divisions": 1,
+  "augmented": false,
+  "extended_profile": false,
+  "penalty_N_mm3": 42,
+  "base_nodes": 17566,
+  "original_nodes_and_attachments_identical": true,
+  "extra_nodes": 0,
+  "hanging_nodes": 0,
+  "original_facets_refined": 0,
+  "max_parent_volume_error_mm3": 0,
+  "sheath_hex8": 3200,
+  "completed": true,
+  "process_s": 168.266886369,
+  "solver_exit": 0,
+  "xplt_sha256": "ff5415a86fc1847693a155d5884fc770af8181539d1dd6490b19a3bb85d56a4e",
+  "augmentations": 0,
+  "states": 44,
+  "last_ms": 39.0,
+  "pip_deg": {
+    "peak": 4.425231248876451,
+    "peak_ms": 39.0
+  },
+  "dip_deg": {
+    "peak": 7.341109510067779,
+    "peak_ms": 39.0
+  },
+  "surface_mm": {
+    "peak": 0.01102241751619137,
+    "peak_ms": 38.625
+  },
+  "edge_mm": {
+    "peak": 0.009493079566184701,
+    "peak_ms": 38.0625
+  },
+  "gp_mm": {
+    "peak": 0.0005104911979287863,
+    "peak_ms": 37.5
+  },
+  "a5_normal_N": {
+    "peak": 0.00046154223673511297,
+    "peak_ms": 39.0
+  },
+  "first_excess_ms": 35.4375,
+  "max_joint_error_mm": 5.084827500552977e-06,
+  "max_constraint_error_mm": 0.0,
+  "min_volume_lower_mm3": 0.005546001906042051,
+  "elements_tested": 342760,
+  "edc_balance_N": 2.817642864444414e-07,
+  "fds_balance_N": 1.3922988786885249e-06,
+  "failed_checks": [],
+  "excesses": {
+    "fdp_sheath": {
+      "depth_mm": 0.01102241751619137,
+      "limit_mm": 0.004,
+      "time_s": 0.038625
+    }
+  },
+  "max_force_pair_error_N": 0.0,
+  "screen_pass": false,
+  "csv_sha256": "fc9701b62a39ad70709a54a2232b2427d2d7546cf193062d34b753fae7122f9b",
+  "worst_surface_sample": {
+    "tissue": "sheath",
+    "inside": "fdp",
+    "initial_mm": [
+      3.27666666667,
+      0.95,
+      -7.61942222222
+    ],
+    "deformed_mm": [
+      2.893464352293169,
+      0.9530866132583469,
+      -7.447930137359198
+    ]
+  }
+}

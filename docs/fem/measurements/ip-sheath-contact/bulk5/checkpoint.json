@@ -1,0 +1,14 @@
+{
+  "label": "bulk5",
+  "first_index": 275,
+  "step": 277,
+  "accepted_time_s": 0.09711528466735043,
+  "next_dt_s": 0.000375,
+  "dofs": 38842,
+  "input_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "files": {
+    "settings.json": "7b3b575138963e75a6afcef5a7fbf88315ef53e4e31f4cdba39e2287e58e7a99",
+    "states.npz": "2fa5ea20ea3b18bf40ca571f28587d2cd4cd884ec95505e7dbf0671dfda6d1e4",
+    "steps.jsonl": "a75db315cfe587e3a5b79d91636d9cf5d4184f4159691f0b86374fbba4b01fcc"
+  }
+}

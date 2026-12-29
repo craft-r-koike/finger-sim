@@ -1,0 +1,18 @@
+{
+  "label": "quad1",
+  "first_index": 0,
+  "step": 67,
+  "accepted_time_s": 0.06700000000000005,
+  "next_dt_s": 0.001,
+  "dofs": 38842,
+  "input_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "files": {
+    "clearance.csv": "777c3518e074cd18aaea8a4218351f8c7f914757e0c5f084a108b962710f3056",
+    "clearance.json": "53a850cc2a5dfe5e13f39bee1721985590a1ee37631afa5281bc83d450bc21e3",
+    "series.csv": "8aee390c14403f87a00e44a563d8f8fac3b2fe6e19effa77251ee017efd970ce",
+    "settings.json": "33e3fef888ff94e5956475b125a796d536cb2ea9e0b6d7f9003e8504bb941d6e",
+    "states.npz": "2096008d938f3fbe4ee0cce5b83f170b3a23f966a012b640dfd27b217e2e6363",
+    "steps.jsonl": "1a7e96937ad1630f5822a5bdb2011de695d3176958caf4d157c8f34bb37dece5",
+    "summary.json": "466d8751508027f96633bc94b6cbfc068148f048c1bfd117e3897659a161e5e9"
+  }
+}

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 622" width="1200" height="622">
+<title>連続型腱鞘の初期接触。保存時刻における最大貫入量の比較</title>
+<rect width="1200" height="622" rx="17" fill="#f6f8fa"/>
+<g font-family="Segoe UI, Yu Gothic UI, Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#16344b">
+<text x="40" y="45" font-weight="650" font-size="29" fill="#16344b" text-anchor="start">腱鞘の貫入量は、接触を測る位置で変わる</text>
+<text x="40" y="78" font-weight="400" font-size="17" fill="#405c70" text-anchor="start">FEBio 4.13 R5　初期接触を含む 0〜39 ms　｜　縁・全表面・積分点を各試行の全保存時刻で比較</text>
+<text x="44" y="126" font-weight="650" font-size="16" fill="#16344b" text-anchor="start">試行</text>
+<text x="122" y="126" font-weight="650" font-size="16" fill="#16344b" text-anchor="start">刻み</text>
+<text x="216" y="126" font-weight="650" font-size="16" fill="#16344b" text-anchor="start">分割</text>
+<text x="287" y="126" font-weight="650" font-size="16" fill="#16344b" text-anchor="start">接触則</text>
+<text x="892" y="126" font-weight="650" font-size="15" fill="#167a82" text-anchor="middle">全表面 (µm)</text>
+<text x="1003" y="126" font-weight="650" font-size="15" fill="#c25d19" text-anchor="middle">A5中央 (µm)</text>
+<text x="1114" y="126" font-weight="650" font-size="15" fill="#805da9" text-anchor="middle">積分点 (µm)</text>
+<line x1="420.0" y1="142" x2="420.0" y2="521" stroke="#d9e1e7" stroke-width="1" />
+<text x="420.0" y="126" font-weight="400" font-size="14" fill="#4e6877" text-anchor="middle">0</text>
+<line x1="484.6666666666667" y1="142" x2="484.6666666666667" y2="521" stroke="#d9e1e7" stroke-width="1" />
+<text x="484.6666666666667" y="126" font-weight="400" font-size="14" fill="#4e6877" text-anchor="middle">2</text>
+<line x1="549.3333333333334" y1="142" x2="549.3333333333334" y2="521" stroke="#d46549" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="549.3333333333334" y="126" font-weight="650" font-size="14" fill="#a73119" text-anchor="middle">4 基準</text>
+<line x1="614.0" y1="142" x2="614.0" y2="521" stroke="#d9e1e7" stroke-width="1" />
+<text x="614.0" y="126" font-weight="400" font-size="14" fill="#4e6877" text-anchor="middle">6</text>
+<line x1="678.6666666666667" y1="142" x2="678.6666666666667" y2="521" stroke="#d9e1e7" stroke-width="1" />
+<text x="678.6666666666667" y="126" font-weight="400" font-size="14" fill="#4e6877" text-anchor="middle">8</text>
+<line x1="743.3333333333334" y1="142" x2="743.3333333333334" y2="521" stroke="#d9e1e7" stroke-width="1" />
+<text x="743.3333333333334" y="126" font-weight="400" font-size="14" fill="#4e6877" text-anchor="middle">10</text>
+<line x1="808.0" y1="142" x2="808.0" y2="521" stroke="#d9e1e7" stroke-width="1" />
+<text x="808.0" y="126" font-weight="400" font-size="14" fill="#4e6877" text-anchor="middle">12</text>
+<line x1="40" y1="142" x2="1160" y2="142" stroke="#c4d2dc" stroke-width="1.8" />
+<text x="59" y="176" font-weight="650" font-size="21" fill="#16344b" text-anchor="start">A</text>
+<text x="116" y="175" font-weight="400" font-size="16" fill="#16344b" text-anchor="start">0.75</text>
+<text x="230" y="175" font-weight="400" font-size="17" fill="#16344b" text-anchor="start">1×</text>
+<text x="285" y="175" font-weight="400" font-size="14" fill="#16344b" text-anchor="start">ペナルティ</text>
+<rect x="420" y="154" width="299.6967" height="8" rx="3" fill="#167a82"/>
+<text x="892" y="176" font-weight="650" font-size="18" fill="#167a82" text-anchor="middle">9.269</text>
+<rect x="420" y="165" width="299.6967" height="8" rx="3" fill="#c25d19"/>
+<text x="1003" y="176" font-weight="400" font-size="18" fill="#c25d19" text-anchor="middle">9.269</text>
+<rect x="420" y="176" width="13.8539" height="8" rx="3" fill="#805da9"/>
+<text x="1114" y="176" font-weight="400" font-size="18" fill="#805da9" text-anchor="middle">0.428</text>
+<line x1="40" y1="196" x2="1160" y2="196" stroke="#e5eaee" stroke-width="1" />
+<text x="59" y="230" font-weight="650" font-size="21" fill="#16344b" text-anchor="start">B</text>
+<text x="116" y="229" font-weight="400" font-size="16" fill="#16344b" text-anchor="start">0.375</text>
+<text x="230" y="229" font-weight="400" font-size="17" fill="#16344b" text-anchor="start">1×</text>
+<text x="285" y="229" font-weight="400" font-size="14" fill="#16344b" text-anchor="start">ペナルティ</text>
+<rect x="420" y="208" width="325.1574" height="8" rx="3" fill="#167a82"/>
+<text x="892" y="230" font-weight="650" font-size="18" fill="#167a82" text-anchor="middle">10.056</text>
+<rect x="420" y="219" width="308.7692" height="8" rx="3" fill="#c25d19"/>
+<text x="1003" y="230" font-weight="400" font-size="18" fill="#c25d19" text-anchor="middle">9.550</text>
+<rect x="420" y="230" width="13.9666" height="8" rx="3" fill="#805da9"/>
+<text x="1114" y="230" font-weight="400" font-size="18" fill="#805da9" text-anchor="middle">0.432</text>
+<line x1="40" y1="250" x2="1160" y2="250" stroke="#e5eaee" stroke-width="1" />
+<text x="59" y="284" font-weight="650" font-size="21" fill="#16344b" text-anchor="start">C</text>
+<text x="116" y="283" font-weight="400" font-size="16" fill="#16344b" text-anchor="start">0.1875</text>
+<text x="230" y="283" font-weight="400" font-size="17" fill="#16344b" text-anchor="start">1×</text>
+<text x="285" y="283" font-weight="400" font-size="14" fill="#16344b" text-anchor="start">ペナルティ</text>
+<rect x="420" y="262" width="356.3915" height="8" rx="3" fill="#167a82"/>
+<text x="892" y="284" font-weight="650" font-size="18" fill="#167a82" text-anchor="middle">11.022</text>
+<rect x="420" y="273" width="306.9429" height="8" rx="3" fill="#c25d19"/>
+<text x="1003" y="284" font-weight="400" font-size="18" fill="#c25d19" text-anchor="middle">9.493</text>
+<rect x="420" y="284" width="16.5059" height="8" rx="3" fill="#805da9"/>
+<text x="1114" y="284" font-weight="400" font-size="18" fill="#805da9" text-anchor="middle">0.510</text>
+<line x1="40" y1="304" x2="1160" y2="304" stroke="#c4d2dc" stroke-width="1.8" />
+<text x="59" y="338" font-weight="650" font-size="21" fill="#16344b" text-anchor="start">D</text>
+<text x="116" y="337" font-weight="400" font-size="16" fill="#16344b" text-anchor="start">0.375</text>
+<text x="230" y="337" font-weight="400" font-size="17" fill="#16344b" text-anchor="start">2×</text>
+<text x="285" y="337" font-weight="400" font-size="14" fill="#16344b" text-anchor="start">ペナルティ</text>
+<rect x="420" y="316" width="246.1991" height="8" rx="3" fill="#167a82"/>
+<text x="892" y="338" font-weight="650" font-size="18" fill="#167a82" text-anchor="middle">7.614</text>
+<rect x="420" y="327" width="139.3882" height="8" rx="3" fill="#c25d19"/>
+<text x="1003" y="338" font-weight="400" font-size="18" fill="#c25d19" text-anchor="middle">4.311</text>
+<rect x="420" y="338" width="18.8870" height="8" rx="3" fill="#805da9"/>
+<text x="1114" y="338" font-weight="400" font-size="18" fill="#805da9" text-anchor="middle">0.584</text>
+<line x1="40" y1="358" x2="1160" y2="358" stroke="#e5eaee" stroke-width="1" />
+<text x="59" y="392" font-weight="650" font-size="21" fill="#16344b" text-anchor="start">E</text>
+<text x="116" y="391" font-weight="400" font-size="16" fill="#16344b" text-anchor="start">0.375</text>
+<text x="230" y="391" font-weight="400" font-size="17" fill="#16344b" text-anchor="start">4×</text>
+<text x="285" y="391" font-weight="400" font-size="14" fill="#16344b" text-anchor="start">ペナルティ</text>
+<rect x="420" y="370" width="221.8967" height="8" rx="3" fill="#167a82"/>
+<text x="892" y="392" font-weight="650" font-size="18" fill="#167a82" text-anchor="middle">6.863</text>
+<rect x="420" y="381" width="62.1317" height="8" rx="3" fill="#c25d19"/>
+<text x="1003" y="392" font-weight="400" font-size="18" fill="#c25d19" text-anchor="middle">1.922</text>
+<rect x="420" y="392" width="42.1274" height="8" rx="3" fill="#805da9"/>
+<text x="1114" y="392" font-weight="400" font-size="18" fill="#805da9" text-anchor="middle">1.303</text>
+<line x1="40" y1="412" x2="1160" y2="412" stroke="#c4d2dc" stroke-width="1.8" />
+<text x="59" y="446" font-weight="650" font-size="21" fill="#16344b" text-anchor="start">F</text>
+<text x="116" y="445" font-weight="400" font-size="16" fill="#16344b" text-anchor="start">0.375</text>
+<text x="230" y="445" font-weight="400" font-size="17" fill="#16344b" text-anchor="start">2×</text>
+<text x="285" y="445" font-weight="400" font-size="14" fill="#16344b" text-anchor="start">拡張ラグランジュ</text>
+<rect x="420" y="424" width="243.3605" height="8" rx="3" fill="#167a82"/>
+<text x="892" y="446" font-weight="650" font-size="18" fill="#167a82" text-anchor="middle">7.527</text>
+<rect x="420" y="435" width="138.3538" height="8" rx="3" fill="#c25d19"/>
+<text x="1003" y="446" font-weight="400" font-size="18" fill="#c25d19" text-anchor="middle">4.279</text>
+<rect x="420" y="446" width="1.6595" height="8" rx="3" fill="#805da9"/>
+<text x="1114" y="446" font-weight="400" font-size="18" fill="#805da9" text-anchor="middle">0.051</text>
+<line x1="40" y1="466" x2="1160" y2="466" stroke="#e5eaee" stroke-width="1" />
+<text x="59" y="500" font-weight="650" font-size="21" fill="#16344b" text-anchor="start">G</text>
+<text x="116" y="499" font-weight="400" font-size="16" fill="#16344b" text-anchor="start">0.375</text>
+<text x="230" y="499" font-weight="400" font-size="17" fill="#16344b" text-anchor="start">4×</text>
+<text x="285" y="499" font-weight="400" font-size="14" fill="#16344b" text-anchor="start">拡張ラグランジュ</text>
+<rect x="420" y="478" width="222.3001" height="8" rx="3" fill="#167a82"/>
+<text x="892" y="500" font-weight="650" font-size="18" fill="#167a82" text-anchor="middle">6.875</text>
+<rect x="420" y="489" width="62.0349" height="8" rx="3" fill="#c25d19"/>
+<text x="1003" y="500" font-weight="400" font-size="18" fill="#c25d19" text-anchor="middle">1.919</text>
+<rect x="420" y="500" width="1.3731" height="8" rx="3" fill="#805da9"/>
+<text x="1114" y="500" font-weight="400" font-size="18" fill="#805da9" text-anchor="middle">0.042</text>
+<line x1="40" y1="520" x2="1160" y2="520" stroke="#c4d2dc" stroke-width="1" />
+<text x="42" y="557" font-weight="400" font-size="16" fill="#405c70" text-anchor="start">刻みは 33〜39 ms の最大間隔（ms）。分割は鞘の対象面で各辺を分けた数。破線は許容値 4 µm。</text>
+<text x="42" y="588" font-weight="400" font-size="16" fill="#405c70" text-anchor="start">全表面は鞘と屈筋腱の両側から測定。A5中央は出口の同一節点。積分点は FEBio が反力を評価した点。</text>
+</g></svg>

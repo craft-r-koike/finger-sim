@@ -17,7 +17,7 @@ async function run(input,output){
     await page.goto(pathToFileURL(path.resolve(input)).href);
     await page.waitForFunction(()=>typeof window.frameAt==="function");
     const data=await page.evaluate(()=>{
-      if(!state.meshes.sheath||scenes.some(s=>!s.gl)||!["failed","approximate","rejected","completed"].includes(state.status))
+      if(!state.meshes.sheath||scenes.some(s=>!s.gl)||!["failed","approximate","rejected","completed","verified"].includes(state.status))
         throw Error("連続膜の診断記録と WebGL2 が必要です");
       document.body.classList.add("film");
       return {t:state.time_s,native:state.native,kind:state.status,first:state.time_s.findIndex((t,i)=>state.pip_deg[i]>=80&&state.dip_deg[i]>=80)};

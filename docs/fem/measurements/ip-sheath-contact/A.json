@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "trial": "A",
+  "input_sha256": "b14b6e0946b9ef92df542e830816919d28924c933ebd0b22e26d9273cb2e2751",
+  "reference_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "duration_ms": 39,
+  "fine_from_ms": 33,
+  "max_interval_ms": 0.75,
+  "divisions": 1,
+  "augmented": false,
+  "extended_profile": false,
+  "penalty_N_mm3": 42,
+  "base_nodes": 17566,
+  "original_nodes_and_attachments_identical": true,
+  "extra_nodes": 0,
+  "hanging_nodes": 0,
+  "original_facets_refined": 0,
+  "max_parent_volume_error_mm3": 0,
+  "sheath_hex8": 3200,
+  "completed": true,
+  "process_s": 141.679802954,
+  "solver_exit": 0,
+  "xplt_sha256": "51db1f5255ee5cc3f248ca43351236eca34063337a55ef9192eca19421f50e88",
+  "augmentations": 0,
+  "states": 20,
+  "last_ms": 39.0,
+  "pip_deg": {
+    "peak": 4.423402558672276,
+    "peak_ms": 39.0
+  },
+  "dip_deg": {
+    "peak": 7.340527218535147,
+    "peak_ms": 39.0
+  },
+  "surface_mm": {
+    "peak": 0.00926896935215609,
+    "peak_ms": 38.25
+  },
+  "edge_mm": {
+    "peak": 0.00926896935215609,
+    "peak_ms": 38.25
+  },
+  "gp_mm": {
+    "peak": 0.0004284718888811767,
+    "peak_ms": 38.25
+  },
+  "a5_normal_N": {
+    "peak": 0.0004360234015621245,
+    "peak_ms": 39.0
+  },
+  "first_excess_ms": 35.25,
+  "max_joint_error_mm": 5.079733479369069e-06,
+  "max_constraint_error_mm": 0.0,
+  "min_volume_lower_mm3": 0.0055460380258033955,
+  "elements_tested": 155800,
+  "edc_balance_N": 1.9500106498981928e-07,
+  "fds_balance_N": 6.289308068230248e-07,
+  "failed_checks": [],
+  "excesses": {
+    "fdp_sheath": {
+      "depth_mm": 0.00926896935215609,
+      "limit_mm": 0.004,
+      "time_s": 0.03825
+    }
+  },
+  "max_force_pair_error_N": 0.0,
+  "screen_pass": false,
+  "csv_sha256": "046cd715bf3db91c42c061e2d3e1332676ce3641a78e66e651740fb41ea62128",
+  "worst_surface_sample": {
+    "tissue": "sheath",
+    "inside": "fdp",
+    "initial_mm": [
+      25.6,
+      0.0,
+      -5.78
+    ],
+    "deformed_mm": [
+      25.09386376142502,
+      -0.0027338245417922735,
+      -7.54621949672699
+    ]
+  }
+}

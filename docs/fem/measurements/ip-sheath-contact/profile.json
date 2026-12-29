@@ -1,0 +1,32 @@
+{
+  "E": {
+    "original_solver_exit": 0,
+    "extended_solver_exit": 0,
+    "common_states": 28,
+    "last_common_ms": 39.000000804662704,
+    "original_sha256": "d4393a0c7b1d333bd750e4edee1d0be8ae0b17260ae2d717c80c486bcbd6b816",
+    "extended_sha256": "9aa861300112595f0957393e78d149ae8f88e128c2d19cabdd39ac36ae161b79",
+    "max_abs_displacement_change_mm": 4.656612873077393e-10,
+    "max_abs_fdp_contact_change_N": 1.8189894035458565e-12
+  },
+  "D": {
+    "original_solver_exit": -15,
+    "extended_solver_exit": 0,
+    "common_states": 26,
+    "last_common_ms": 38.24999928474426,
+    "original_sha256": "2afb4d388166103666f6ef5d50c5c90670b18cb1f95bc310fe5335e4e3b2a538",
+    "extended_sha256": "34adcef3bb685e53746a9fa3f489168f351696cd326bc5825bce5c962520f0ec",
+    "max_abs_displacement_change_mm": 5.960464477539063e-08,
+    "max_abs_fdp_contact_change_N": 1.2732925824820995e-11
+  },
+  "F": {
+    "original_solver_exit": -15,
+    "extended_solver_exit": 0,
+    "common_states": 26,
+    "last_common_ms": 38.24999928474426,
+    "original_sha256": "31684781ecfd8f0e5b10dd3535479112f737b342e0602c8d8c542662bf345e7e",
+    "extended_sha256": "fabffa48909f1e25c0f45ce2da1aedfd88cd26ff14af7dc3d6690d7856e9d717",
+    "max_abs_displacement_change_mm": 2.3283064365386963e-10,
+    "max_abs_fdp_contact_change_N": 0.0
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "trial": "E",
+  "input_sha256": "43e4396aeb6686530330b0323e979e62ec3abcd922474fdec4f2bbdeaa2e73af",
+  "reference_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "duration_ms": 39,
+  "fine_from_ms": 33,
+  "max_interval_ms": 0.375,
+  "divisions": 4,
+  "augmented": false,
+  "extended_profile": true,
+  "penalty_N_mm3": 42,
+  "base_nodes": 17566,
+  "original_nodes_and_attachments_identical": true,
+  "extra_nodes": 3456,
+  "hanging_nodes": 378,
+  "original_facets_refined": 72,
+  "max_parent_volume_error_mm3": 1.1934897514720433e-15,
+  "sheath_hex8": 5360,
+  "completed": true,
+  "process_s": 450.7389474140002,
+  "solver_exit": 0,
+  "profile_sha256": "fbefd99bdf19b679d4cc6c7362a755c1a18093c51007c3acd22c171a27d08f14",
+  "xplt_sha256": "9aa861300112595f0957393e78d149ae8f88e128c2d19cabdd39ac36ae161b79",
+  "augmentations": 0,
+  "states": 28,
+  "last_ms": 39.0,
+  "pip_deg": {
+    "peak": 4.431092953450834,
+    "peak_ms": 39.0
+  },
+  "dip_deg": {
+    "peak": 7.3412061404947995,
+    "peak_ms": 39.0
+  },
+  "surface_mm": {
+    "peak": 0.006862784888874272,
+    "peak_ms": 37.5
+  },
+  "edge_mm": {
+    "peak": 0.001921599016608197,
+    "peak_ms": 37.5
+  },
+  "gp_mm": {
+    "peak": 0.001302909106016159,
+    "peak_ms": 39.0
+  },
+  "a5_normal_N": {
+    "peak": 0.0005391217212036281,
+    "peak_ms": 39.0
+  },
+  "first_excess_ms": 36.375,
+  "max_joint_error_mm": 5.083567456515667e-06,
+  "max_constraint_error_mm": 8.940696716308594e-08,
+  "min_volume_lower_mm3": 0.0005262013264404838,
+  "elements_tested": 278600,
+  "edc_balance_N": 3.0492736283194155e-07,
+  "fds_balance_N": 2.1824268739423225e-06,
+  "failed_checks": [],
+  "excesses": {
+    "fdp_sheath": {
+      "depth_mm": 0.006862784888874272,
+      "limit_mm": 0.004,
+      "time_s": 0.0375
+    }
+  },
+  "worst_surface_sample": {
+    "tissue": "fdp",
+    "inside": "sheath",
+    "initial_mm": [
+      5.45454545455,
+      1.5,
+      -6.95909090909
+    ],
+    "deformed_mm": [
+      3.9660037322523314,
+      1.493161354213953,
+      -7.314679166402775
+    ]
+  },
+  "max_force_pair_error_N": 0.0,
+  "screen_pass": false,
+  "csv_sha256": "33754a72a4211a414673319b8d0f7758c30fcfc7c3a4161f170b5efb1df6a2d8"
+}

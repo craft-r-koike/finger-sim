@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "trial": "G",
+  "input_sha256": "551f39c150f41e0ca97fbdb0f7f63656b50b575d5cdb7176f5a602bbdf84bc85",
+  "reference_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "duration_ms": 39,
+  "fine_from_ms": 33,
+  "max_interval_ms": 0.375,
+  "divisions": 4,
+  "augmented": true,
+  "extended_profile": true,
+  "penalty_N_mm3": 42,
+  "base_nodes": 17566,
+  "original_nodes_and_attachments_identical": true,
+  "extra_nodes": 3456,
+  "hanging_nodes": 378,
+  "original_facets_refined": 72,
+  "max_parent_volume_error_mm3": 1.1934897514720433e-15,
+  "sheath_hex8": 5360,
+  "completed": true,
+  "process_s": 1420.964951109,
+  "solver_exit": 0,
+  "profile_sha256": "fbefd99bdf19b679d4cc6c7362a755c1a18093c51007c3acd22c171a27d08f14",
+  "alm": {
+    "max_augmentation": 40,
+    "final_multiplier_change": 0.004883436,
+    "final_gap_mm": 4.982367e-05,
+    "steps": 27,
+    "failed_times_s": []
+  },
+  "xplt_sha256": "e3df2dd7f7a2e64221aeab20416dd80314197b4834c7c982e60229b3f9124bcb",
+  "augmentations": 194,
+  "states": 28,
+  "last_ms": 39.0,
+  "pip_deg": {
+    "peak": 4.43108978754032,
+    "peak_ms": 39.0
+  },
+  "dip_deg": {
+    "peak": 7.341202804177022,
+    "peak_ms": 39.0
+  },
+  "surface_mm": {
+    "peak": 0.006875262150634142,
+    "peak_ms": 37.5
+  },
+  "edge_mm": {
+    "peak": 0.0019186048807086598,
+    "peak_ms": 37.5
+  },
+  "gp_mm": {
+    "peak": 4.246633397997357e-05,
+    "peak_ms": 37.125
+  },
+  "a5_normal_N": {
+    "peak": 0.0005426025377346377,
+    "peak_ms": 39.0
+  },
+  "first_excess_ms": 36.375,
+  "max_joint_error_mm": 5.085028438966506e-06,
+  "max_constraint_error_mm": 8.940696716308594e-08,
+  "min_volume_lower_mm3": 0.0005268283788694865,
+  "elements_tested": 278600,
+  "edc_balance_N": 2.5144672527455114e-07,
+  "fds_balance_N": 1.832300153742361e-06,
+  "failed_checks": [],
+  "excesses": {
+    "fdp_sheath": {
+      "depth_mm": 0.006875262150634142,
+      "limit_mm": 0.004,
+      "time_s": 0.0375
+    }
+  },
+  "worst_surface_sample": {
+    "tissue": "fdp",
+    "inside": "sheath",
+    "initial_mm": [
+      5.45454545455,
+      1.5,
+      -6.95909090909
+    ],
+    "deformed_mm": [
+      3.966005162763806,
+      1.4931567306630313,
+      -7.31472491296764
+    ]
+  },
+  "max_force_pair_error_N": 0.0,
+  "screen_pass": false,
+  "csv_sha256": "cf427cd97834b1f1478c9b75a4926ec7fdda5db5348ac855257ff22acc6a72e0"
+}

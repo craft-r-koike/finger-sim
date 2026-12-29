@@ -1,0 +1,15 @@
+{
+  "label": "thin1",
+  "first_index": 432,
+  "step": 434,
+  "accepted_time_s": 0.12321933333583464,
+  "next_dt_s": 0.00014254358410835266,
+  "dofs": 38842,
+  "input_sha256": "1800dfad1f0c8ce4f490bc3d9c28762649fab29e44d87eabda3d2490506b4947",
+  "files": {
+    "resume.jsonl": "45fb50307e7e7d8302b7d0c8bc7b2ae71c719684358f052d457d6c27a8c9f12c",
+    "settings.json": "7470243d82ec56b6315b71e21309dc35f5647078168bee256ba70295bab90941",
+    "states.npz": "25ee6e76365090eabe2e0126c3e9816919344a1bdaef829694723dfad95ed22b",
+    "steps.jsonl": "d6a33cc9ce763616d83e254e8a1c241b430ee8b504c7a637d130eb4995f12f4f"
+  }
+}

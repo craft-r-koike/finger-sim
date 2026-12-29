@@ -1,0 +1,7 @@
+{
+  "states_sha256": "7c5b65259c021b726d6f6f339cc7f85e9c3dbf7b46af9da8f47f3f9bcf851089",
+  "algorithm_sha256": "0ebe80b98eb5624a0adf97a1e76c1bb7d7029228180a7d102575f25af3cb749d",
+  "intervals": 57,
+  "unresolved": [],
+  "lower_bound_mm": 0.00010000065911857345
+}
